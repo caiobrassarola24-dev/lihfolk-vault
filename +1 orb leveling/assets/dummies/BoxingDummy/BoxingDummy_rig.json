@@ -1,0 +1,131 @@
+{
+ "id": "BoxingDummy",
+ "glb": "BoxingDummy_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    25.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    25.0,
+    145.0,
+    0.0
+   ],
+   "blender_head": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    -25.0,
+    0.0,
+    145.0
+   ],
+   "bricks": 6996
+  },
+  {
+   "name": "chains",
+   "parent": "root",
+   "roblox_head": [
+    -15.5,
+    137.5,
+    0.0
+   ],
+   "roblox_tail": [
+    -15.5,
+    110.0,
+    0.0
+   ],
+   "blender_head": [
+    15.5,
+    0.0,
+    137.5
+   ],
+   "blender_tail": [
+    15.5,
+    0.0,
+    110.0
+   ],
+   "bricks": 156
+  },
+  {
+   "name": "bag",
+   "parent": "chains",
+   "roblox_head": [
+    -15.5,
+    110.0,
+    0.0
+   ],
+   "roblox_tail": [
+    -15.5,
+    25.0,
+    0.0
+   ],
+   "blender_head": [
+    15.5,
+    0.0,
+    110.0
+   ],
+   "blender_tail": [
+    15.5,
+    0.0,
+    25.0
+   ],
+   "bricks": 5233
+  },
+  {
+   "name": "banner",
+   "parent": "root",
+   "roblox_head": [
+    46.25,
+    120.0,
+    0.0
+   ],
+   "roblox_tail": [
+    46.25,
+    75.0,
+    0.0
+   ],
+   "blender_head": [
+    -46.25,
+    0.0,
+    120.0
+   ],
+   "blender_tail": [
+    -46.25,
+    0.0,
+    75.0
+   ],
+   "bricks": 316
+  }
+ ],
+ "pieces": [
+  {
+   "name": "root",
+   "bone": "root",
+   "tris": 1266
+  },
+  {
+   "name": "chains",
+   "bone": "chains",
+   "tris": 426
+  },
+  {
+   "name": "bag",
+   "bone": "bag",
+   "tris": 1846
+  },
+  {
+   "name": "banner",
+   "bone": "banner",
+   "tris": 326
+  }
+ ]
+}

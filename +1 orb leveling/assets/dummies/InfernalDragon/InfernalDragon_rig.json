@@ -1,0 +1,361 @@
+{
+ "id": "InfernalDragon",
+ "glb": "InfernalDragon_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    50.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "bricks": 0
+  },
+  {
+   "name": "chest",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    50.0,
+    10.0
+   ],
+   "roblox_tail": [
+    0.0,
+    60.0,
+    -45.0
+   ],
+   "blender_head": [
+    0.0,
+    10.0,
+    50.0
+   ],
+   "blender_tail": [
+    0.0,
+    -45.0,
+    60.0
+   ],
+   "bricks": 17848
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "roblox_head": [
+    0.0,
+    60.0,
+    -45.0
+   ],
+   "roblox_tail": [
+    0.0,
+    105.0,
+    -70.0
+   ],
+   "blender_head": [
+    0.0,
+    -45.0,
+    60.0
+   ],
+   "blender_tail": [
+    0.0,
+    -70.0,
+    105.0
+   ],
+   "bricks": 3292
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "roblox_head": [
+    0.0,
+    105.0,
+    -70.0
+   ],
+   "roblox_tail": [
+    0.0,
+    120.0,
+    -120.0
+   ],
+   "blender_head": [
+    0.0,
+    -70.0,
+    105.0
+   ],
+   "blender_tail": [
+    0.0,
+    -120.0,
+    120.0
+   ],
+   "bricks": 6572
+  },
+  {
+   "name": "tail",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    47.5,
+    50.0
+   ],
+   "roblox_tail": [
+    0.0,
+    35.0,
+    137.5
+   ],
+   "blender_head": [
+    0.0,
+    50.0,
+    47.5
+   ],
+   "blender_tail": [
+    0.0,
+    137.5,
+    35.0
+   ],
+   "bricks": 5828
+  },
+  {
+   "name": "wingL",
+   "parent": "chest",
+   "roblox_head": [
+    -27.5,
+    72.5,
+    -20.0
+   ],
+   "roblox_tail": [
+    -155.0,
+    85.0,
+    37.5
+   ],
+   "blender_head": [
+    27.5,
+    -20.0,
+    72.5
+   ],
+   "blender_tail": [
+    155.0,
+    37.5,
+    85.0
+   ],
+   "bricks": 5562
+  },
+  {
+   "name": "wingR",
+   "parent": "chest",
+   "roblox_head": [
+    27.5,
+    72.5,
+    -20.0
+   ],
+   "roblox_tail": [
+    155.0,
+    85.0,
+    37.5
+   ],
+   "blender_head": [
+    -27.5,
+    -20.0,
+    72.5
+   ],
+   "blender_tail": [
+    -155.0,
+    37.5,
+    85.0
+   ],
+   "bricks": 5562
+  },
+  {
+   "name": "legFL",
+   "parent": "chest",
+   "roblox_head": [
+    -37.5,
+    50.0,
+    -35.0
+   ],
+   "roblox_tail": [
+    -45.0,
+    0.0,
+    -50.0
+   ],
+   "blender_head": [
+    37.5,
+    -35.0,
+    50.0
+   ],
+   "blender_tail": [
+    45.0,
+    -50.0,
+    0.0
+   ],
+   "bricks": 4175
+  },
+  {
+   "name": "legFR",
+   "parent": "chest",
+   "roblox_head": [
+    37.5,
+    50.0,
+    -35.0
+   ],
+   "roblox_tail": [
+    45.0,
+    0.0,
+    -50.0
+   ],
+   "blender_head": [
+    -37.5,
+    -35.0,
+    50.0
+   ],
+   "blender_tail": [
+    -45.0,
+    -50.0,
+    0.0
+   ],
+   "bricks": 4175
+  },
+  {
+   "name": "legBL",
+   "parent": "root",
+   "roblox_head": [
+    -35.0,
+    47.5,
+    37.5
+   ],
+   "roblox_tail": [
+    -40.0,
+    0.0,
+    37.5
+   ],
+   "blender_head": [
+    35.0,
+    37.5,
+    47.5
+   ],
+   "blender_tail": [
+    40.0,
+    37.5,
+    0.0
+   ],
+   "bricks": 3432
+  },
+  {
+   "name": "legBR",
+   "parent": "root",
+   "roblox_head": [
+    35.0,
+    47.5,
+    37.5
+   ],
+   "roblox_tail": [
+    40.0,
+    0.0,
+    37.5
+   ],
+   "blender_head": [
+    -35.0,
+    37.5,
+    47.5
+   ],
+   "blender_tail": [
+    -40.0,
+    37.5,
+    0.0
+   ],
+   "bricks": 3432
+  }
+ ],
+ "pieces": [
+  {
+   "name": "chest",
+   "bone": "chest",
+   "tris": 5408
+  },
+  {
+   "name": "chest_glow3",
+   "bone": "chest",
+   "tris": 16
+  },
+  {
+   "name": "neck",
+   "bone": "neck",
+   "tris": 1520
+  },
+  {
+   "name": "neck_glow3",
+   "bone": "neck",
+   "tris": 10
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "tris": 3116
+  },
+  {
+   "name": "head_glow3",
+   "bone": "head",
+   "tris": 74
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "tris": 3186
+  },
+  {
+   "name": "wingL",
+   "bone": "wingL",
+   "tris": 7236
+  },
+  {
+   "name": "wingL_glow3",
+   "bone": "wingL",
+   "tris": 14
+  },
+  {
+   "name": "wingR",
+   "bone": "wingR",
+   "tris": 7230
+  },
+  {
+   "name": "wingR_glow3",
+   "bone": "wingR",
+   "tris": 14
+  },
+  {
+   "name": "legFL",
+   "bone": "legFL",
+   "tris": 1468
+  },
+  {
+   "name": "legFR",
+   "bone": "legFR",
+   "tris": 1500
+  },
+  {
+   "name": "legBL",
+   "bone": "legBL",
+   "tris": 2092
+  },
+  {
+   "name": "legBR",
+   "bone": "legBR",
+   "tris": 2084
+  }
+ ]
+}

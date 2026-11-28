@@ -1,0 +1,196 @@
+{
+ "id": "ScarabTotemDummy",
+ "glb": "ScarabTotemDummy_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "bricks": 6364
+  },
+  {
+   "name": "pillar",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    57.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    57.5
+   ],
+   "bricks": 1804
+  },
+  {
+   "name": "torso",
+   "parent": "pillar",
+   "roblox_head": [
+    0.0,
+    57.5,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    115.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    57.5
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    115.0
+   ],
+   "bricks": 6634
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "roblox_head": [
+    0.0,
+    115.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    162.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    115.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    162.5
+   ],
+   "bricks": 2888
+  },
+  {
+   "name": "wingL",
+   "parent": "torso",
+   "roblox_head": [
+    -25.0,
+    95.0,
+    0.0
+   ],
+   "roblox_tail": [
+    -67.5,
+    105.0,
+    0.0
+   ],
+   "blender_head": [
+    25.0,
+    0.0,
+    95.0
+   ],
+   "blender_tail": [
+    67.5,
+    0.0,
+    105.0
+   ],
+   "bricks": 1074
+  },
+  {
+   "name": "wingR",
+   "parent": "torso",
+   "roblox_head": [
+    25.0,
+    95.0,
+    0.0
+   ],
+   "roblox_tail": [
+    67.5,
+    105.0,
+    0.0
+   ],
+   "blender_head": [
+    -25.0,
+    0.0,
+    95.0
+   ],
+   "blender_tail": [
+    -67.5,
+    0.0,
+    105.0
+   ],
+   "bricks": 1074
+  }
+ ],
+ "pieces": [
+  {
+   "name": "root",
+   "bone": "root",
+   "tris": 888
+  },
+  {
+   "name": "pillar",
+   "bone": "pillar",
+   "tris": 348
+  },
+  {
+   "name": "torso",
+   "bone": "torso",
+   "tris": 1820
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "tris": 660
+  },
+  {
+   "name": "head_glow2",
+   "bone": "head",
+   "tris": 4
+  },
+  {
+   "name": "wingL",
+   "bone": "wingL",
+   "tris": 160
+  },
+  {
+   "name": "wingR",
+   "bone": "wingR",
+   "tris": 164
+  }
+ ]
+}

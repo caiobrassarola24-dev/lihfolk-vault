@@ -1,0 +1,206 @@
+{
+ "id": "IronKnightDummy",
+ "glb": "IronKnightDummy_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "bricks": 4916
+  },
+  {
+   "name": "post",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    62.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    62.5
+   ],
+   "bricks": 864
+  },
+  {
+   "name": "torso",
+   "parent": "post",
+   "roblox_head": [
+    0.0,
+    62.5,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    112.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    62.5
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    112.5
+   ],
+   "bricks": 4904
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "roblox_head": [
+    0.0,
+    112.5,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    157.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    112.5
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    157.5
+   ],
+   "bricks": 3544
+  },
+  {
+   "name": "armL",
+   "parent": "torso",
+   "roblox_head": [
+    -22.5,
+    102.5,
+    0.0
+   ],
+   "roblox_tail": [
+    -65.0,
+    102.5,
+    0.0
+   ],
+   "blender_head": [
+    22.5,
+    0.0,
+    102.5
+   ],
+   "blender_tail": [
+    65.0,
+    0.0,
+    102.5
+   ],
+   "bricks": 1288
+  },
+  {
+   "name": "armR",
+   "parent": "torso",
+   "roblox_head": [
+    22.5,
+    102.5,
+    0.0
+   ],
+   "roblox_tail": [
+    65.0,
+    102.5,
+    0.0
+   ],
+   "blender_head": [
+    -22.5,
+    0.0,
+    102.5
+   ],
+   "blender_tail": [
+    -65.0,
+    0.0,
+    102.5
+   ],
+   "bricks": 1288
+  }
+ ],
+ "pieces": [
+  {
+   "name": "root",
+   "bone": "root",
+   "tris": 540
+  },
+  {
+   "name": "post",
+   "bone": "post",
+   "tris": 332
+  },
+  {
+   "name": "torso",
+   "bone": "torso",
+   "tris": 442
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "tris": 728
+  },
+  {
+   "name": "head_glow2",
+   "bone": "head",
+   "tris": 62
+  },
+  {
+   "name": "armL",
+   "bone": "armL",
+   "tris": 756
+  },
+  {
+   "name": "armL_glow2",
+   "bone": "armL",
+   "tris": 2
+  },
+  {
+   "name": "armR",
+   "bone": "armR",
+   "tris": 760
+  },
+  {
+   "name": "armR_glow2",
+   "bone": "armR",
+   "tris": 2
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "wallPart": "Part",
+ "wallClasses": {
+  "GrassTop/UnionOperation": 28,
+  "Wall/Part": 28
+ },
+ "floor": [
+  {
+   "color": "34d100",
+   "class": "Part",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "name": "2",
+   "var": "Studs",
+   "tex": [
+    [
+     "CheckerGrass",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    0,
+    -15,
+    -134
+   ],
+   "size": [
+    80,
+    1,
+    56
+   ]
+  },
+  {
+   "color": "00cb2f",
+   "class": "Part",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "name": "3",
+   "var": "Studs",
+   "tex": [
+    [
+     "CheckerGrass",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    0,
+    -15,
+    -190
+   ],
+   "size": [
+    80,
+    1,
+    56
+   ]
+  },
+  {
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "mat": "Neon",
+   "name": "CrossLine",
+   "var": "Studs",
+   "color": "adadad",
+   "class": "Part",
+   "pos": [
+    0,
+    -14.37,
+    -162
+   ],
+   "size": [
+    80,
+    0.25,
+    1
+   ]
+  },
+  {
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "mat": "Neon",
+   "name": "CrossLine",
+   "var": "Studs",
+   "color": "adadad",
+   "class": "Part",
+   "pos": [
+    0,
+    -14.37,
+    -106
+   ],
+   "size": [
+    80,
+    0.25,
+    1
+   ]
+  },
+  {
+   "color": "5dd501",
+   "class": "Part",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "name": "1",
+   "var": "Studs",
+   "tex": [
+    [
+     "CheckerGrass",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    0,
+    -15,
+    -78
+   ],
+   "size": [
+    80,
+    1,
+    56
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "color": "a05f35",
+   "class": "Part",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "name": "Wall",
+   "var": "",
+   "tex": [
+    [
+     "CheckerDirt",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    -55,
+    5.5,
+    -62
+   ],
+   "size": [
+    30,
+    42,
+    24
+   ]
+  },
+  {
+   "color": "6fff01",
+   "class": "UnionOperation",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "name": "GrassTop",
+   "var": "Studs",
+   "tex": [
+    [
+     "CheckerGrass",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    -54.5,
+    24.5,
+    -62
+   ],
+   "size": [
+    31,
+    12,
+    24
+   ]
+  },
+  {
+   "color": "a05f35",
+   "class": "Part",
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "name": "Wall",
+   "var": "",
+   "tex": [
+    [
+     "CheckerDirt",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ],
+    [
+     "CheckerDirt",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "7c5824"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    55,
+    5.5,
+    -62
+   ],
+   "size": [
+    30,
+    42,
+    24
+   ]
+  },
+  {
+   "color": "6fff01",
+   "class": "UnionOperation",
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "name": "GrassTop",
+   "var": "Studs",
+   "tex": [
+    [
+     "CheckerGrass",
+     "Front",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Back",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Left",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Right",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Top",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ],
+    [
+     "CheckerGrass",
+     "Bottom",
+     "rbxassetid://406701836",
+     8,
+     8,
+     0.8,
+     "90ff1a"
+    ]
+   ],
+   "mat": "Plastic",
+   "pos": [
+    54.5,
+    24.5,
+    -62
+   ],
+   "size": [
+    31,
+    12,
+    24
+   ]
+  }
+ ]
+}

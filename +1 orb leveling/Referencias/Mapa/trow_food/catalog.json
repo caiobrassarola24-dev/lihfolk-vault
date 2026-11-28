@@ -1,0 +1,3879 @@
+{
+ "Jungle": {
+  "JunglePitcherPlant": {
+   "classes": "Block:39",
+   "copies": 1,
+   "colors": [
+    "d23c3c",
+    "7fb83a",
+    "137a2e",
+    "1e9e3a"
+   ],
+   "size": [
+    7.7,
+    6.4,
+    8.4
+   ],
+   "n": 39
+  },
+  "JunglePalm": {
+   "classes": "Block:47",
+   "copies": 5,
+   "colors": [
+    "1e9e3a",
+    "137a2e",
+    "6a4e33",
+    "8a6a48"
+   ],
+   "size": [
+    22.7,
+    29,
+    22.4
+   ],
+   "n": 47
+  },
+  "JungleRafflesia": {
+   "classes": "Block:32",
+   "copies": 1,
+   "colors": [
+    "ebd3be",
+    "d23c3c",
+    "8a2a26",
+    "2e8a34"
+   ],
+   "size": [
+    14.1,
+    2.3,
+    12.2
+   ],
+   "n": 32
+  },
+  "JungleBanana": {
+   "classes": "Block:38",
+   "copies": 2,
+   "colors": [
+    "1e9e3a",
+    "5cc73f",
+    "8daa3e",
+    "d4d24a"
+   ],
+   "size": [
+    16.6,
+    14.7,
+    16.4
+   ],
+   "n": 38
+  },
+  "JungleBush": {
+   "classes": "Block:26",
+   "copies": 6,
+   "colors": [
+    "d23c3c",
+    "f2d23a",
+    "1e9e3a",
+    "137a2e"
+   ],
+   "size": [
+    13.1,
+    8.8,
+    8.3
+   ],
+   "n": 26
+  },
+  "JungleRootArch": {
+   "classes": "WedgePart:2,Block:67",
+   "copies": 1,
+   "colors": [
+    "6b4226",
+    "2e8a34",
+    "4e2f1b",
+    "1e9e3a"
+   ],
+   "size": [
+    26,
+    19.1,
+    10.6
+   ],
+   "n": 69
+  },
+  "JungleBromeliad": {
+   "classes": "Block:38",
+   "copies": 2,
+   "colors": [
+    "137a2e",
+    "1e9e3a",
+    "d23c3c"
+   ],
+   "size": [
+    7.3,
+    3.2,
+    7.3
+   ],
+   "n": 38
+  },
+  "JungleBamboo": {
+   "classes": "Block:69",
+   "copies": 9,
+   "colors": [
+    "1e9e3a",
+    "137a2e",
+    "6f9a2a",
+    "a9c94a"
+   ],
+   "size": [
+    10.8,
+    17.4,
+    10
+   ],
+   "n": 69
+  },
+  "JungleKapok": {
+   "classes": "WedgePart:5,Block:39",
+   "copies": 5,
+   "colors": [
+    "2e8a34",
+    "6b4226",
+    "1e9e3a",
+    "137a2e"
+   ],
+   "size": [
+    27.8,
+    34.5,
+    27.8
+   ],
+   "n": 44
+  },
+  "JungleFern": {
+   "classes": "Block:39",
+   "copies": 3,
+   "colors": [
+    "137a2e",
+    "1e9e3a",
+    "5cc73f"
+   ],
+   "size": [
+    14.5,
+    5.7,
+    14.5
+   ],
+   "n": 39
+  },
+  "JungleGrass": {
+   "classes": "Block:18",
+   "copies": 4,
+   "colors": [
+    "1e9e3a",
+    "137a2e"
+   ],
+   "size": [
+    5.6,
+    5.2,
+    1.7
+   ],
+   "n": 18
+  },
+  "JungleHangingVines": {
+   "classes": "Block:48",
+   "copies": 4,
+   "colors": [
+    "2e8a34",
+    "1e9e3a",
+    "5cc73f",
+    "3fb83a"
+   ],
+   "size": [
+    9.2,
+    10.1,
+    4.1
+   ],
+   "n": 48
+  },
+  "JungleVineTree": {
+   "classes": "Block:46",
+   "copies": 4,
+   "colors": [
+    "2e8a34",
+    "6b4226",
+    "1e9e3a",
+    "5cc73f"
+   ],
+   "size": [
+    20.2,
+    33,
+    11.4
+   ],
+   "n": 46
+  },
+  "JungleElephantEar": {
+   "classes": "Block:31",
+   "copies": 2,
+   "colors": [
+    "1e9e3a",
+    "3f8a30",
+    "137a2e"
+   ],
+   "size": [
+    9.6,
+    6.7,
+    9.9
+   ],
+   "n": 31
+  },
+  "JungleMonstera": {
+   "classes": "Block:31",
+   "copies": 2,
+   "colors": [
+    "137a2e",
+    "3f8a30",
+    "1e9e3a"
+   ],
+   "size": [
+    11.4,
+    6.2,
+    11.4
+   ],
+   "n": 31
+  },
+  "JungleRock": {
+   "classes": "WedgePart:4,Block:27",
+   "copies": 5,
+   "colors": [
+    "1e9e3a",
+    "7e8c78",
+    "2e8a34",
+    "3fb83a"
+   ],
+   "size": [
+    13.2,
+    8.4,
+    8.6
+   ],
+   "n": 31
+  }
+ },
+ "CursedCarnival": {
+  "CursedCarnivalProp": {
+   "classes": "Block:5",
+   "copies": 407,
+   "colors": [
+    "1e1923",
+    "6e3296"
+   ],
+   "size": [
+    1.2,
+    7.1,
+    1.2
+   ],
+   "n": 5
+  }
+ },
+ "EclipseKingdom": {
+  "EclipseKingdomProp": {
+   "classes": "Cylinder:1,Block:1,Ball:1",
+   "copies": 403,
+   "colors": [
+    "aa9878",
+    "d6c4a0",
+    "aac8ff"
+   ],
+   "size": [
+    2.1,
+    6.5,
+    2.1
+   ],
+   "n": 3
+  }
+ },
+ "Winter": {
+  "WinterBareTree": {
+   "classes": "Block:34",
+   "copies": 4,
+   "colors": [
+    "4e443d",
+    "6e625a",
+    "f4f8fb",
+    "6ec3e8"
+   ],
+   "size": [
+    13.4,
+    20.3,
+    8.6
+   ],
+   "n": 34
+  },
+  "WinterHotSpring": {
+   "classes": "Block:17",
+   "copies": 1,
+   "colors": [
+    "e8f3f7",
+    "7e7a74",
+    "5e5a55",
+    "f4f8fb"
+   ],
+   "size": [
+    14.4,
+    7.5,
+    11.6
+   ],
+   "n": 17
+  },
+  "WinterIceCave": {
+   "classes": "WedgePart:4,Block:18",
+   "copies": 1,
+   "colors": [
+    "f4f8fb",
+    "6ec3e8",
+    "d6e4ee",
+    "a9e3f7"
+   ],
+   "size": [
+    14.8,
+    9.8,
+    15.4
+   ],
+   "n": 22
+  },
+  "WinterPine": {
+   "classes": "Block:76",
+   "copies": 20,
+   "colors": [
+    "f4f8fb",
+    "2a6b55",
+    "1e5242",
+    "d6e4ee"
+   ],
+   "size": [
+    14.8,
+    40.1,
+    14.8
+   ],
+   "n": 76
+  },
+  "WinterFrostGrass": {
+   "classes": "Block:15",
+   "copies": 2,
+   "colors": [
+    "c9d6b8",
+    "9fb292",
+    "f4f8fb",
+    "d6e4ee"
+   ],
+   "size": [
+    4.6,
+    4.2,
+    4.5
+   ],
+   "n": 15
+  },
+  "WinterFrozenPond": {
+   "classes": "Block:14",
+   "copies": 1,
+   "colors": [
+    "f4f8fb",
+    "4f9fc4",
+    "8fcbe3",
+    "7e7a74"
+   ],
+   "size": [
+    18.3,
+    2.8,
+    15.3
+   ],
+   "n": 14
+  },
+  "WinterBush": {
+   "classes": "Block:7",
+   "copies": 2,
+   "colors": [
+    "f4f8fb",
+    "22553a",
+    "d6e4ee",
+    "2e6b4a"
+   ],
+   "size": [
+    9.5,
+    6.4,
+    7.8
+   ],
+   "n": 7
+  },
+  "WinterFrozenLog": {
+   "classes": "Block:13",
+   "copies": 1,
+   "colors": [
+    "6ec3e8",
+    "f4f8fb",
+    "4e4034",
+    "c9b49a"
+   ],
+   "size": [
+    21,
+    6.1,
+    7.4
+   ],
+   "n": 13
+  },
+  "WinterRock": {
+   "classes": "Block:13",
+   "copies": 6,
+   "colors": [
+    "6ec3e8",
+    "5e5a55",
+    "f4f8fb",
+    "7e7a74"
+   ],
+   "size": [
+    12,
+    6.6,
+    8.6
+   ],
+   "n": 13
+  },
+  "WinterSnowDrift": {
+   "classes": "WedgePart:2,Block:8",
+   "copies": 4,
+   "colors": [
+    "f4f8fb",
+    "d6e4ee"
+   ],
+   "size": [
+    13.9,
+    3.8,
+    8.9
+   ],
+   "n": 10
+  },
+  "WinterIceSpikes": {
+   "classes": "Block:33",
+   "copies": 6,
+   "colors": [
+    "a9e3f7",
+    "6ec3e8",
+    "f4f8fb"
+   ],
+   "size": [
+    8.1,
+    19.8,
+    7.5
+   ],
+   "n": 33
+  },
+  "WinterBerryBush": {
+   "classes": "Block:28",
+   "copies": 3,
+   "colors": [
+    "d62828",
+    "5a4636",
+    "f4f8fb",
+    "2e6b3a"
+   ],
+   "size": [
+    7.6,
+    5.7,
+    6.7
+   ],
+   "n": 28
+  },
+  "WinterPineSmall": {
+   "classes": "WedgePart:4,Block:11",
+   "copies": 3,
+   "colors": [
+    "f4f8fb",
+    "d6e4ee",
+    "1e5242",
+    "2a6b55"
+   ],
+   "size": [
+    8.6,
+    10.5,
+    7.9
+   ],
+   "n": 15
+  },
+  "WinterGlacierBlock": {
+   "classes": "Block:9",
+   "copies": 3,
+   "colors": [
+    "f4f8fb",
+    "a9e3f7",
+    "3e9fd0",
+    "6ec3e8"
+   ],
+   "size": [
+    11.6,
+    10.5,
+    10.1
+   ],
+   "n": 9
+  },
+  "WinterIceCrystal": {
+   "classes": "Block:13",
+   "copies": 3,
+   "colors": [
+    "3e9fd0",
+    "6ec3e8",
+    "f4f8fb",
+    "a9e3f7"
+   ],
+   "size": [
+    11.2,
+    10.7,
+    8.9
+   ],
+   "n": 13
+  }
+ },
+ "DeepWaters": {
+  "DeepBrinePool": {
+   "classes": "Block:25",
+   "copies": 1,
+   "colors": [
+    "4a4058",
+    "6e6480",
+    "d9d0b8",
+    "16263a"
+   ],
+   "size": [
+    16.1,
+    1.7,
+    14.7
+   ],
+   "n": 25
+  },
+  "DeepSeaPen": {
+   "classes": "Block:28",
+   "copies": 2,
+   "colors": [
+    "e88ab0",
+    "b85a84",
+    "5cf2e6",
+    "2a3342"
+   ],
+   "size": [
+    6,
+    8.1,
+    6.3
+   ],
+   "n": 28
+  },
+  "DeepFishSkeleton": {
+   "classes": "Block:47",
+   "copies": 1,
+   "colors": [
+    "e6e0d0",
+    "b5ae9e",
+    "1c2430"
+   ],
+   "size": [
+    20.7,
+    1.4,
+    7.6
+   ],
+   "n": 47
+  },
+  "DeepAmmoniteRock": {
+   "classes": "WedgePart:4,Block:33",
+   "copies": 2,
+   "colors": [
+    "8a7456",
+    "c9b08a",
+    "5a677a",
+    "2a3342"
+   ],
+   "size": [
+    11.2,
+    5.6,
+    8.2
+   ],
+   "n": 37
+  },
+  "DeepWhaleSkeleton": {
+   "classes": "Block:73",
+   "copies": 1,
+   "colors": [
+    "e6e0d0",
+    "b5ae9e"
+   ],
+   "size": [
+    11.5,
+    5.7,
+    41.7
+   ],
+   "n": 73
+  },
+  "DeepCrinoid": {
+   "classes": "Block:47",
+   "copies": 4,
+   "colors": [
+    "f2b070",
+    "d9803a",
+    "2a3342"
+   ],
+   "size": [
+    6.4,
+    10.4,
+    4.7
+   ],
+   "n": 47
+  },
+  "DeepBambooCoral": {
+   "classes": "Block:30",
+   "copies": 3,
+   "colors": [
+    "3a2e28",
+    "eee8da",
+    "5cf2e6",
+    "2a3342"
+   ],
+   "size": [
+    9.7,
+    17.8,
+    5.8
+   ],
+   "n": 30
+  },
+  "DeepRock": {
+   "classes": "Block:12",
+   "copies": 16,
+   "colors": [
+    "3e4a5c",
+    "5cf2e6",
+    "2a3342",
+    "5a677a"
+   ],
+   "size": [
+    13.5,
+    10.4,
+    10.1
+   ],
+   "n": 12
+  },
+  "DeepGlowStalks": {
+   "classes": "Block:19",
+   "copies": 3,
+   "colors": [
+    "5cf2e6",
+    "3e6a7a",
+    "2a4a58",
+    "2a3342"
+   ],
+   "size": [
+    6.8,
+    12.2,
+    5.1
+   ],
+   "n": 19
+  },
+  "DeepGlassSponge": {
+   "classes": "Block:51",
+   "copies": 2,
+   "colors": [
+    "d8d4c4",
+    "a8a290",
+    "2a3342"
+   ],
+   "size": [
+    6.8,
+    10.7,
+    5.3
+   ],
+   "n": 51
+  },
+  "DeepAnemone": {
+   "classes": "Block:46",
+   "copies": 2,
+   "colors": [
+    "9a5ac8",
+    "5cf2e6",
+    "6a3a94",
+    "2a3342"
+   ],
+   "size": [
+    9.6,
+    5.5,
+    6.2
+   ],
+   "n": 46
+  },
+  "DeepPlesiosaurSkeleton": {
+   "classes": "Block:72",
+   "copies": 1,
+   "colors": [
+    "e6e0d0",
+    "b5ae9e",
+    "1c2430"
+   ],
+   "size": [
+    11.1,
+    22.6,
+    11.5
+   ],
+   "n": 72
+  },
+  "DeepTubeWorms": {
+   "classes": "Block:29",
+   "copies": 4,
+   "colors": [
+    "e0403a",
+    "ede6d8",
+    "a82a2a",
+    "2a3342"
+   ],
+   "size": [
+    6.8,
+    9.6,
+    5.4
+   ],
+   "n": 29
+  },
+  "DeepCliff": {
+   "classes": "Block:19",
+   "copies": 5,
+   "colors": [
+    "3e4a5c",
+    "2a3342",
+    "5cf2e6",
+    "5a677a"
+   ],
+   "size": [
+    16.7,
+    17.3,
+    8.6
+   ],
+   "n": 19
+  },
+  "DeepFissure": {
+   "classes": "Block:23",
+   "copies": 3,
+   "colors": [
+    "3e4a5c",
+    "5cf2e6",
+    "2a3342",
+    "5a677a"
+   ],
+   "size": [
+    14.2,
+    1.7,
+    6.7
+   ],
+   "n": 23
+  },
+  "DeepRockArch": {
+   "classes": "WedgePart:6,Block:20",
+   "copies": 2,
+   "colors": [
+    "3e4a5c",
+    "2a3342",
+    "5a677a",
+    "5cf2e6"
+   ],
+   "size": [
+    21.4,
+    15.4,
+    6.8
+   ],
+   "n": 26
+  },
+  "DeepVent": {
+   "classes": "Block:20",
+   "copies": 7,
+   "colors": [
+    "3a302c",
+    "221c19",
+    "2a2e36",
+    "b8733a"
+   ],
+   "size": [
+    10.9,
+    29.1,
+    8.9
+   ],
+   "n": 20
+  }
+ },
+ "Hell": {
+  "HellSpikeFence": {
+   "classes": "Block:34",
+   "copies": 3,
+   "colors": [
+    "4a4244",
+    "2a2628",
+    "140f13",
+    "a89c86"
+   ],
+   "size": [
+    15,
+    13.2,
+    3.2
+   ],
+   "n": 34
+  },
+  "HellRock": {
+   "classes": "WedgePart:4,Block:15",
+   "copies": 2,
+   "colors": [
+    "ff4a12",
+    "3f3436",
+    "2b2426",
+    "1a1517"
+   ],
+   "size": [
+    12.5,
+    5.6,
+    10.1
+   ],
+   "n": 19
+  },
+  "HellFlameVent": {
+   "classes": "Block:20",
+   "copies": 1,
+   "colors": [
+    "1a1517",
+    "2b2426",
+    "ff4a12",
+    "ffa526"
+   ],
+   "size": [
+    8.8,
+    6.2,
+    6.1
+   ],
+   "n": 20
+  },
+  "HellLavaStream": {
+   "classes": "Block:33",
+   "copies": 2,
+   "colors": [
+    "1a1517",
+    "3a1c14",
+    "2b2426",
+    "ff4a12"
+   ],
+   "size": [
+    23.2,
+    5.1,
+    10.2
+   ],
+   "n": 33
+  },
+  "HellBrazier": {
+   "classes": "Block:15",
+   "copies": 5,
+   "colors": [
+    "4a4244",
+    "2a2628",
+    "ff4a12",
+    "ffa526"
+   ],
+   "size": [
+    5.8,
+    10.9,
+    5.8
+   ],
+   "n": 15
+  },
+  "HellBeastSkull": {
+   "classes": "WedgePart:8,Block:23",
+   "copies": 1,
+   "colors": [
+    "a89c86",
+    "7e7462",
+    "140f13",
+    "3a1c14"
+   ],
+   "size": [
+    15.5,
+    14.3,
+    12.2
+   ],
+   "n": 31
+  },
+  "HellGargoyle": {
+   "classes": "Block:25",
+   "copies": 4,
+   "colors": [
+    "262024",
+    "3a3236",
+    "c4180a",
+    "4e4448"
+   ],
+   "size": [
+    9.6,
+    16.7,
+    7.1
+   ],
+   "n": 25
+  },
+  "HellBrokenGate": {
+   "classes": "Block:102",
+   "copies": 1,
+   "colors": [
+    "4a4244",
+    "1a1517",
+    "2b2426",
+    "262024"
+   ],
+   "size": [
+    25.5,
+    27.9,
+    17.4
+   ],
+   "n": 102
+  },
+  "HellTombstones": {
+   "classes": "Block:18",
+   "copies": 4,
+   "colors": [
+    "262226",
+    "3a3438",
+    "d8cbb0",
+    "ffa526"
+   ],
+   "size": [
+    12.5,
+    7.1,
+    8.5
+   ],
+   "n": 18
+  },
+  "HellSpikes": {
+   "classes": "Block:36",
+   "copies": 11,
+   "colors": [
+    "2b2426",
+    "1a1517",
+    "3f3436",
+    "ff4a12"
+   ],
+   "size": [
+    15.5,
+    16.3,
+    13.4
+   ],
+   "n": 36
+  },
+  "HellThornBush": {
+   "classes": "Block:31",
+   "copies": 3,
+   "colors": [
+    "342a2a",
+    "1e1818",
+    "c4180a"
+   ],
+   "size": [
+    8.3,
+    5.8,
+    8.8
+   ],
+   "n": 31
+  },
+  "HellLavaFall": {
+   "classes": "Block:33",
+   "copies": 2,
+   "colors": [
+    "1a1517",
+    "2b2426",
+    "ff4a12",
+    "ffa526"
+   ],
+   "size": [
+    14.9,
+    23.2,
+    15.6
+   ],
+   "n": 33
+  },
+  "HellEmberGrass": {
+   "classes": "Block:15",
+   "copies": 4,
+   "colors": [
+    "4e4648",
+    "342a2a",
+    "ff4a12"
+   ],
+   "size": [
+    3.5,
+    3.5,
+    3.3
+   ],
+   "n": 15
+  },
+  "HellRuinPillars": {
+   "classes": "Block:27",
+   "copies": 3,
+   "colors": [
+    "4e4448",
+    "3a3236",
+    "262024",
+    "c4180a"
+   ],
+   "size": [
+    15.1,
+    18,
+    9
+   ],
+   "n": 27
+  },
+  "HellLavaPool": {
+   "classes": "Block:28",
+   "copies": 4,
+   "colors": [
+    "1a1517",
+    "2b2426",
+    "3a1c14",
+    "ffa526"
+   ],
+   "size": [
+    16.1,
+    6.4,
+    13.6
+   ],
+   "n": 28
+  },
+  "HellBonePile": {
+   "classes": "Block:33",
+   "copies": 3,
+   "colors": [
+    "a89c86",
+    "7e7462",
+    "140f13",
+    "4e4648"
+   ],
+   "size": [
+    8.7,
+    3.1,
+    7.1
+   ],
+   "n": 33
+  },
+  "HellDeadTree": {
+   "classes": "Block:21",
+   "copies": 5,
+   "colors": [
+    "342a2a",
+    "1e1818",
+    "ff4a12",
+    "c4180a"
+   ],
+   "size": [
+    16,
+    19.9,
+    8.1
+   ],
+   "n": 21
+  },
+  "HellObelisk": {
+   "classes": "Block:48",
+   "copies": 4,
+   "colors": [
+    "ff4a12",
+    "1a1517",
+    "262024",
+    "3a3236"
+   ],
+   "size": [
+    12,
+    21,
+    12
+   ],
+   "n": 48
+  },
+  "HellSpireRock": {
+   "classes": "Block:68",
+   "copies": 11,
+   "colors": [
+    "1a1517",
+    "2b2426",
+    "3f3436",
+    "3a1c14"
+   ],
+   "size": [
+    15.3,
+    23.9,
+    13.1
+   ],
+   "n": 68
+  }
+ },
+ "Mountains": {
+  "MountainJuniper": {
+   "classes": "Block:20",
+   "copies": 1,
+   "colors": [
+    "6e4a30",
+    "7a8fc0",
+    "5f8a6e",
+    "456b53"
+   ],
+   "size": [
+    12.5,
+    5.3,
+    9.1
+   ],
+   "n": 20
+  },
+  "MountainCairn": {
+   "classes": "Block:11",
+   "copies": 1,
+   "colors": [
+    "a7a39d",
+    "7f7b75",
+    "c8c3ba",
+    "9dae5a"
+   ],
+   "size": [
+    6.5,
+    5.8,
+    4.7
+   ],
+   "n": 11
+  },
+  "MountainDeadPine": {
+   "classes": "Block:11",
+   "copies": 4,
+   "colors": [
+    "a8a29a",
+    "7e7870"
+   ],
+   "size": [
+    6.2,
+    19.1,
+    4.5
+   ],
+   "n": 11
+  },
+  "MountainRocNest": {
+   "classes": "Block:61",
+   "copies": 1,
+   "colors": [
+    "6e4a2e",
+    "8a6440",
+    "ede6d6",
+    "b8a58a"
+   ],
+   "size": [
+    15.9,
+    5.6,
+    15.1
+   ],
+   "n": 61
+  },
+  "MountainGrass": {
+   "classes": "Block:18",
+   "copies": 6,
+   "colors": [
+    "9dae5a",
+    "6e8a45",
+    "d9cf8a"
+   ],
+   "size": [
+    4.3,
+    4.3,
+    4.5
+   ],
+   "n": 18
+  },
+  "MountainScree": {
+   "classes": "Block:16",
+   "copies": 2,
+   "colors": [
+    "7f7b75",
+    "c8c3ba",
+    "a7a39d"
+   ],
+   "size": [
+    9.2,
+    3.7,
+    8
+   ],
+   "n": 16
+  },
+  "MountainPine": {
+   "classes": "Block:35",
+   "copies": 17,
+   "colors": [
+    "4e7d5b",
+    "a0643e",
+    "365e45",
+    "6e4228"
+   ],
+   "size": [
+    27.9,
+    41.1,
+    22
+   ],
+   "n": 35
+  },
+  "MountainRockSlab": {
+   "classes": "Block:23",
+   "copies": 1,
+   "colors": [
+    "9dae5a",
+    "6e8a45",
+    "7f7b75",
+    "a7a39d"
+   ],
+   "size": [
+    13.9,
+    5.8,
+    11
+   ],
+   "n": 23
+  },
+  "MountainShrub": {
+   "classes": "Block:10",
+   "copies": 3,
+   "colors": [
+    "d98ab0",
+    "7fa35e",
+    "5f8547"
+   ],
+   "size": [
+    8.8,
+    6.4,
+    6.7
+   ],
+   "n": 10
+  },
+  "MountainMoss": {
+   "classes": "Block:9",
+   "copies": 2,
+   "colors": [
+    "f4f1e6",
+    "f2cf4a",
+    "557a3e",
+    "6e9650"
+   ],
+   "size": [
+    7.2,
+    2.3,
+    6.1
+   ],
+   "n": 9
+  },
+  "MountainRockSpire": {
+   "classes": "WedgePart:5,Block:25",
+   "copies": 3,
+   "colors": [
+    "c98b63",
+    "a56a45",
+    "dda784",
+    "6e8a45"
+   ],
+   "size": [
+    11.2,
+    18.6,
+    8.6
+   ],
+   "n": 30
+  },
+  "MountainBoulder": {
+   "classes": "WedgePart:4,Block:15",
+   "copies": 4,
+   "colors": [
+    "c8c3ba",
+    "9dae5a",
+    "bfc27a",
+    "a7a39d"
+   ],
+   "size": [
+    11.6,
+    6.6,
+    10.5
+   ],
+   "n": 19
+  },
+  "MountainBoulders": {
+   "classes": "WedgePart:6,Block:17",
+   "copies": 2,
+   "colors": [
+    "a7a39d",
+    "c8c3ba",
+    "7f7b75",
+    "bfc27a"
+   ],
+   "size": [
+    13.8,
+    8.4,
+    8.2
+   ],
+   "n": 23
+  },
+  "MountainFlowers": {
+   "classes": "Block:42",
+   "copies": 4,
+   "colors": [
+    "8a5cc7",
+    "b895e8",
+    "6a8f4e",
+    "557a3e"
+   ],
+   "size": [
+    4.6,
+    4.9,
+    4
+   ],
+   "n": 42
+  },
+  "MountainPool": {
+   "classes": "Block:25",
+   "copies": 1,
+   "colors": [
+    "9dae5a",
+    "6e8a45",
+    "a7a39d",
+    "7f7b75"
+   ],
+   "size": [
+    16.7,
+    3,
+    12.6
+   ],
+   "n": 25
+  },
+  "MountainGriffinPerch": {
+   "classes": "Block:31",
+   "copies": 1,
+   "colors": [
+    "a7a39d",
+    "8a5a2a",
+    "e0b040",
+    "9dae5a"
+   ],
+   "size": [
+    11.9,
+    11.2,
+    8.4
+   ],
+   "n": 31
+  }
+ },
+ "ShadowRealm": {
+  "ShadowStatue": {
+   "classes": "Block:26",
+   "copies": 10,
+   "colors": [
+    "544331",
+    "ffc85a",
+    "3c3023",
+    "705e47"
+   ],
+   "size": [
+    8.3,
+    13.1,
+    6.2
+   ],
+   "n": 26
+  },
+  "ShadowWindmill": {
+   "classes": "Block:56",
+   "copies": 3,
+   "colors": [
+    "5c4630",
+    "453524",
+    "ffc85a",
+    "281811"
+   ],
+   "size": [
+    33.2,
+    45.2,
+    15.9
+   ],
+   "n": 56
+  },
+  "ShadowWebRock": {
+   "classes": "Block:6",
+   "copies": 7,
+   "colors": [
+    "392d20",
+    "a3a2a5",
+    "34271c",
+    "ebe8c5"
+   ],
+   "size": [
+    13.7,
+    13.5,
+    7.1
+   ],
+   "n": 6
+  },
+  "ShadowRoots": {
+   "classes": "Block:22",
+   "copies": 1,
+   "colors": [
+    "312319",
+    "24150f",
+    "3c3023",
+    "ffc85a"
+   ],
+   "size": [
+    14.9,
+    5.3,
+    8.2
+   ],
+   "n": 22
+  },
+  "ShadowCrag": {
+   "classes": "Block:13",
+   "copies": 8,
+   "colors": [
+    "34271c",
+    "473929",
+    "ebe8c5",
+    "a3a2a5"
+   ],
+   "size": [
+    11.8,
+    27.9,
+    10.7
+   ],
+   "n": 13
+  },
+  "ShadowLantern": {
+   "classes": "Block:15",
+   "copies": 5,
+   "colors": [
+    "2c1c14",
+    "5c4630",
+    "453524",
+    "34271c"
+   ],
+   "size": [
+    5.3,
+    10.6,
+    3.5
+   ],
+   "n": 15
+  },
+  "ShadowWalkway": {
+   "classes": "Block:30",
+   "copies": 3,
+   "colors": [
+    "5c4630",
+    "453524",
+    "2c1c14",
+    "ffc85a"
+   ],
+   "size": [
+    15.6,
+    10.2,
+    7.9
+   ],
+   "n": 30
+  },
+  "ShadowMistBank": {
+   "classes": "Block:4",
+   "copies": 8,
+   "colors": [
+    "d8c7a1",
+    "a88b71"
+   ],
+   "size": [
+    14.4,
+    2.4,
+    8
+   ],
+   "n": 4
+  },
+  "ShadowSwampPool": {
+   "classes": "Block:26",
+   "copies": 1,
+   "colors": [
+    "3c3023",
+    "2f2017",
+    "4e3d2d",
+    "34271c"
+   ],
+   "size": [
+    19.9,
+    5.3,
+    16.4
+   ],
+   "n": 26
+  },
+  "ShadowPortal": {
+   "classes": "Block:28",
+   "copies": 3,
+   "colors": [
+    "ffc85a",
+    "544331",
+    "705e47",
+    "ebe8c5"
+   ],
+   "size": [
+    12.8,
+    23,
+    7.1
+   ],
+   "n": 28
+  },
+  "ShadowBats": {
+   "classes": "Block:31",
+   "copies": 3,
+   "colors": [
+    "281811",
+    "ffdc50",
+    "c4d0d6"
+   ],
+   "size": [
+    12.6,
+    13.8,
+    7.5
+   ],
+   "n": 31
+  },
+  "ShadowFence": {
+   "classes": "Block:33",
+   "copies": 8,
+   "colors": [
+    "2c1c14",
+    "544331",
+    "3c3023",
+    "705e47"
+   ],
+   "size": [
+    15.3,
+    8.8,
+    2.5
+   ],
+   "n": 33
+  },
+  "ShadowLampPost": {
+   "classes": "Block:20",
+   "copies": 4,
+   "colors": [
+    "2c1c14",
+    "3c3023",
+    "ffc85a",
+    "544331"
+   ],
+   "size": [
+    5.3,
+    14.7,
+    2.6
+   ],
+   "n": 20
+  },
+  "ShadowCaveArch": {
+   "classes": "Block:17",
+   "copies": 6,
+   "colors": [
+    "34271c",
+    "473929",
+    "ebe8c5",
+    "ffc85a"
+   ],
+   "size": [
+    37.1,
+    33.8,
+    10.5
+   ],
+   "n": 17
+  },
+  "ShadowRavenTree": {
+   "classes": "Block:62",
+   "copies": 8,
+   "colors": [
+    "312319",
+    "392d20",
+    "281811",
+    "4f3f2e"
+   ],
+   "size": [
+    18.2,
+    19.3,
+    17.6
+   ],
+   "n": 62
+  },
+  "ShadowCandles": {
+   "classes": "Block:12",
+   "copies": 4,
+   "colors": [
+    "e1ca85",
+    "ffc85a",
+    "3c3023",
+    "705e47"
+   ],
+   "size": [
+    5.7,
+    4.6,
+    4.7
+   ],
+   "n": 12
+  },
+  "ShadowOwlTree": {
+   "classes": "Block:46",
+   "copies": 10,
+   "colors": [
+    "312319",
+    "392d20",
+    "24150f",
+    "3c3023"
+   ],
+   "size": [
+    32,
+    21.1,
+    14.6
+   ],
+   "n": 46
+  },
+  "ShadowThornBush": {
+   "classes": "Block:16",
+   "copies": 7,
+   "colors": [
+    "24150f",
+    "2f2017",
+    "ffc85a"
+   ],
+   "size": [
+    7.2,
+    4.6,
+    7.7
+   ],
+   "n": 16
+  },
+  "ShadowStairs": {
+   "classes": "Block:36",
+   "copies": 3,
+   "colors": [
+    "544331",
+    "705e47",
+    "473929",
+    "2c1c14"
+   ],
+   "size": [
+    17,
+    34.4,
+    21.4
+   ],
+   "n": 36
+  },
+  "ShadowCrystals": {
+   "classes": "Block:14",
+   "copies": 9,
+   "colors": [
+    "ebe8c5",
+    "34271c",
+    "473929"
+   ],
+   "size": [
+    9.5,
+    14.2,
+    9.1
+   ],
+   "n": 14
+  },
+  "ShadowMistFall": {
+   "classes": "Block:31",
+   "copies": 2,
+   "colors": [
+    "d8c7a1",
+    "a88b71",
+    "34271c",
+    "473929"
+   ],
+   "size": [
+    17.8,
+    45.6,
+    12.9
+   ],
+   "n": 31
+  },
+  "ShadowMushrooms": {
+   "classes": "Block:23",
+   "copies": 7,
+   "colors": [
+    "d6c29a",
+    "ffc85a",
+    "b79b7b",
+    "3c3023"
+   ],
+   "size": [
+    7.4,
+    8.4,
+    6.6
+   ],
+   "n": 23
+  },
+  "ShadowRock": {
+   "classes": "Block:5",
+   "copies": 11,
+   "colors": [
+    "34271c",
+    "473929",
+    "ebe8c5"
+   ],
+   "size": [
+    8.1,
+    13,
+    5.6
+   ],
+   "n": 5
+  },
+  "ShadowDen": {
+   "classes": "Block:13",
+   "copies": 9,
+   "colors": [
+    "34271c",
+    "473929",
+    "ffdc50",
+    "0e0806"
+   ],
+   "size": [
+    14.5,
+    15.4,
+    11.1
+   ],
+   "n": 13
+  },
+  "ShadowGrass": {
+   "classes": "Block:10",
+   "copies": 6,
+   "colors": [
+    "3c3023",
+    "4e3d2d"
+   ],
+   "size": [
+    3.1,
+    3.5,
+    2.9
+   ],
+   "n": 10
+  },
+  "ShadowGlowPool": {
+   "classes": "Block:20",
+   "copies": 2,
+   "colors": [
+    "ffc85a",
+    "34271c",
+    "473929",
+    "3c3023"
+   ],
+   "size": [
+    17.6,
+    4.1,
+    14.7
+   ],
+   "n": 20
+  },
+  "ShadowObelisk": {
+   "classes": "Block:24",
+   "copies": 11,
+   "colors": [
+    "ffc85a",
+    "3c3023",
+    "544331",
+    "705e47"
+   ],
+   "size": [
+    8.8,
+    25.6,
+    9.1
+   ],
+   "n": 24
+  },
+  "ShadowSpire": {
+   "classes": "Block:50",
+   "copies": 8,
+   "colors": [
+    "ffc85a",
+    "544331",
+    "3c3023",
+    "705e47"
+   ],
+   "size": [
+    12.7,
+    39.5,
+    12.6
+   ],
+   "n": 50
+  },
+  "ShadowTwistedTree": {
+   "classes": "Block:80",
+   "copies": 7,
+   "colors": [
+    "312319",
+    "392d20",
+    "24150f",
+    "ffc85a"
+   ],
+   "size": [
+    21.4,
+    24.3,
+    28.1
+   ],
+   "n": 80
+  },
+  "ShadowRuinWall": {
+   "classes": "Block:21",
+   "copies": 5,
+   "colors": [
+    "705e47",
+    "544331",
+    "3c3023",
+    "ebe8c5"
+   ],
+   "size": [
+    19.3,
+    16.2,
+    7.5
+   ],
+   "n": 21
+  },
+  "ShadowThornTree": {
+   "classes": "Block:70",
+   "copies": 5,
+   "colors": [
+    "2f2017",
+    "392d20",
+    "24150f",
+    "ffc85a"
+   ],
+   "size": [
+    13.5,
+    20.7,
+    14.6
+   ],
+   "n": 70
+  }
+ },
+ "NuclearWasteland": {
+  "NuclearWastelandProp": {
+   "classes": "Block:3",
+   "copies": 406,
+   "colors": [
+    "84847b",
+    "a1a196",
+    "85857c"
+   ],
+   "size": [
+    5.5,
+    3.7,
+    5.1
+   ],
+   "n": 3
+  }
+ },
+ "HarvestFields": {
+  "HarvestFieldsProp": {
+   "classes": "Block:2",
+   "copies": 247,
+   "colors": [
+    "d6b05c",
+    "a08445"
+   ],
+   "size": [
+    3.7,
+    2.4,
+    2.4
+   ],
+   "n": 2
+  }
+ },
+ "Ocean": {
+  "OceanStarfish": {
+   "classes": "Block:40",
+   "copies": 2,
+   "colors": [
+    "ff7a3d",
+    "e8566b",
+    "ffc08a",
+    "b8a27e"
+   ],
+   "size": [
+    8.7,
+    1,
+    6.5
+   ],
+   "n": 40
+  },
+  "OceanGiantClam": {
+   "classes": "Block:16",
+   "copies": 1,
+   "colors": [
+    "a99cc4",
+    "fff7ee",
+    "d9d2e6",
+    "3fa7d6"
+   ],
+   "size": [
+    6.8,
+    7.7,
+    6.5
+   ],
+   "n": 16
+  },
+  "OceanSponge": {
+   "classes": "Block:15",
+   "copies": 2,
+   "colors": [
+    "ffb23d",
+    "c77a1e",
+    "ffd27f"
+   ],
+   "size": [
+    7.2,
+    6,
+    5.1
+   ],
+   "n": 15
+  },
+  "OceanBubbleVent": {
+   "classes": "Block:24",
+   "copies": 1,
+   "colors": [
+    "5a4e4a",
+    "e6fbff",
+    "3a302c",
+    "d98b3a"
+   ],
+   "size": [
+    8.1,
+    18.7,
+    6.4
+   ],
+   "n": 24
+  },
+  "OceanCoralTable": {
+   "classes": "Block:16",
+   "copies": 2,
+   "colors": [
+    "9b5de5",
+    "c39bf2",
+    "6e3cb0"
+   ],
+   "size": [
+    12.5,
+    8.1,
+    10.4
+   ],
+   "n": 16
+  },
+  "OceanShipwreck": {
+   "classes": "Block:52",
+   "copies": 1,
+   "colors": [
+    "54361f",
+    "7a5234",
+    "f2dc8e",
+    "e8e0d0"
+   ],
+   "size": [
+    15.8,
+    17.6,
+    25
+   ],
+   "n": 52
+  },
+  "OceanCoralBrain": {
+   "classes": "WedgePart:4,Block:14",
+   "copies": 2,
+   "colors": [
+    "f4c542",
+    "d9a520"
+   ],
+   "size": [
+    11,
+    4.9,
+    8.2
+   ],
+   "n": 18
+  },
+  "OceanAnemone": {
+   "classes": "Block:52",
+   "copies": 1,
+   "colors": [
+    "fff0f5",
+    "ff8fb8",
+    "c8507a"
+   ],
+   "size": [
+    8.1,
+    4.9,
+    6.9
+   ],
+   "n": 52
+  },
+  "OceanCoralTube": {
+   "classes": "Block:22",
+   "copies": 2,
+   "colors": [
+    "7a1e2a",
+    "ff8a8e",
+    "ff5a5f"
+   ],
+   "size": [
+    5.9,
+    6,
+    5.2
+   ],
+   "n": 22
+  },
+  "OceanKelp": {
+   "classes": "Block:63",
+   "copies": 11,
+   "colors": [
+    "55721c",
+    "7a9a2a",
+    "b5b83a"
+   ],
+   "size": [
+    7.7,
+    31.2,
+    6.9
+   ],
+   "n": 63
+  },
+  "OceanAnchor": {
+   "classes": "WedgePart:2,Block:19",
+   "copies": 1,
+   "colors": [
+    "4a4f57",
+    "a0522d",
+    "f2dc8e"
+   ],
+   "size": [
+    14.1,
+    8,
+    13.1
+   ],
+   "n": 21
+  },
+  "OceanCoralBranch": {
+   "classes": "Block:39",
+   "copies": 2,
+   "colors": [
+    "ff8a3d",
+    "ffb27a",
+    "d9662a"
+   ],
+   "size": [
+    10.8,
+    9.3,
+    9.2
+   ],
+   "n": 39
+  },
+  "OceanUrchins": {
+   "classes": "Block:39",
+   "copies": 2,
+   "colors": [
+    "8e44b8",
+    "5b2a86"
+   ],
+   "size": [
+    8,
+    3.3,
+    5.4
+   ],
+   "n": 39
+  },
+  "OceanTreasureChest": {
+   "classes": "Block:16",
+   "copies": 1,
+   "colors": [
+    "f2c230",
+    "7a5234",
+    "3fb6e8",
+    "f2dc8e"
+   ],
+   "size": [
+    8,
+    5,
+    6.3
+   ],
+   "n": 16
+  },
+  "OceanSeagrass": {
+   "classes": "Block:22",
+   "copies": 13,
+   "colors": [
+    "2a9a55",
+    "3fbf6a"
+   ],
+   "size": [
+    4.8,
+    8.8,
+    4.7
+   ],
+   "n": 22
+  },
+  "OceanRock": {
+   "classes": "WedgePart:4,Block:16",
+   "copies": 10,
+   "colors": [
+    "8e9baa",
+    "e8e0d0",
+    "4f5b69",
+    "6f7d8c"
+   ],
+   "size": [
+    12.6,
+    5.4,
+    8.1
+   ],
+   "n": 20
+  },
+  "OceanCoralFan": {
+   "classes": "Block:46",
+   "copies": 2,
+   "colors": [
+    "ff6fa8",
+    "d94c86",
+    "ffb3d1"
+   ],
+   "size": [
+    9.6,
+    7.7,
+    5.6
+   ],
+   "n": 46
+  },
+  "OceanCoralFinger": {
+   "classes": "Block:23",
+   "copies": 2,
+   "colors": [
+    "b6e35a",
+    "d8f59a",
+    "8cbf3a"
+   ],
+   "size": [
+    5.5,
+    4.4,
+    4.9
+   ],
+   "n": 23
+  }
+ },
+ "Forest": {
+  "ForestBush": {
+   "classes": "Block:4",
+   "copies": 8,
+   "colors": [
+    "79ff13"
+   ],
+   "size": [
+    9.5,
+    4,
+    6.5
+   ],
+   "n": 4
+  },
+  "ForestRock": {
+   "classes": "WedgePart:2,Block:9",
+   "copies": 3,
+   "colors": [
+    "79ff13",
+    "c2baae",
+    "968d82"
+   ],
+   "size": [
+    9.7,
+    8,
+    6.6
+   ],
+   "n": 11
+  },
+  "ForestStump": {
+   "classes": "WedgePart:4,Block:14",
+   "copies": 1,
+   "colors": [
+    "b8612f",
+    "a3ff1a",
+    "f2c47e",
+    "ff9f1c"
+   ],
+   "size": [
+    9.8,
+    5.3,
+    9
+   ],
+   "n": 18
+  },
+  "ForestTree": {
+   "classes": "WedgePart:4,Block:14",
+   "copies": 15,
+   "colors": [
+    "b8612f",
+    "a3ff1a",
+    "79ff13"
+   ],
+   "size": [
+    21,
+    32.2,
+    14.6
+   ],
+   "n": 18
+  },
+  "ForestFern": {
+   "classes": "Block:23",
+   "copies": 2,
+   "colors": [
+    "9bff3d",
+    "45d62a"
+   ],
+   "size": [
+    7.1,
+    3,
+    7.1
+   ],
+   "n": 23
+  },
+  "ForestGrassPatch": {
+   "classes": "Block:3",
+   "copies": 10,
+   "colors": [
+    "79ff13"
+   ],
+   "size": [
+    2.5,
+    2.5,
+    2
+   ],
+   "n": 3
+  }
+ },
+ "Taiga": {
+  "TaigaShrubOrange": {
+   "classes": "Block:19",
+   "copies": 3,
+   "colors": [
+    "6b4a30",
+    "c0392b",
+    "f2c230",
+    "e07b2a"
+   ],
+   "size": [
+    8,
+    6.3,
+    7.2
+   ],
+   "n": 19
+  },
+  "TaigaMoss": {
+   "classes": "Block:11",
+   "copies": 3,
+   "colors": [
+    "c9d18a",
+    "b5703a",
+    "efe3c8",
+    "4f9a3a"
+   ],
+   "size": [
+    7.9,
+    1.9,
+    7.5
+   ],
+   "n": 11
+  },
+  "TaigaBurrow": {
+   "classes": "WedgePart:4,Block:16",
+   "copies": 2,
+   "colors": [
+    "6b4a30",
+    "4a3222",
+    "8db33a",
+    "5e8a2a"
+   ],
+   "size": [
+    9,
+    4,
+    10.2
+   ],
+   "n": 20
+  },
+  "TaigaSpruceYoung": {
+   "classes": "Block:16",
+   "copies": 2,
+   "colors": [
+    "155f2a",
+    "1f7a35",
+    "3e3026",
+    "36a043"
+   ],
+   "size": [
+    6.9,
+    13.5,
+    6.9
+   ],
+   "n": 16
+  },
+  "TaigaRock": {
+   "classes": "WedgePart:4,Block:15",
+   "copies": 4,
+   "colors": [
+    "a9a9a0",
+    "66665f",
+    "8c8c84",
+    "4f9a3a"
+   ],
+   "size": [
+    12.7,
+    5.9,
+    8.8
+   ],
+   "n": 19
+  },
+  "TaigaStump": {
+   "classes": "WedgePart:4,Block:16",
+   "copies": 1,
+   "colors": [
+    "3e3026",
+    "b5703a",
+    "8a4b2a",
+    "5a4636"
+   ],
+   "size": [
+    10.9,
+    4.3,
+    10
+   ],
+   "n": 20
+  },
+  "TaigaCave": {
+   "classes": "WedgePart:4,Block:26",
+   "copies": 1,
+   "colors": [
+    "8c8c84",
+    "a9a9a0",
+    "8db33a",
+    "66665f"
+   ],
+   "size": [
+    15.5,
+    15.5,
+    15.5
+   ],
+   "n": 30
+  },
+  "TaigaBirch": {
+   "classes": "Block:26",
+   "copies": 5,
+   "colors": [
+    "2e2a26",
+    "edeae0",
+    "f2c230",
+    "d99a1e"
+   ],
+   "size": [
+    16,
+    34.4,
+    10.7
+   ],
+   "n": 26
+  },
+  "TaigaFir": {
+   "classes": "Block:22",
+   "copies": 4,
+   "colors": [
+    "1f7a35",
+    "155f2a",
+    "3e3026",
+    "36a043"
+   ],
+   "size": [
+    16.4,
+    25.5,
+    16.4
+   ],
+   "n": 22
+  },
+  "TaigaBogPond": {
+   "classes": "Block:26",
+   "copies": 1,
+   "colors": [
+    "8db33a",
+    "f4f1e6",
+    "4f9a3a",
+    "6fa3b3"
+   ],
+   "size": [
+    15.4,
+    4.8,
+    13.3
+   ],
+   "n": 26
+  },
+  "TaigaFallenLog": {
+   "classes": "Block:21",
+   "copies": 1,
+   "colors": [
+    "8db33a",
+    "3e3026",
+    "b5703a",
+    "5e8a2a"
+   ],
+   "size": [
+    20.5,
+    7.7,
+    7.9
+   ],
+   "n": 21
+  },
+  "TaigaTundraPatch": {
+   "classes": "Block:18",
+   "copies": 4,
+   "colors": [
+    "8db33a",
+    "8e2a22",
+    "e07b2a",
+    "c0392b"
+   ],
+   "size": [
+    7.7,
+    2.8,
+    7
+   ],
+   "n": 18
+  },
+  "TaigaBush": {
+   "classes": "Block:5",
+   "copies": 2,
+   "colors": [
+    "3f8a3a",
+    "2c6b2c"
+   ],
+   "size": [
+    11.7,
+    6.8,
+    8.3
+   ],
+   "n": 5
+  },
+  "TaigaBerryBush": {
+   "classes": "Block:12",
+   "copies": 3,
+   "colors": [
+    "3a4f9a",
+    "c0392b",
+    "8e2a22",
+    "e07b2a"
+   ],
+   "size": [
+    10.2,
+    5.8,
+    7.3
+   ],
+   "n": 12
+  },
+  "TaigaGrass": {
+   "classes": "Block:16",
+   "copies": 4,
+   "colors": [
+    "5e8a2a",
+    "8db33a",
+    "d9b44a"
+   ],
+   "size": [
+    3.6,
+    4,
+    3.7
+   ],
+   "n": 16
+  },
+  "TaigaSpruce": {
+   "classes": "Block:36",
+   "copies": 15,
+   "colors": [
+    "155f2a",
+    "1f7a35",
+    "3e3026",
+    "36a043"
+   ],
+   "size": [
+    15,
+    36.4,
+    15
+   ],
+   "n": 36
+  },
+  "TaigaFern": {
+   "classes": "Block:22",
+   "copies": 2,
+   "colors": [
+    "c9a73a",
+    "3f7a2a",
+    "6e9e32"
+   ],
+   "size": [
+    10.6,
+    3.4,
+    10.5
+   ],
+   "n": 22
+  },
+  "TaigaSpruceGiant": {
+   "classes": "WedgePart:4,Block:44",
+   "copies": 6,
+   "colors": [
+    "155f2a",
+    "1f7a35",
+    "3e3026",
+    "36a043"
+   ],
+   "size": [
+    21.1,
+    49.9,
+    21.1
+   ],
+   "n": 48
+  }
+ },
+ "MythicalParadise": {
+  "MythicStream": {
+   "classes": "Block:26",
+   "copies": 2,
+   "colors": [
+    "1fa89a",
+    "1e1a36",
+    "2fd4f0",
+    "2e2a4a"
+   ],
+   "size": [
+    23.2,
+    3.2,
+    10.2
+   ],
+   "n": 26
+  },
+  "MythicPond": {
+   "classes": "Block:25",
+   "copies": 3,
+   "colors": [
+    "1fa89a",
+    "433e66",
+    "ff4fe0",
+    "2e2a4a"
+   ],
+   "size": [
+    15.6,
+    3.4,
+    12.7
+   ],
+   "n": 25
+  },
+  "MythicGlowGrass": {
+   "classes": "Block:17",
+   "copies": 2,
+   "colors": [
+    "147a78",
+    "1fa89a",
+    "3fffe8"
+   ],
+   "size": [
+    3.4,
+    3.7,
+    3.2
+   ],
+   "n": 17
+  },
+  "MythicGlowMushrooms": {
+   "classes": "Block:36",
+   "copies": 3,
+   "colors": [
+    "3fffe8",
+    "ff4fe0",
+    "8a3de0",
+    "d8d0f0"
+   ],
+   "size": [
+    9.2,
+    10.6,
+    8.2
+   ],
+   "n": 36
+  },
+  "MythicGiantFlower": {
+   "classes": "Block:37",
+   "copies": 2,
+   "colors": [
+    "1fa89a",
+    "147a78",
+    "ff4fe0",
+    "ffd86a"
+   ],
+   "size": [
+    9.1,
+    7,
+    9.4
+   ],
+   "n": 37
+  },
+  "MythicBush": {
+   "classes": "Block:10",
+   "copies": 7,
+   "colors": [
+    "3fffe8",
+    "b45cff",
+    "147a78",
+    "1fa89a"
+   ],
+   "size": [
+    8.5,
+    6.3,
+    6.9
+   ],
+   "n": 10
+  },
+  "MythicSapling": {
+   "classes": "Block:11",
+   "copies": 2,
+   "colors": [
+    "2a2040",
+    "1fa89a",
+    "3fffe8",
+    "1c1530"
+   ],
+   "size": [
+    7,
+    9.9,
+    4.3
+   ],
+   "n": 11
+  },
+  "MythicWillow": {
+   "classes": "Block:34",
+   "copies": 6,
+   "colors": [
+    "8a3de0",
+    "ff4fe0",
+    "b45cff",
+    "2a2040"
+   ],
+   "size": [
+    15.5,
+    25.3,
+    15
+   ],
+   "n": 34
+  },
+  "MythicRock": {
+   "classes": "WedgePart:4,Block:15",
+   "copies": 1,
+   "colors": [
+    "3fffe8",
+    "433e66",
+    "2e2a4a",
+    "1e1a36"
+   ],
+   "size": [
+    12.9,
+    6.4,
+    9.3
+   ],
+   "n": 19
+  },
+  "MythicWaterfall": {
+   "classes": "Block:41",
+   "copies": 4,
+   "colors": [
+    "3fffe8",
+    "1e1a36",
+    "2e2a4a",
+    "b8fbff"
+   ],
+   "size": [
+    12.7,
+    16.6,
+    13.4
+   ],
+   "n": 41
+  },
+  "MythicRuneStone": {
+   "classes": "Block:17",
+   "copies": 5,
+   "colors": [
+    "3fffe8",
+    "1e1a36",
+    "b45cff",
+    "2e2a4a"
+   ],
+   "size": [
+    10.4,
+    11.5,
+    6.2
+   ],
+   "n": 17
+  },
+  "MythicBlossomTree": {
+   "classes": "Block:34",
+   "copies": 10,
+   "colors": [
+    "ff4fe0",
+    "e04fc8",
+    "a8309a",
+    "2a2040"
+   ],
+   "size": [
+    17.6,
+    21.7,
+    12.1
+   ],
+   "n": 34
+  },
+  "MythicFern": {
+   "classes": "Block:26",
+   "copies": 1,
+   "colors": [
+    "1fa89a",
+    "147a78",
+    "ff4fe0"
+   ],
+   "size": [
+    9.1,
+    3,
+    9.1
+   ],
+   "n": 26
+  },
+  "MythicPhoenixNest": {
+   "classes": "Block:23",
+   "copies": 3,
+   "colors": [
+    "a8741e",
+    "ffd86a",
+    "e0a82e",
+    "ff7a2a"
+   ],
+   "size": [
+    8.8,
+    5.9,
+    8.2
+   ],
+   "n": 23
+  },
+  "MythicSpiralFern": {
+   "classes": "Block:57",
+   "copies": 3,
+   "colors": [
+    "7cff6a",
+    "1fa89a",
+    "2e6a5a",
+    "147a78"
+   ],
+   "size": [
+    6.3,
+    11.6,
+    5.7
+   ],
+   "n": 57
+  },
+  "MythicFireflies": {
+   "classes": "Block:18",
+   "copies": 2,
+   "colors": [
+    "147a78",
+    "1fa89a",
+    "ff4fe0",
+    "3fffe8"
+   ],
+   "size": [
+    4.8,
+    8.7,
+    4.4
+   ],
+   "n": 18
+  },
+  "MythicCrystals": {
+   "classes": "Block:14",
+   "copies": 13,
+   "colors": [
+    "3fffe8",
+    "6fe8ff",
+    "b8f6ff",
+    "1e1a36"
+   ],
+   "size": [
+    9.9,
+    10.3,
+    8.2
+   ],
+   "n": 14
+  },
+  "MythicFairyRing": {
+   "classes": "Block:27",
+   "copies": 2,
+   "colors": [
+    "d8d0f0",
+    "3fffe8",
+    "ff4fe0",
+    "b45cff"
+   ],
+   "size": [
+    9.1,
+    6.3,
+    9.1
+   ],
+   "n": 27
+  },
+  "MythicGlowTree": {
+   "classes": "WedgePart:4,Block:89",
+   "copies": 8,
+   "colors": [
+    "3fffe8",
+    "1fa89a",
+    "2a2040",
+    "1c1530"
+   ],
+   "size": [
+    30.4,
+    35.1,
+    17.2
+   ],
+   "n": 93
+  },
+  "MythicFloatingIsland": {
+   "classes": "Block:22",
+   "copies": 10,
+   "colors": [
+    "3fffe8",
+    "1e1a36",
+    "2a2040",
+    "2e2a4a"
+   ],
+   "size": [
+    12.2,
+    22.1,
+    11.6
+   ],
+   "n": 22
+  },
+  "MythicBellFlowers": {
+   "classes": "Block:53",
+   "copies": 3,
+   "colors": [
+    "2e6a5a",
+    "ff4fe0",
+    "e04fc8",
+    "147a78"
+   ],
+   "size": [
+    9.2,
+    3.9,
+    9.2
+   ],
+   "n": 53
+  },
+  "MythicOrbPlant": {
+   "classes": "Block:21",
+   "copies": 3,
+   "colors": [
+    "3fffe8",
+    "2e6a5a",
+    "1fa89a",
+    "b45cff"
+   ],
+   "size": [
+    5.8,
+    8.6,
+    5.4
+   ],
+   "n": 21
+  }
+ },
+ "PhantomHarbor": {
+  "PhantomHarborProp": {
+   "classes": "Cylinder:2",
+   "copies": 253,
+   "colors": [
+    "998763",
+    "aa966e"
+   ],
+   "size": [
+    3.3,
+    1.7,
+    3.3
+   ],
+   "n": 2
+  }
+ },
+ "AncientRuins": {
+  "RuinsBush": {
+   "classes": "Block:4",
+   "copies": 7,
+   "colors": [
+    "4e9a36",
+    "3a7a2a",
+    "7fbf3f"
+   ],
+   "size": [
+    6.7,
+    4.7,
+    5.7
+   ],
+   "n": 4
+  },
+  "RuinsSphinx": {
+   "classes": "Block:27",
+   "copies": 2,
+   "colors": [
+    "ede8dc",
+    "d4ccba",
+    "b8ae9a",
+    "8fcb3a"
+   ],
+   "size": [
+    8.5,
+    10.7,
+    14.1
+   ],
+   "n": 27
+  },
+  "RuinsArch": {
+   "classes": "Block:23",
+   "copies": 2,
+   "colors": [
+    "d4ccba",
+    "ede8dc",
+    "8fcb3a",
+    "5e9a2a"
+   ],
+   "size": [
+    17.1,
+    19.5,
+    8.2
+   ],
+   "n": 23
+  },
+  "RuinsFern": {
+   "classes": "Block:22",
+   "copies": 4,
+   "colors": [
+    "4e9a36",
+    "7fbf3f",
+    "3a7a2a"
+   ],
+   "size": [
+    9,
+    3,
+    8.9
+   ],
+   "n": 22
+  },
+  "RuinsBrokenColumn": {
+   "classes": "Block:16",
+   "copies": 3,
+   "colors": [
+    "d4ccba",
+    "ede8dc",
+    "8fcb3a",
+    "b8ae9a"
+   ],
+   "size": [
+    12.5,
+    9.8,
+    10.5
+   ],
+   "n": 16
+  },
+  "RuinsStairs": {
+   "classes": "Block:18",
+   "copies": 1,
+   "colors": [
+    "8fcb3a",
+    "ede8dc",
+    "5e9a2a",
+    "d4ccba"
+   ],
+   "size": [
+    17.3,
+    6.1,
+    14.1
+   ],
+   "n": 18
+  },
+  "RuinsJungleShrine": {
+   "classes": "Block:42",
+   "copies": 4,
+   "colors": [
+    "a89e88",
+    "4e9a36",
+    "7fbf3f",
+    "c9c0aa"
+   ],
+   "size": [
+    17.7,
+    24.8,
+    17.3
+   ],
+   "n": 42
+  },
+  "RuinsLabyrinthWall": {
+   "classes": "Block:45",
+   "copies": 4,
+   "colors": [
+    "ede8dc",
+    "d4ccba",
+    "8fcb3a",
+    "5e9a2a"
+   ],
+   "size": [
+    14.3,
+    8.1,
+    14.5
+   ],
+   "n": 45
+  },
+  "RuinsColonnade": {
+   "classes": "Block:39",
+   "copies": 5,
+   "colors": [
+    "d4ccba",
+    "ede8dc",
+    "8fcb3a",
+    "b8ae9a"
+   ],
+   "size": [
+    21.8,
+    25.9,
+    11
+   ],
+   "n": 39
+  },
+  "RuinsCypress": {
+   "classes": "Block:9",
+   "copies": 11,
+   "colors": [
+    "2f7a3a",
+    "24622e",
+    "6e5a48"
+   ],
+   "size": [
+    7.2,
+    27.8,
+    7.2
+   ],
+   "n": 9
+  },
+  "RuinsBlocks": {
+   "classes": "Block:14",
+   "copies": 3,
+   "colors": [
+    "8fcb3a",
+    "5e9a2a",
+    "ede8dc",
+    "b8ae9a"
+   ],
+   "size": [
+    9.4,
+    3.5,
+    7.1
+   ],
+   "n": 14
+  },
+  "RuinsRootTree": {
+   "classes": "Block:32",
+   "copies": 6,
+   "colors": [
+    "7e6650",
+    "d4ccba",
+    "5e9a2a",
+    "a08466"
+   ],
+   "size": [
+    21.2,
+    34.4,
+    17.5
+   ],
+   "n": 32
+  },
+  "RuinsFountain": {
+   "classes": "Block:20",
+   "copies": 2,
+   "colors": [
+    "ede8dc",
+    "d4ccba",
+    "8fcb3a",
+    "4fb7d8"
+   ],
+   "size": [
+    14.6,
+    8.3,
+    12
+   ],
+   "n": 20
+  },
+  "RuinsStatueHead": {
+   "classes": "Block:18",
+   "copies": 1,
+   "colors": [
+    "8fcb3a",
+    "ede8dc",
+    "b8ae9a",
+    "5e9a2a"
+   ],
+   "size": [
+    11.4,
+    8.9,
+    8.2
+   ],
+   "n": 18
+  },
+  "RuinsFallenColumn": {
+   "classes": "Block:30",
+   "copies": 1,
+   "colors": [
+    "d4ccba",
+    "ede8dc",
+    "8fcb3a",
+    "5e9a2a"
+   ],
+   "size": [
+    20.4,
+    4,
+    5.5
+   ],
+   "n": 30
+  },
+  "RuinsGrass": {
+   "classes": "Block:17",
+   "copies": 3,
+   "colors": [
+    "5e9a2a",
+    "8fcb3a",
+    "f2d23c"
+   ],
+   "size": [
+    4,
+    3.6,
+    3.7
+   ],
+   "n": 17
+  },
+  "RuinsOliveTree": {
+   "classes": "Block:19",
+   "copies": 5,
+   "colors": [
+    "7a6250",
+    "8fb86a",
+    "6e9a52",
+    "5e4a3c"
+   ],
+   "size": [
+    14.5,
+    13,
+    7.9
+   ],
+   "n": 19
+  },
+  "RuinsColumn": {
+   "classes": "Block:14",
+   "copies": 6,
+   "colors": [
+    "d4ccba",
+    "ede8dc",
+    "8fcb3a",
+    "5e9a2a"
+   ],
+   "size": [
+    4.8,
+    19.6,
+    4.8
+   ],
+   "n": 14
+  },
+  "RuinsWall": {
+   "classes": "Block:31",
+   "copies": 2,
+   "colors": [
+    "ede8dc",
+    "d4ccba",
+    "8fcb3a",
+    "5e9a2a"
+   ],
+   "size": [
+    18.5,
+    10.6,
+    8.2
+   ],
+   "n": 31
+  }
+ },
+ "PrehistoricForest": {
+  "PrehistoricSigillaria": {
+   "classes": "WedgePart:4,Block:65",
+   "copies": 8,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "6a4226",
+    "a0522d"
+   ],
+   "size": [
+    21,
+    43.2,
+    13.9
+   ],
+   "n": 69
+  },
+  "PrehistoricFernSmall": {
+   "classes": "Block:22",
+   "copies": 2,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "5e8424"
+   ],
+   "size": [
+    8.1,
+    2.5,
+    8.1
+   ],
+   "n": 22
+  },
+  "PrehistoricFiddlehead": {
+   "classes": "Block:45",
+   "copies": 2,
+   "colors": [
+    "8a7a3a",
+    "5e4e26"
+   ],
+   "size": [
+    6.6,
+    11.8,
+    5.9
+   ],
+   "n": 45
+  },
+  "PrehistoricHorsetail": {
+   "classes": "Block:84",
+   "copies": 3,
+   "colors": [
+    "4a5e1e",
+    "6e8a2e",
+    "a0522d"
+   ],
+   "size": [
+    10.2,
+    17.9,
+    10.3
+   ],
+   "n": 84
+  },
+  "PrehistoricRock": {
+   "classes": "Block:16",
+   "copies": 4,
+   "colors": [
+    "a8967c",
+    "5e554e",
+    "443e39",
+    "6e9a2a"
+   ],
+   "size": [
+    11.5,
+    11.1,
+    10.1
+   ],
+   "n": 16
+  },
+  "PrehistoricNest": {
+   "classes": "Block:38",
+   "copies": 1,
+   "colors": [
+    "e8e0c8",
+    "7fa82e",
+    "6a4226",
+    "8a5a34"
+   ],
+   "size": [
+    11.7,
+    4.9,
+    9.3
+   ],
+   "n": 38
+  },
+  "PrehistoricReeds": {
+   "classes": "Block:16",
+   "copies": 3,
+   "colors": [
+    "4a5e1e",
+    "6e8a2e",
+    "a0522d",
+    "6e5236"
+   ],
+   "size": [
+    5.6,
+    6.8,
+    5.4
+   ],
+   "n": 16
+  },
+  "PrehistoricStump": {
+   "classes": "WedgePart:4,Block:22",
+   "copies": 2,
+   "colors": [
+    "7fa82e",
+    "6a4226",
+    "8a5a34",
+    "a8743f"
+   ],
+   "size": [
+    13.5,
+    13.2,
+    10.9
+   ],
+   "n": 26
+  },
+  "PrehistoricRaptorSkeleton": {
+   "classes": "Block:56",
+   "copies": 1,
+   "colors": [
+    "ede4cc",
+    "c2b294",
+    "7fa82e",
+    "f4f1e8"
+   ],
+   "size": [
+    15.7,
+    1.7,
+    9.7
+   ],
+   "n": 56
+  },
+  "PrehistoricCycad": {
+   "classes": "Block:36",
+   "copies": 3,
+   "colors": [
+    "7fa82e",
+    "5e8424",
+    "8a5a34",
+    "a0522d"
+   ],
+   "size": [
+    13.4,
+    11.1,
+    13.4
+   ],
+   "n": 36
+  },
+  "PrehistoricAmberRock": {
+   "classes": "WedgePart:4,Block:18",
+   "copies": 1,
+   "colors": [
+    "7fa82e",
+    "a8967c",
+    "8c7a64",
+    "6e5e4c"
+   ],
+   "size": [
+    10.7,
+    4.6,
+    6.7
+   ],
+   "n": 22
+  },
+  "PrehistoricClubmoss": {
+   "classes": "Block:17",
+   "copies": 2,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "a0522d",
+    "5e8424"
+   ],
+   "size": [
+    6.7,
+    2.7,
+    6.4
+   ],
+   "n": 17
+  },
+  "PrehistoricFallenLog": {
+   "classes": "Block:28",
+   "copies": 1,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "a8743f",
+    "8a5a34"
+   ],
+   "size": [
+    19.6,
+    5.9,
+    8.4
+   ],
+   "n": 28
+  },
+  "PrehistoricGiantFern": {
+   "classes": "Block:37",
+   "copies": 2,
+   "colors": [
+    "5e8424",
+    "7fa82e",
+    "a8c63f"
+   ],
+   "size": [
+    19.3,
+    5.6,
+    18.9
+   ],
+   "n": 37
+  },
+  "PrehistoricMudPool": {
+   "classes": "Block:17",
+   "copies": 2,
+   "colors": [
+    "6e8a2e",
+    "4a5e1e",
+    "a0522d",
+    "8c7a64"
+   ],
+   "size": [
+    15,
+    5.4,
+    13
+   ],
+   "n": 17
+  },
+  "PrehistoricScaleTree": {
+   "classes": "WedgePart:4,Block:93",
+   "copies": 10,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "8a5a34",
+    "a8743f"
+   ],
+   "size": [
+    23.1,
+    42.5,
+    11.9
+   ],
+   "n": 97
+  },
+  "PrehistoricTriceratopsSkull": {
+   "classes": "WedgePart:1,Block:31",
+   "copies": 1,
+   "colors": [
+    "ede4cc",
+    "c2b294",
+    "7fa82e",
+    "3a2a1a"
+   ],
+   "size": [
+    12.5,
+    11,
+    11.7
+   ],
+   "n": 32
+  },
+  "PrehistoricTRexSkull": {
+   "classes": "WedgePart:22,Block:27",
+   "copies": 1,
+   "colors": [
+    "f4f1e8",
+    "7fa82e",
+    "3a2a1a",
+    "c2b294"
+   ],
+   "size": [
+    13.1,
+    8.8,
+    12.5
+   ],
+   "n": 49
+  },
+  "PrehistoricTreeFern": {
+   "classes": "Block:48",
+   "copies": 6,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "6a4226",
+    "8a5a34"
+   ],
+   "size": [
+    19.6,
+    22.5,
+    18.7
+   ],
+   "n": 48
+  },
+  "PrehistoricBush": {
+   "classes": "Block:18",
+   "copies": 2,
+   "colors": [
+    "7fa82e",
+    "a8c63f",
+    "5e8424"
+   ],
+   "size": [
+    11.8,
+    7,
+    11.7
+   ],
+   "n": 18
+  },
+  "PrehistoricFootprints": {
+   "classes": "Block:18",
+   "copies": 1,
+   "colors": [
+    "523c26",
+    "6e5236"
+   ],
+   "size": [
+    7.1,
+    0.6,
+    16.9
+   ],
+   "n": 18
+  },
+  "PrehistoricSauropodRibs": {
+   "classes": "Block:103",
+   "copies": 1,
+   "colors": [
+    "ede4cc",
+    "7fa82e",
+    "c2b294",
+    "3a2a1a"
+   ],
+   "size": [
+    19.6,
+    29.9,
+    36.1
+   ],
+   "n": 103
+  }
+ },
+ "Desert": {
+  "DesertSaguaro": {
+   "classes": "Block:20",
+   "copies": 6,
+   "colors": [
+    "6fa85a",
+    "4f8a47",
+    "f5efd6"
+   ],
+   "size": [
+    8.6,
+    20.1,
+    5.1
+   ],
+   "n": 20
+  },
+  "DesertDryScrub": {
+   "classes": "Block:22",
+   "copies": 4,
+   "colors": [
+    "5e4a3c",
+    "948463",
+    "b8a57e",
+    "8f7a68"
+   ],
+   "size": [
+    5.3,
+    3.2,
+    4.4
+   ],
+   "n": 22
+  },
+  "DesertDryGrass": {
+   "classes": "Block:18",
+   "copies": 6,
+   "colors": [
+    "cdb888",
+    "9e8558"
+   ],
+   "size": [
+    4.7,
+    2.8,
+    3.5
+   ],
+   "n": 18
+  },
+  "DesertRockArch": {
+   "classes": "WedgePart:7,Block:34",
+   "copies": 2,
+   "colors": [
+    "d9955a",
+    "b0703f",
+    "ebb77e"
+   ],
+   "size": [
+    25,
+    16.5,
+    6.8
+   ],
+   "n": 41
+  },
+  "DesertRibcage": {
+   "classes": "Block:50",
+   "copies": 1,
+   "colors": [
+    "f2ead8",
+    "d6c8aa"
+   ],
+   "size": [
+    19.3,
+    5.8,
+    12.6
+   ],
+   "n": 50
+  },
+  "DesertPricklyPear": {
+   "classes": "Block:27",
+   "copies": 2,
+   "colors": [
+    "f0e6c8",
+    "8fc06a",
+    "6fa85a",
+    "c2456a"
+   ],
+   "size": [
+    8.9,
+    8.8,
+    5
+   ],
+   "n": 27
+  },
+  "DesertDeadBush": {
+   "classes": "Block:21",
+   "copies": 4,
+   "colors": [
+    "8f7a68",
+    "5e4a3c"
+   ],
+   "size": [
+    7.4,
+    6.5,
+    7.4
+   ],
+   "n": 21
+  },
+  "DesertRock": {
+   "classes": "WedgePart:5,Block:12",
+   "copies": 7,
+   "colors": [
+    "d9955a",
+    "ebb77e",
+    "b0703f"
+   ],
+   "size": [
+    13.8,
+    4.5,
+    8.1
+   ],
+   "n": 17
+  },
+  "DesertBarrelCactus": {
+   "classes": "Block:21",
+   "copies": 3,
+   "colors": [
+    "f2b33d",
+    "6fa85a",
+    "4f8a47"
+   ],
+   "size": [
+    11,
+    6,
+    6.9
+   ],
+   "n": 21
+  },
+  "DesertOrganPipe": {
+   "classes": "Block:31",
+   "copies": 2,
+   "colors": [
+    "6fa85a",
+    "4f8a47"
+   ],
+   "size": [
+    7.5,
+    14.1,
+    4.7
+   ],
+   "n": 31
+  },
+  "DesertDeadTree": {
+   "classes": "WedgePart:4,Block:38",
+   "copies": 5,
+   "colors": [
+    "5e4a3c",
+    "8f7a68"
+   ],
+   "size": [
+    25,
+    27.6,
+    14.3
+   ],
+   "n": 42
+  },
+  "DesertPalm": {
+   "classes": "Block:87",
+   "copies": 10,
+   "colors": [
+    "86a04a",
+    "c9a65a",
+    "a57b52",
+    "7f5a3b"
+   ],
+   "size": [
+    25.2,
+    23.1,
+    18.5
+   ],
+   "n": 87
+  },
+  "DesertSkull": {
+   "classes": "Block:22",
+   "copies": 1,
+   "colors": [
+    "d9c9a6",
+    "5a4636",
+    "f2ead8",
+    "d6c8aa"
+   ],
+   "size": [
+    13,
+    7.4,
+    7.6
+   ],
+   "n": 22
+  }
+ },
+ "Savana": {
+  "SavanaDeadBush": {
+   "classes": "Block:24",
+   "copies": 3,
+   "colors": [
+    "b58756",
+    "8a5e3c",
+    "d9a441",
+    "5c3d27"
+   ],
+   "size": [
+    8.2,
+    4.8,
+    6.5
+   ],
+   "n": 24
+  },
+  "SavanaEuphorbia": {
+   "classes": "Block:37",
+   "copies": 1,
+   "colors": [
+    "4db35c",
+    "37894a",
+    "ffd83b",
+    "6e4528"
+   ],
+   "size": [
+    9,
+    16.9,
+    10.1
+   ],
+   "n": 37
+  },
+  "SavanaRock": {
+   "classes": "WedgePart:10,Block:17",
+   "copies": 7,
+   "colors": [
+    "e38d5b",
+    "9e4a2e",
+    "c8653f",
+    "f5c542"
+   ],
+   "size": [
+    11,
+    5.1,
+    5.7
+   ],
+   "n": 27
+  },
+  "SavanaBush": {
+   "classes": "Block:20",
+   "copies": 6,
+   "colors": [
+    "ff7b1c",
+    "ffd93b",
+    "96d13a",
+    "5fa52a"
+   ],
+   "size": [
+    13.3,
+    7.1,
+    7.7
+   ],
+   "n": 20
+  },
+  "SavanaAcacia": {
+   "classes": "WedgePart:2,Block:20",
+   "copies": 10,
+   "colors": [
+    "6e4528",
+    "5fa52a",
+    "96d13a"
+   ],
+   "size": [
+    26.6,
+    22.3,
+    19.9
+   ],
+   "n": 22
+  },
+  "SavanaTermiteMound": {
+   "classes": "Block:23",
+   "copies": 2,
+   "colors": [
+    "c8693e",
+    "a5502e",
+    "e0885a",
+    "3a1f12"
+   ],
+   "size": [
+    9.6,
+    19.5,
+    8
+   ],
+   "n": 23
+  },
+  "SavanaGrassPatch": {
+   "classes": "Block:12",
+   "copies": 17,
+   "colors": [
+    "c98a1b",
+    "f5c542",
+    "ffe38a"
+   ],
+   "size": [
+    3.2,
+    4.2,
+    2
+   ],
+   "n": 12
+  },
+  "SavanaWaterHole": {
+   "classes": "WedgePart:1,Block:25",
+   "copies": 1,
+   "colors": [
+    "6baf3a",
+    "a6d03a",
+    "36c5f0",
+    "9a6440"
+   ],
+   "size": [
+    18.6,
+    4.9,
+    13.5
+   ],
+   "n": 26
+  },
+  "SavanaBaobab": {
+   "classes": "Block:34",
+   "copies": 5,
+   "colors": [
+    "be8560",
+    "5fa52a",
+    "96d13a",
+    "94603f"
+   ],
+   "size": [
+    28,
+    36.8,
+    27
+   ],
+   "n": 34
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# Videos go through Git LFS (GitHub's free LFS quota is 1 GB)
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+
+# Text notes: keep line endings as they are
+*.md text eol=lf
+*.canvas text eol=lf

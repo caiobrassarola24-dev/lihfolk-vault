@@ -1,0 +1,21 @@
+# Installers are not part of the vault (one is over GitHub's 100 MB limit)
+*.exe
+*.msi
+
+# Obsidian per-device state (changes on every click; would conflict between PCs)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Local caches
+_tools/.cache/
+__pycache__/
+*.pyc
+
+# OS / sync noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*

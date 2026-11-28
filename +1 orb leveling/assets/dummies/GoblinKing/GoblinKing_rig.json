@@ -1,0 +1,271 @@
+{
+ "id": "GoblinKing",
+ "glb": "GoblinKing_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    55.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "bricks": 0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    55.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    110.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    110.0
+   ],
+   "bricks": 9304
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "roblox_head": [
+    0.0,
+    110.0,
+    -5.0
+   ],
+   "roblox_tail": [
+    0.0,
+    155.0,
+    -5.0
+   ],
+   "blender_head": [
+    0.0,
+    -5.0,
+    110.0
+   ],
+   "blender_tail": [
+    0.0,
+    -5.0,
+    155.0
+   ],
+   "bricks": 4888
+  },
+  {
+   "name": "armL",
+   "parent": "torso",
+   "roblox_head": [
+    -35.0,
+    105.0,
+    0.0
+   ],
+   "roblox_tail": [
+    -55.0,
+    30.0,
+    0.0
+   ],
+   "blender_head": [
+    35.0,
+    0.0,
+    105.0
+   ],
+   "blender_tail": [
+    55.0,
+    0.0,
+    30.0
+   ],
+   "bricks": 4245
+  },
+  {
+   "name": "armR",
+   "parent": "torso",
+   "roblox_head": [
+    35.0,
+    105.0,
+    0.0
+   ],
+   "roblox_tail": [
+    55.0,
+    30.0,
+    0.0
+   ],
+   "blender_head": [
+    -35.0,
+    0.0,
+    105.0
+   ],
+   "blender_tail": [
+    -55.0,
+    0.0,
+    30.0
+   ],
+   "bricks": 4245
+  },
+  {
+   "name": "legL",
+   "parent": "root",
+   "roblox_head": [
+    -27.5,
+    52.5,
+    0.0
+   ],
+   "roblox_tail": [
+    -27.5,
+    0.0,
+    -5.0
+   ],
+   "blender_head": [
+    27.5,
+    0.0,
+    52.5
+   ],
+   "blender_tail": [
+    27.5,
+    -5.0,
+    0.0
+   ],
+   "bricks": 3574
+  },
+  {
+   "name": "legR",
+   "parent": "root",
+   "roblox_head": [
+    27.5,
+    52.5,
+    0.0
+   ],
+   "roblox_tail": [
+    27.5,
+    0.0,
+    -5.0
+   ],
+   "blender_head": [
+    -27.5,
+    0.0,
+    52.5
+   ],
+   "blender_tail": [
+    -27.5,
+    -5.0,
+    0.0
+   ],
+   "bricks": 3574
+  },
+  {
+   "name": "cape",
+   "parent": "torso",
+   "roblox_head": [
+    0.0,
+    110.0,
+    17.5
+   ],
+   "roblox_tail": [
+    0.0,
+    5.0,
+    40.0
+   ],
+   "blender_head": [
+    0.0,
+    17.5,
+    110.0
+   ],
+   "blender_tail": [
+    0.0,
+    40.0,
+    5.0
+   ],
+   "bricks": 6824
+  }
+ ],
+ "pieces": [
+  {
+   "name": "torso",
+   "bone": "torso",
+   "tris": 992
+  },
+  {
+   "name": "torso_glow3",
+   "bone": "torso",
+   "tris": 10
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "tris": 1088
+  },
+  {
+   "name": "head_glow2",
+   "bone": "head",
+   "tris": 8
+  },
+  {
+   "name": "head_glow3",
+   "bone": "head",
+   "tris": 50
+  },
+  {
+   "name": "armL",
+   "bone": "armL",
+   "tris": 840
+  },
+  {
+   "name": "armL_glow3",
+   "bone": "armL",
+   "tris": 4
+  },
+  {
+   "name": "armR",
+   "bone": "armR",
+   "tris": 844
+  },
+  {
+   "name": "armR_glow3",
+   "bone": "armR",
+   "tris": 4
+  },
+  {
+   "name": "legL",
+   "bone": "legL",
+   "tris": 398
+  },
+  {
+   "name": "legR",
+   "bone": "legR",
+   "tris": 400
+  },
+  {
+   "name": "cape",
+   "bone": "cape",
+   "tris": 5178
+  }
+ ]
+}

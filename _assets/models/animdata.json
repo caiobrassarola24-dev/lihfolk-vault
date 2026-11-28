@@ -1,0 +1,6116 @@
+{
+ "Lumber": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "LumberSaw",
+    "pivot": [
+     0.0,
+     17.4,
+     -12.0
+    ],
+    "motion": "spinZ",
+    "amp": 260,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "LumberRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Lumber_Belt.png"
+  }
+ },
+ "IronGym": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "IronGymRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 36.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "IronGym_Belt.png"
+  }
+ },
+ "Cobble": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "CobbleLintel",
+    "pivot": [
+     0.0,
+     13.2,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 7,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CobbleRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cobble_Belt.png"
+  }
+ },
+ "Boxcar": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "BoxcarTopBox",
+    "pivot": [
+     0.0,
+     16.2,
+     -12.0
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 6,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BoxcarRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Boxcar_Belt.png"
+  }
+ },
+ "Haystack": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "HaystackFork",
+    "pivot": [
+     0.0,
+     21.6,
+     -12.0
+    ],
+    "motion": "rockZ",
+    "amp": 10,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "HaystackRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Haystack_Belt.png"
+  }
+ },
+ "Picnic": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "PicnicParasol",
+    "pivot": [
+     0.0,
+     13.8,
+     -12.0
+    ],
+    "motion": "spinY",
+    "amp": 25,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PicnicRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 3.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Picnic_Belt.png"
+  }
+ },
+ "Sandcastle": {
+  "rarity": "Common",
+  "parts": [
+   {
+    "part": "SandcastleStar",
+    "pivot": [
+     0.0,
+     28.2,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SandcastleRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Sandcastle_Belt.png"
+  }
+ },
+ "Bloom": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "BloomFlower",
+    "pivot": [
+     0.0,
+     16.8,
+     -10.8
+    ],
+    "motion": "rockZ",
+    "amp": 14,
+    "speed": 2.4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BloomRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 18.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Bloom_Belt.png"
+  }
+ },
+ "Mineshaft": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "MineshaftRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 9.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Mineshaft_Belt.png"
+  }
+ },
+ "Barn": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "BarnHay",
+    "pivot": [
+     0.0,
+     13.2,
+     -10.2
+    ],
+    "motion": "bob",
+    "amp": 0.3,
+    "speed": 7,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BarnSiloCapL",
+    "pivot": [
+     -10.8,
+     15.0,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "BarnSiloCapR",
+    "pivot": [
+     10.8,
+     15.0,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BarnRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 21.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Barn_Belt.png"
+  }
+ },
+ "Tire": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "TireHub",
+    "pivot": [
+     0.0,
+     10.2,
+     -13.5
+    ],
+    "motion": "spinZ",
+    "amp": 300,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "TireRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "TireProp1L",
+    "pivot": [
+     -7.35,
+     6.0,
+     15.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "TireProp1R",
+    "pivot": [
+     7.35,
+     6.0,
+     15.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "TireProp2L",
+    "pivot": [
+     -7.35,
+     6.0,
+     8.1
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "TireProp2R",
+    "pivot": [
+     7.35,
+     6.0,
+     8.1
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "TireProp3L",
+    "pivot": [
+     -7.35,
+     6.0,
+     0.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "TireProp3R",
+    "pivot": [
+     7.35,
+     6.0,
+     0.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "TireProp4L",
+    "pivot": [
+     -7.35,
+     6.0,
+     -6.0
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "TireProp4R",
+    "pivot": [
+     7.35,
+     6.0,
+     -6.0
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 36.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Tire_Belt.png"
+  }
+ },
+ "Campfire": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "CampfireRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Campfire_Belt.png"
+  }
+ },
+ "Pipeworks": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "PipeworksNeedle",
+    "pivot": [
+     0.0,
+     16.8,
+     -8.1
+    ],
+    "motion": "rockZ",
+    "amp": 55,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PipeworksSteamL",
+    "pivot": [
+     -8.4,
+     22.8,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.8,
+    "speed": 3,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PipeworksSteamR",
+    "pivot": [
+     8.4,
+     22.8,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.8,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PipeworksRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Pipeworks_Belt.png"
+  }
+ },
+ "Cactus": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "CactusArmL",
+    "pivot": [
+     -12.0,
+     11.4,
+     -16.8
+    ],
+    "motion": "rockZ",
+    "amp": 7,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "CactusArmR",
+    "pivot": [
+     12.0,
+     11.4,
+     -16.8
+    ],
+    "motion": "rockZ",
+    "amp": 7,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CactusFlower",
+    "pivot": [
+     0.0,
+     28.5,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CactusLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "CactusRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cactus_Belt.png"
+  }
+ },
+ "Arcade": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "ArcadeStickL",
+    "pivot": [
+     -3.6,
+     13.8,
+     -9.0
+    ],
+    "motion": "rockZ",
+    "amp": 22,
+    "speed": 6,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "ArcadeStickR",
+    "pivot": [
+     3.6,
+     13.8,
+     -9.0
+    ],
+    "motion": "rockZ",
+    "amp": 22,
+    "speed": 6,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ArcadeMarquee",
+    "pivot": [
+     0.0,
+     21.0,
+     -12.0
+    ],
+    "motion": "bob",
+    "amp": 0.3,
+    "speed": 7,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ArcadeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Arcade_Belt.png"
+  }
+ },
+ "Sugar": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "SugarSwirlL",
+    "pivot": [
+     -10.8,
+     18.6,
+     -6.0
+    ],
+    "motion": "spinZ",
+    "amp": 180,
+    "speed": 1,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "SugarSwirlR",
+    "pivot": [
+     10.8,
+     18.6,
+     -6.0
+    ],
+    "motion": "spinZ",
+    "amp": 180,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SugarCream",
+    "pivot": [
+     0.0,
+     21.0,
+     -11.4
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SugarRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 18.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Sugar_Belt.png"
+  }
+ },
+ "Tidal": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "TidalPearl",
+    "pivot": [
+     0.0,
+     13.5,
+     -10.8
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "TidalRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 36.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Tidal_Belt.png"
+  }
+ },
+ "Frog": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "FrogEyesL",
+    "pivot": [
+     -7.5,
+     17.4,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "FrogEyesR",
+    "pivot": [
+     7.5,
+     17.4,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "FrogEyesLLids",
+    "pivot": [
+     -7.5,
+     17.4,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 4,
+    "phase": 0,
+    "side": -1,
+    "blink": true
+   },
+   {
+    "part": "FrogEyesRLids",
+    "pivot": [
+     7.5,
+     17.4,
+     -13.2
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "FrogRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 12.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Frog_Belt.png"
+  }
+ },
+ "Burger": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "BurgerBun",
+    "pivot": [
+     0.0,
+     13.8,
+     -17.4
+    ],
+    "motion": "chomp",
+    "amp": 14,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BurgerRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 28.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Burger_Belt.png"
+  }
+ },
+ "Panda": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "PandaHead",
+    "pivot": [
+     0.0,
+     13.8,
+     -12.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "PandaHeadLids",
+    "pivot": [
+     0.0,
+     13.8,
+     -12.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "PandaRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 6.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Panda_Belt.png"
+  }
+ },
+ "Pirate": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "PirateSail",
+    "pivot": [
+     0.0,
+     25.8,
+     -12.3
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 2.4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PirateRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Pirate_Belt.png"
+  }
+ },
+ "Popcorn": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "PopcornPop",
+    "pivot": [
+     0.0,
+     16.2,
+     -12.3
+    ],
+    "motion": "bob",
+    "amp": 0.6,
+    "speed": 7,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PopcornKernelL",
+    "pivot": [
+     -9.9,
+     21.6,
+     -11.1
+    ],
+    "motion": "bob",
+    "amp": 2.2,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PopcornKernelR",
+    "pivot": [
+     9.9,
+     21.6,
+     -11.1
+    ],
+    "motion": "bob",
+    "amp": 2.2,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PopcornRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Popcorn_Belt.png"
+  }
+ },
+ "Jelly": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "JellyCrown",
+    "pivot": [
+     0.0,
+     23.4,
+     -18.0
+    ],
+    "motion": "bob",
+    "amp": 0.6,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "JellyLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "JellyRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "JellyProp1L",
+    "pivot": [
+     -7.35,
+     3.0,
+     16.2
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "JellyProp1R",
+    "pivot": [
+     7.35,
+     3.0,
+     16.2
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "JellyProp2L",
+    "pivot": [
+     -7.35,
+     3.0,
+     9.3
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "JellyProp2R",
+    "pivot": [
+     7.35,
+     3.0,
+     9.3
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "JellyProp3L",
+    "pivot": [
+     -7.35,
+     3.0,
+     2.4
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "JellyProp3R",
+    "pivot": [
+     7.35,
+     3.0,
+     2.4
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "JellyProp4L",
+    "pivot": [
+     -7.35,
+     3.0,
+     -4.5
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "JellyProp4R",
+    "pivot": [
+     7.35,
+     3.0,
+     -4.5
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Jelly_Belt.png"
+  }
+ },
+ "Frost": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "FrostHead",
+    "pivot": [
+     0.0,
+     13.8,
+     -12.6
+    ],
+    "motion": "rockX",
+    "amp": 4,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "FrostTail",
+    "pivot": [
+     1.8,
+     7.8,
+     -27.0
+    ],
+    "motion": "rockY",
+    "amp": 10,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "FrostHeadLids",
+    "pivot": [
+     0.0,
+     13.8,
+     -12.6
+    ],
+    "motion": "rockX",
+    "amp": 4,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "FrostRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 32.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Frost_Belt.png"
+  }
+ },
+ "Neon": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "NeonRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 6.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Neon_Belt.png"
+  }
+ },
+ "Mecha": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "MechaHead",
+    "pivot": [
+     0.0,
+     13.2,
+     -15.0
+    ],
+    "motion": "chomp",
+    "amp": 8,
+    "speed": 5,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "MechaRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 36.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Mecha_Belt.png"
+  }
+ },
+ "Volcano": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "VolcanoSmoke",
+    "pivot": [
+     0.0,
+     21.6,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.9,
+    "speed": 2.2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "VolcanoRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 21.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Volcano_Belt.png"
+  }
+ },
+ "Dino": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "DinoHead",
+    "pivot": [
+     0.0,
+     19.2,
+     -15.0
+    ],
+    "motion": "chomp",
+    "amp": 6,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "DinoHeadLids",
+    "pivot": [
+     0.0,
+     19.2,
+     -15.0
+    ],
+    "motion": "chomp",
+    "amp": 6,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "DinoRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "DinoProp1L",
+    "pivot": [
+     -7.35,
+     3.0,
+     16.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 0.0,
+    "side": -1
+   },
+   {
+    "part": "DinoProp1R",
+    "pivot": [
+     7.35,
+     3.0,
+     16.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "DinoProp2L",
+    "pivot": [
+     -7.35,
+     3.0,
+     9.3
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 1.3,
+    "side": -1
+   },
+   {
+    "part": "DinoProp2R",
+    "pivot": [
+     7.35,
+     3.0,
+     9.3
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "DinoProp3L",
+    "pivot": [
+     -7.35,
+     3.0,
+     2.4
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 2.6,
+    "side": -1
+   },
+   {
+    "part": "DinoProp3R",
+    "pivot": [
+     7.35,
+     3.0,
+     2.4
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "DinoProp4L",
+    "pivot": [
+     -7.35,
+     3.0,
+     -4.5
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 3.9000000000000004,
+    "side": -1
+   },
+   {
+    "part": "DinoProp4R",
+    "pivot": [
+     7.35,
+     3.0,
+     -4.5
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 8.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Dino_Belt.png"
+  }
+ },
+ "Spider": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "SpiderLeg1L",
+    "pivot": [
+     -7.8,
+     13.2,
+     -10.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 0.0,
+    "side": -1
+   },
+   {
+    "part": "SpiderLeg1R",
+    "pivot": [
+     7.8,
+     13.2,
+     -10.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "SpiderLeg2L",
+    "pivot": [
+     -7.8,
+     13.2,
+     -12.0
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 1.6,
+    "side": -1
+   },
+   {
+    "part": "SpiderLeg2R",
+    "pivot": [
+     7.8,
+     13.2,
+     -12.0
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 1.6,
+    "side": 1
+   },
+   {
+    "part": "SpiderLeg3L",
+    "pivot": [
+     -7.8,
+     13.2,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 3.2,
+    "side": -1
+   },
+   {
+    "part": "SpiderLeg3R",
+    "pivot": [
+     7.8,
+     13.2,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 3.2,
+    "side": 1
+   },
+   {
+    "part": "SpiderLeg4L",
+    "pivot": [
+     -7.8,
+     13.2,
+     -16.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 4.800000000000001,
+    "side": -1
+   },
+   {
+    "part": "SpiderLeg4R",
+    "pivot": [
+     7.8,
+     13.2,
+     -16.2
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 5,
+    "phase": 4.800000000000001,
+    "side": 1
+   },
+   {
+    "part": "SpiderFangL",
+    "pivot": [
+     -2.7,
+     10.2,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 8,
+    "speed": 6,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "SpiderFangR",
+    "pivot": [
+     2.7,
+     10.2,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 8,
+    "speed": 6,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SpiderRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Spider_Belt.png"
+  }
+ },
+ "Train": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "TrainSmoke",
+    "pivot": [
+     0.0,
+     27.6,
+     -11.4
+    ],
+    "motion": "bob",
+    "amp": 1.2,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "TrainRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "TrainProp1L",
+    "pivot": [
+     -7.35,
+     6.0,
+     15.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "TrainProp1R",
+    "pivot": [
+     7.35,
+     6.0,
+     15.6
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "TrainProp2L",
+    "pivot": [
+     -7.35,
+     6.0,
+     8.4
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "TrainProp2R",
+    "pivot": [
+     7.35,
+     6.0,
+     8.4
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "TrainProp3L",
+    "pivot": [
+     -7.35,
+     6.0,
+     1.2
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "TrainProp3R",
+    "pivot": [
+     7.35,
+     6.0,
+     1.2
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "TrainProp4L",
+    "pivot": [
+     -7.35,
+     6.0,
+     -6.0
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "TrainProp4R",
+    "pivot": [
+     7.35,
+     6.0,
+     -6.0
+    ],
+    "motion": "spinX",
+    "amp": -160,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Train_Belt.png"
+  }
+ },
+ "Samurai": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "SamuraiCrest",
+    "pivot": [
+     0.0,
+     21.0,
+     -7.8
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SamuraiRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Samurai_Belt.png"
+  }
+ },
+ "Royal": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "RoyalGate",
+    "pivot": [
+     0.0,
+     6.6,
+     -12.3
+    ],
+    "motion": "bob",
+    "amp": 0.9,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "RoyalCrown",
+    "pivot": [
+     0.0,
+     16.8,
+     -12.0
+    ],
+    "motion": "spinY",
+    "amp": 40,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "RoyalRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 16.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Royal_Belt.png"
+  }
+ },
+ "Phantom": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "PhantomHead",
+    "pivot": [
+     0.0,
+     10.8,
+     -17.4
+    ],
+    "motion": "chomp",
+    "amp": 10,
+    "speed": 3.4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "PhantomWingL",
+    "pivot": [
+     -9.0,
+     13.8,
+     -13.8
+    ],
+    "motion": "flap",
+    "amp": 26,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PhantomWingR",
+    "pivot": [
+     9.0,
+     13.8,
+     -13.8
+    ],
+    "motion": "flap",
+    "amp": 26,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PhantomRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 27.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Phantom_Belt.png"
+  }
+ },
+ "Shark": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "SharkTail",
+    "pivot": [
+     0.0,
+     13.2,
+     -27.6
+    ],
+    "motion": "rockY",
+    "amp": 10,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SharkRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 18.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Shark_Belt.png"
+  }
+ },
+ "Clockwork": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "ClockworkBigGearL",
+    "pivot": [
+     -10.2,
+     13.8,
+     -12.0
+    ],
+    "motion": "spinZ",
+    "amp": 70,
+    "speed": 1,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "ClockworkBigGearR",
+    "pivot": [
+     10.2,
+     13.8,
+     -12.0
+    ],
+    "motion": "spinZ",
+    "amp": 70,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ClockworkRoof",
+    "pivot": [
+     0.0,
+     23.4,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.15,
+    "speed": 8,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ClockworkRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 18.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Clockwork_Belt.png"
+  }
+ },
+ "Lion": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "LionHead",
+    "pivot": [
+     0.0,
+     13.8,
+     -13.8
+    ],
+    "motion": "rockZ",
+    "amp": 3,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "LionTail",
+    "pivot": [
+     2.4,
+     6.0,
+     -27.0
+    ],
+    "motion": "rockY",
+    "amp": 8,
+    "speed": 3,
+    "phase": 1,
+    "side": 1
+   },
+   {
+    "part": "LionHeadLids",
+    "pivot": [
+     0.0,
+     13.8,
+     -13.8
+    ],
+    "motion": "rockZ",
+    "amp": 3,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "LionRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Lion_Belt.png"
+  }
+ },
+ "Golem": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "GolemArmL",
+    "pivot": [
+     -13.8,
+     12.0,
+     -12.0
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 3,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "GolemArmR",
+    "pivot": [
+     13.8,
+     12.0,
+     -12.0
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "GolemRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Golem_Belt.png"
+  }
+ },
+ "Ufo": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "UfoSaucer",
+    "pivot": [
+     0.0,
+     13.8,
+     -13.8
+    ],
+    "motion": "bob",
+    "amp": 0.6,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "UfoRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "UfoProp1L",
+    "pivot": [
+     -7.35,
+     3.0,
+     15.9
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": -1
+   },
+   {
+    "part": "UfoProp1R",
+    "pivot": [
+     7.35,
+     3.0,
+     15.9
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "UfoProp2L",
+    "pivot": [
+     -7.35,
+     3.0,
+     8.7
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": -1
+   },
+   {
+    "part": "UfoProp2R",
+    "pivot": [
+     7.35,
+     3.0,
+     8.7
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "UfoProp3L",
+    "pivot": [
+     -7.35,
+     3.0,
+     1.5
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": -1
+   },
+   {
+    "part": "UfoProp3R",
+    "pivot": [
+     7.35,
+     3.0,
+     1.5
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "UfoProp4L",
+    "pivot": [
+     -7.35,
+     3.0,
+     -5.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": -1
+   },
+   {
+    "part": "UfoProp4R",
+    "pivot": [
+     7.35,
+     3.0,
+     -5.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Ufo_Belt.png"
+  }
+ },
+ "Kraken": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "KrakenT2L",
+    "pivot": [
+     -9.9,
+     2.4,
+     -9.6
+    ],
+    "motion": "rockY",
+    "amp": 5,
+    "speed": 4,
+    "phase": 1.5,
+    "side": -1
+   },
+   {
+    "part": "KrakenT2R",
+    "pivot": [
+     9.9,
+     2.4,
+     -9.6
+    ],
+    "motion": "rockY",
+    "amp": 5,
+    "speed": 4,
+    "phase": 1.5,
+    "side": 1
+   },
+   {
+    "part": "KrakenT3L",
+    "pivot": [
+     -9.6,
+     6.6,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.0,
+    "side": -1
+   },
+   {
+    "part": "KrakenT3R",
+    "pivot": [
+     9.6,
+     6.6,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.0,
+    "side": 1
+   },
+   {
+    "part": "KrakenT4L",
+    "pivot": [
+     -9.6,
+     3.6,
+     -19.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 4,
+    "phase": 4.5,
+    "side": -1
+   },
+   {
+    "part": "KrakenT4R",
+    "pivot": [
+     9.6,
+     3.6,
+     -19.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 4,
+    "phase": 4.5,
+    "side": 1
+   },
+   {
+    "part": "KrakenLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "KrakenRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 43.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Kraken_Belt.png"
+  }
+ },
+ "Phoenix": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "PhoenixWingL",
+    "pivot": [
+     -7.2,
+     15.6,
+     -14.4
+    ],
+    "motion": "flap",
+    "amp": 12,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PhoenixWingR",
+    "pivot": [
+     7.2,
+     15.6,
+     -14.4
+    ],
+    "motion": "flap",
+    "amp": 12,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PhoenixHead",
+    "pivot": [
+     0.0,
+     22.8,
+     -12.6
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "PhoenixHeadLids",
+    "pivot": [
+     0.0,
+     22.8,
+     -12.6
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "PhoenixRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Phoenix_Belt.png"
+  }
+ },
+ "Hydra": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "HydraHeadMid",
+    "pivot": [
+     0.0,
+     27.0,
+     -16.2
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "HydraHeadSideL",
+    "pivot": [
+     -12.0,
+     18.6,
+     -13.8
+    ],
+    "motion": "rockX",
+    "amp": 6,
+    "speed": 4,
+    "phase": 2,
+    "side": -1
+   },
+   {
+    "part": "HydraHeadSideR",
+    "pivot": [
+     12.0,
+     18.6,
+     -13.8
+    ],
+    "motion": "rockX",
+    "amp": 6,
+    "speed": 4,
+    "phase": 2,
+    "side": 1
+   },
+   {
+    "part": "HydraHeadMidLids",
+    "pivot": [
+     0.0,
+     27.0,
+     -16.2
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "HydraHeadSideLLids",
+    "pivot": [
+     -12.0,
+     18.6,
+     -13.8
+    ],
+    "motion": "rockX",
+    "amp": 6,
+    "speed": 4,
+    "phase": 2,
+    "side": -1,
+    "blink": true
+   },
+   {
+    "part": "HydraHeadSideRLids",
+    "pivot": [
+     12.0,
+     18.6,
+     -13.8
+    ],
+    "motion": "rockX",
+    "amp": 6,
+    "speed": 4,
+    "phase": 2,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "HydraRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Hydra_Belt.png"
+  }
+ },
+ "Singularity": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "SingularityDisc",
+    "pivot": [
+     0.0,
+     18.0,
+     -12.0
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SingularityRing",
+    "pivot": [
+     0.0,
+     18.0,
+     -12.0
+    ],
+    "motion": "rockZ",
+    "amp": 14,
+    "speed": 1.6,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SingularityCore",
+    "pivot": [
+     0.0,
+     18.0,
+     -12.0
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SingularityObeliskL",
+    "pivot": [
+     -12.6,
+     18.0,
+     -13.5
+    ],
+    "motion": "bob",
+    "amp": 0.9,
+    "speed": 1.8,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "SingularityObeliskR",
+    "pivot": [
+     12.6,
+     18.0,
+     -13.5
+    ],
+    "motion": "bob",
+    "amp": 0.9,
+    "speed": 1.8,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SingularityRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 21.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Singularity_Belt.png"
+  }
+ },
+ "Prism": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "PrismSpire",
+    "pivot": [
+     0.0,
+     23.4,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 0.6,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PrismShardL",
+    "pivot": [
+     -12.3,
+     19.2,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 1.0,
+    "speed": 2.2,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PrismShardR",
+    "pivot": [
+     12.3,
+     19.2,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 1.0,
+    "speed": 2.2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PrismRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 21.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Prism_Belt.png"
+  }
+ },
+ "Glitch": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "GlitchScreen",
+    "pivot": [
+     0.0,
+     10.8,
+     -12.6
+    ],
+    "motion": "rockZ",
+    "amp": 2.5,
+    "speed": 9,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "GlitchBitsL",
+    "pivot": [
+     -12.0,
+     22.8,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 1.4,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "GlitchBitsR",
+    "pivot": [
+     12.0,
+     22.8,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 1.4,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "GlitchRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Glitch_Belt.png"
+  }
+ },
+ "Bee": {
+  "rarity": "Uncommon",
+  "parts": [
+   {
+    "part": "BeeWingL",
+    "pivot": [
+     -7.2,
+     16.2,
+     -19.2
+    ],
+    "motion": "flap",
+    "amp": 14,
+    "speed": 9,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "BeeWingR",
+    "pivot": [
+     7.2,
+     16.2,
+     -19.2
+    ],
+    "motion": "flap",
+    "amp": 14,
+    "speed": 9,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BeeAntL",
+    "pivot": [
+     -2.7,
+     26.1,
+     -11.1
+    ],
+    "motion": "rockX",
+    "amp": 10,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "BeeAntR",
+    "pivot": [
+     2.7,
+     26.1,
+     -11.1
+    ],
+    "motion": "rockX",
+    "amp": 10,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BeeLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "BeeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Bee_Belt.png"
+  }
+ },
+ "Penguin": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "PenguinHead",
+    "pivot": [
+     0.0,
+     16.8,
+     -13.2
+    ],
+    "motion": "rockZ",
+    "amp": 6,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "PenguinFlipL",
+    "pivot": [
+     -9.9,
+     15.0,
+     -16.8
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "PenguinFlipR",
+    "pivot": [
+     9.9,
+     15.0,
+     -16.8
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "PenguinHeadLids",
+    "pivot": [
+     0.0,
+     16.8,
+     -13.2
+    ],
+    "motion": "rockZ",
+    "amp": 6,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "PenguinRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Penguin_Belt.png"
+  }
+ },
+ "Elephant": {
+  "rarity": "Rare",
+  "parts": [
+   {
+    "part": "ElephantEarL",
+    "pivot": [
+     -7.2,
+     19.8,
+     -14.4
+    ],
+    "motion": "rockY",
+    "amp": 14,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "ElephantEarR",
+    "pivot": [
+     7.2,
+     19.8,
+     -14.4
+    ],
+    "motion": "rockY",
+    "amp": 14,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ElephantTrunk",
+    "pivot": [
+     0.0,
+     17.4,
+     -6.6
+    ],
+    "motion": "rockX",
+    "amp": 6,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ElephantLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "ElephantRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Elephant_Belt.png"
+  }
+ },
+ "Gorilla": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "GorillaHead",
+    "pivot": [
+     0.0,
+     18.6,
+     -13.2
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "GorillaArmL",
+    "pivot": [
+     -12.0,
+     16.2,
+     -15.0
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 5,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "GorillaArmR",
+    "pivot": [
+     12.0,
+     16.2,
+     -15.0
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "GorillaHeadLids",
+    "pivot": [
+     0.0,
+     18.6,
+     -13.2
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "GorillaRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 28.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Gorilla_Belt.png"
+  }
+ },
+ "Rocket": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "RocketRocket",
+    "pivot": [
+     0.0,
+     18.0,
+     -17.4
+    ],
+    "motion": "bob",
+    "amp": 0.35,
+    "speed": 9,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "RocketFlame",
+    "pivot": [
+     0.0,
+     13.2,
+     -17.4
+    ],
+    "motion": "spinY",
+    "amp": 260,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "RocketRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Rocket_Belt.png"
+  }
+ },
+ "Cobra": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "CobraHead",
+    "pivot": [
+     0.0,
+     27.6,
+     -16.8
+    ],
+    "motion": "rockY",
+    "amp": 8,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "CobraTongue",
+    "pivot": [
+     0.0,
+     25.8,
+     -9.0
+    ],
+    "motion": "rockY",
+    "amp": 14,
+    "speed": 9,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CobraTailL",
+    "pivot": [
+     -13.8,
+     4.8,
+     -19.8
+    ],
+    "motion": "rockZ",
+    "amp": 8,
+    "speed": 8,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "CobraTailR",
+    "pivot": [
+     13.8,
+     4.8,
+     -19.8
+    ],
+    "motion": "rockZ",
+    "amp": 8,
+    "speed": 8,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CobraHeadLids",
+    "pivot": [
+     0.0,
+     27.6,
+     -16.8
+    ],
+    "motion": "rockY",
+    "amp": 8,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "CobraRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cobra_Belt.png"
+  }
+ },
+ "Angler": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "AnglerLure",
+    "pivot": [
+     0.0,
+     26.4,
+     -16.8
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "AnglerFinL",
+    "pivot": [
+     -11.4,
+     10.2,
+     -19.8
+    ],
+    "motion": "rockY",
+    "amp": 12,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "AnglerFinR",
+    "pivot": [
+     11.4,
+     10.2,
+     -19.8
+    ],
+    "motion": "rockY",
+    "amp": 12,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "AnglerTail",
+    "pivot": [
+     0.0,
+     12.0,
+     -30.0
+    ],
+    "motion": "rockY",
+    "amp": 12,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "AnglerLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "AnglerRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 43.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Angler_Belt.png"
+  }
+ },
+ "Unicorn": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "UnicornHead",
+    "pivot": [
+     0.0,
+     21.6,
+     -15.0
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "UnicornWingL",
+    "pivot": [
+     -9.0,
+     16.8,
+     -15.0
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 4,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "UnicornWingR",
+    "pivot": [
+     9.0,
+     16.8,
+     -15.0
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 4,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "UnicornHeadLids",
+    "pivot": [
+     0.0,
+     21.6,
+     -15.0
+    ],
+    "motion": "rockX",
+    "amp": 5,
+    "speed": 4,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "UnicornRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "UnicornProp1L",
+    "pivot": [
+     -7.35,
+     3.0,
+     17.1
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": -1
+   },
+   {
+    "part": "UnicornProp1R",
+    "pivot": [
+     7.35,
+     3.0,
+     17.1
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "UnicornProp2L",
+    "pivot": [
+     -7.35,
+     3.0,
+     11.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": -1
+   },
+   {
+    "part": "UnicornProp2R",
+    "pivot": [
+     7.35,
+     3.0,
+     11.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "UnicornProp3L",
+    "pivot": [
+     -7.35,
+     3.0,
+     6.0
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": -1
+   },
+   {
+    "part": "UnicornProp3R",
+    "pivot": [
+     7.35,
+     3.0,
+     6.0
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "UnicornProp4L",
+    "pivot": [
+     -7.35,
+     3.0,
+     0.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": -1
+   },
+   {
+    "part": "UnicornProp4R",
+    "pivot": [
+     7.35,
+     3.0,
+     0.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "UnicornProp5L",
+    "pivot": [
+     -7.35,
+     3.0,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 5.2,
+    "side": -1
+   },
+   {
+    "part": "UnicornProp5R",
+    "pivot": [
+     7.35,
+     3.0,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 9.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Unicorn_Belt.png"
+  }
+ },
+ "Dragon": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "DragonWingL",
+    "pivot": [
+     -8.4,
+     18.6,
+     -19.2
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 3,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "DragonWingR",
+    "pivot": [
+     8.4,
+     18.6,
+     -19.2
+    ],
+    "motion": "flap",
+    "amp": 10,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "DragonHead",
+    "pivot": [
+     0.0,
+     25.2,
+     -15.6
+    ],
+    "motion": "rockX",
+    "amp": 4,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "look": 5
+   },
+   {
+    "part": "DragonTail",
+    "pivot": [
+     6.0,
+     4.8,
+     -30.0
+    ],
+    "motion": "rockY",
+    "amp": 6,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "DragonHeadLids",
+    "pivot": [
+     0.0,
+     25.2,
+     -15.6
+    ],
+    "motion": "rockX",
+    "amp": 4,
+    "speed": 3,
+    "phase": 0,
+    "side": 1,
+    "blink": true,
+    "look": 5
+   },
+   {
+    "part": "DragonRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 16.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Dragon_Belt.png"
+  }
+ },
+ "StarWhale": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "StarWhaleSpout",
+    "pivot": [
+     0.0,
+     26.4,
+     -15.6
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 5,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleFinL",
+    "pivot": [
+     -12.6,
+     9.0,
+     -16.2
+    ],
+    "motion": "flap",
+    "amp": 8,
+    "speed": 3,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "StarWhaleFinR",
+    "pivot": [
+     12.6,
+     9.0,
+     -16.2
+    ],
+    "motion": "flap",
+    "amp": 8,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleFluke",
+    "pivot": [
+     0.0,
+     22.8,
+     -32.4
+    ],
+    "motion": "rockX",
+    "amp": 7,
+    "speed": 3,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleLids",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "motion": "none",
+    "amp": 0,
+    "speed": 1,
+    "phase": 0,
+    "side": 1,
+    "blink": true
+   },
+   {
+    "part": "StarWhaleRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp1L",
+    "pivot": [
+     -7.35,
+     3.0,
+     15.9
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp1R",
+    "pivot": [
+     7.35,
+     3.0,
+     15.9
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp2L",
+    "pivot": [
+     -7.35,
+     3.0,
+     8.7
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp2R",
+    "pivot": [
+     7.35,
+     3.0,
+     8.7
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp3L",
+    "pivot": [
+     -7.35,
+     3.0,
+     1.5
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp3R",
+    "pivot": [
+     7.35,
+     3.0,
+     1.5
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp4L",
+    "pivot": [
+     -7.35,
+     3.0,
+     -5.4
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "StarWhaleProp4R",
+    "pivot": [
+     7.35,
+     3.0,
+     -5.4
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 32.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "StarWhale_Belt.png"
+  }
+ },
+ "Spring": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "SpringCanopy",
+    "pivot": [
+     0.0,
+     16.8,
+     -16.8
+    ],
+    "motion": "rockZ",
+    "amp": 2,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SpringRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SpringProp1L",
+    "pivot": [
+     -7.35,
+     2.7,
+     17.1
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": -1
+   },
+   {
+    "part": "SpringProp1R",
+    "pivot": [
+     7.35,
+     2.7,
+     17.1
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 0.0,
+    "side": 1
+   },
+   {
+    "part": "SpringProp2L",
+    "pivot": [
+     -7.35,
+     2.7,
+     11.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": -1
+   },
+   {
+    "part": "SpringProp2R",
+    "pivot": [
+     7.35,
+     2.7,
+     11.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 1.3,
+    "side": 1
+   },
+   {
+    "part": "SpringProp3L",
+    "pivot": [
+     -7.35,
+     2.7,
+     6.0
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": -1
+   },
+   {
+    "part": "SpringProp3R",
+    "pivot": [
+     7.35,
+     2.7,
+     6.0
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 2.6,
+    "side": 1
+   },
+   {
+    "part": "SpringProp4L",
+    "pivot": [
+     -7.35,
+     2.7,
+     0.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": -1
+   },
+   {
+    "part": "SpringProp4R",
+    "pivot": [
+     7.35,
+     2.7,
+     0.6
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": 1
+   },
+   {
+    "part": "SpringProp5L",
+    "pivot": [
+     -7.35,
+     2.7,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 5.2,
+    "side": -1
+   },
+   {
+    "part": "SpringProp5R",
+    "pivot": [
+     7.35,
+     2.7,
+     -4.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 36.0,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Spring_Belt.png"
+  }
+ },
+ "Summer": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "SummerSun",
+    "pivot": [
+     0.0,
+     26.4,
+     -17.4
+    ],
+    "motion": "spinZ",
+    "amp": 40,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SummerPalmL",
+    "pivot": [
+     -15.0,
+     18.6,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 2,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "SummerPalmR",
+    "pivot": [
+     15.0,
+     18.6,
+     -14.4
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SummerBallL",
+    "pivot": [
+     -12.6,
+     3.9,
+     -4.8
+    ],
+    "motion": "spinX",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "SummerBallR",
+    "pivot": [
+     12.6,
+     3.9,
+     -4.8
+    ],
+    "motion": "spinX",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SummerRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Summer_Belt.png"
+  }
+ },
+ "Autumn": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "AutumnTreeL",
+    "pivot": [
+     -13.8,
+     12.0,
+     -12.6
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 2,
+    "phase": 0,
+    "side": -1
+   },
+   {
+    "part": "AutumnTreeR",
+    "pivot": [
+     13.8,
+     12.0,
+     -12.6
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "AutumnRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 28.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Autumn_Belt.png"
+  }
+ },
+ "Winter": {
+  "rarity": "Epic",
+  "parts": [
+   {
+    "part": "WinterStar",
+    "pivot": [
+     0.0,
+     32.4,
+     -17.4
+    ],
+    "motion": "spinY",
+    "amp": 60,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "WinterRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 43.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Winter_Belt.png"
+  }
+ },
+ "Glacier": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "GlacierRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 43.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Glacier_Belt.png"
+  }
+ },
+ "Boulder": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "BoulderRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 28.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Boulder_Belt.png"
+  }
+ },
+ "Cascade": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "CascadeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cascade_Belt.png"
+  }
+ },
+ "Cyclone": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "CycloneRing1",
+    "pivot": [
+     0.0,
+     15.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 150,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing2",
+    "pivot": [
+     0.0,
+     18.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 130,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing3",
+    "pivot": [
+     0.0,
+     21.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 115,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing4",
+    "pivot": [
+     0.0,
+     24.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 100,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing5",
+    "pivot": [
+     0.0,
+     27.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 90,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing6",
+    "pivot": [
+     0.0,
+     30.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 80,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRing7",
+    "pivot": [
+     0.0,
+     33.3,
+     -16.8
+    ],
+    "motion": "spinY",
+    "amp": 70,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CycloneRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cyclone_Belt.png"
+  }
+ },
+ "Inferno": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "InfernoFlameA",
+    "pivot": [
+     0.0,
+     18.0,
+     -15.6
+    ],
+    "motion": "spinY",
+    "amp": 30,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "InfernoFlameB",
+    "pivot": [
+     0.0,
+     18.0,
+     -15.6
+    ],
+    "motion": "spinY",
+    "amp": -45,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "InfernoFlameC",
+    "pivot": [
+     0.0,
+     18.0,
+     -15.6
+    ],
+    "motion": "bob",
+    "amp": 0.5,
+    "speed": 6,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "InfernoRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 32.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Inferno_Belt.png"
+  }
+ },
+ "Thunder": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "ThunderCloud",
+    "pivot": [
+     0.0,
+     19.8,
+     -16.8
+    ],
+    "motion": "bob",
+    "amp": 0.2,
+    "speed": 2,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ThunderRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Thunder_Belt.png"
+  }
+ },
+ "Reactor": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "ReactorRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ReactorProp6C",
+    "pivot": [
+     0.0,
+     23.4,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 90,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Reactor_Belt.png"
+  }
+ },
+ "Bloodmoon": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "BloodmoonRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "BloodmoonProp5C",
+    "pivot": [
+     0.0,
+     22.2,
+     -18.0
+    ],
+    "motion": "bob",
+    "amp": 0.4,
+    "speed": 2,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Bloodmoon_Belt.png"
+  }
+ },
+ "Chronos": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "ChronosRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ChronosProp5C",
+    "pivot": [
+     0.0,
+     15.0,
+     -13.8
+    ],
+    "motion": "rockZ",
+    "amp": 4,
+    "speed": 2,
+    "phase": 5.2,
+    "side": 1
+   },
+   {
+    "part": "ChronosProp6C",
+    "pivot": [
+     0.0,
+     25.5,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 40,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Chronos_Belt.png"
+  }
+ },
+ "Executioner": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "ExecutionerRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ExecutionerProp4C",
+    "pivot": [
+     0.0,
+     12.0,
+     -13.8
+    ],
+    "motion": "rockZ",
+    "amp": 5,
+    "speed": 3,
+    "phase": 3.9000000000000004,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Executioner_Belt.png"
+  }
+ },
+ "Soulforge": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "SoulforgeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "SoulforgeProp6C",
+    "pivot": [
+     -1.2,
+     28.8,
+     -12.6
+    ],
+    "motion": "bob",
+    "amp": 1.2,
+    "speed": 6,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Soulforge_Belt.png"
+  }
+ },
+ "Dreadknight": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "DreadknightRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "DreadknightProp5C",
+    "pivot": [
+     0.0,
+     15.6,
+     -13.8
+    ],
+    "motion": "rockY",
+    "amp": 5,
+    "speed": 2,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Dreadknight_Belt.png"
+  }
+ },
+ "Cryptskull": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "CryptskullRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "CryptskullProp5C",
+    "pivot": [
+     0.0,
+     15.6,
+     -13.2
+    ],
+    "motion": "rockX",
+    "amp": 3,
+    "speed": 3,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 32.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Cryptskull_Belt.png"
+  }
+ },
+ "Reaper": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "ReaperRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Reaper_Belt.png"
+  }
+ },
+ "Hellrift": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "HellriftRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "HellriftProp5C",
+    "pivot": [
+     0.0,
+     22.8,
+     -15.0
+    ],
+    "motion": "bob",
+    "amp": 0.25,
+    "speed": 4,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 32.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Hellrift_Belt.png"
+  }
+ },
+ "Voideye": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "VoideyeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "VoideyeProp5C",
+    "pivot": [
+     0.0,
+     21.9,
+     -13.8
+    ],
+    "motion": "rockY",
+    "amp": 14,
+    "speed": 2,
+    "phase": 5.2,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 14.4,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Voideye_Belt.png"
+  }
+ },
+ "Gauntlet": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "GauntletRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "GauntletProp6C",
+    "pivot": [
+     0.0,
+     33.0,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 40,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Gauntlet_Belt.png"
+  }
+ },
+ "Monolith": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "MonolithRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "MonolithProp6C",
+    "pivot": [
+     0.0,
+     23.7,
+     -13.8
+    ],
+    "motion": "bob",
+    "amp": 0.8,
+    "speed": 2,
+    "phase": 6.5,
+    "side": 1
+   },
+   {
+    "part": "MonolithProp7C",
+    "pivot": [
+     0.0,
+     30.6,
+     -13.8
+    ],
+    "motion": "bob",
+    "amp": 1.2,
+    "speed": 2,
+    "phase": 7.800000000000001,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Monolith_Belt.png"
+  }
+ },
+ "Dreadnought": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "DreadnoughtRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "DreadnoughtProp6C",
+    "pivot": [
+     0.0,
+     24.0,
+     -12.6
+    ],
+    "motion": "rockX",
+    "amp": 4,
+    "speed": 4,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Dreadnought_Belt.png"
+  }
+ },
+ "Witchbrew": {
+  "rarity": "Legendary",
+  "parts": [
+   {
+    "part": "WitchbrewRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "WitchbrewProp6C",
+    "pivot": [
+     0.0,
+     31.8,
+     -11.4
+    ],
+    "motion": "bob",
+    "amp": 1.4,
+    "speed": 3,
+    "phase": 6.5,
+    "side": 1
+   },
+   {
+    "part": "WitchbrewProp7L",
+    "pivot": [
+     -2.4,
+     33.6,
+     -15.0
+    ],
+    "motion": "bob",
+    "amp": 1.8,
+    "speed": 2,
+    "phase": 7.800000000000001,
+    "side": 1
+   },
+   {
+    "part": "WitchbrewProp7R",
+    "pivot": [
+     2.4,
+     33.6,
+     -15.0
+    ],
+    "motion": "bob",
+    "amp": 1.8,
+    "speed": 2,
+    "phase": 7.800000000000001,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Witchbrew_Belt.png"
+  }
+ },
+ "Vaultlock": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "VaultlockRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "VaultlockProp6C",
+    "pivot": [
+     0.0,
+     30.9,
+     -13.8
+    ],
+    "motion": "bob",
+    "amp": 1,
+    "speed": 3,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Vaultlock_Belt.png"
+  }
+ },
+ "Nightcrown": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "NightcrownRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "NightcrownProp5C",
+    "pivot": [
+     0.0,
+     17.4,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 24,
+    "speed": 1,
+    "phase": 5.2,
+    "side": 1
+   },
+   {
+    "part": "NightcrownProp6C",
+    "pivot": [
+     0.0,
+     25.8,
+     -13.8
+    ],
+    "motion": "bob",
+    "amp": 1.2,
+    "speed": 2,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Nightcrown_Belt.png"
+  }
+ },
+ "Maelstrom": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "MaelstromRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "MaelstromProp6C",
+    "pivot": [
+     0.0,
+     21.0,
+     -14.1
+    ],
+    "motion": "spinY",
+    "amp": 200,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   },
+   {
+    "part": "MaelstromProp7C",
+    "pivot": [
+     0.0,
+     22.8,
+     -14.1
+    ],
+    "motion": "spinY",
+    "amp": 150,
+    "speed": 1,
+    "phase": 7.800000000000001,
+    "side": 1
+   },
+   {
+    "part": "MaelstromProp8C",
+    "pivot": [
+     0.0,
+     30.0,
+     -14.1
+    ],
+    "motion": "spinY",
+    "amp": 100,
+    "speed": 1,
+    "phase": 9.1,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 7.2,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Maelstrom_Belt.png"
+  }
+ },
+ "Astrolabe": {
+  "rarity": "Mythic",
+  "parts": [
+   {
+    "part": "AstrolabeRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "AstrolabeProp6C",
+    "pivot": [
+     0.0,
+     28.8,
+     -13.8
+    ],
+    "motion": "spinX",
+    "amp": 40,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   },
+   {
+    "part": "AstrolabeProp7C",
+    "pivot": [
+     0.0,
+     28.8,
+     -13.8
+    ],
+    "motion": "spinY",
+    "amp": 70,
+    "speed": 1,
+    "phase": 7.800000000000001,
+    "side": 1
+   },
+   {
+    "part": "AstrolabeProp8C",
+    "pivot": [
+     0.0,
+     28.8,
+     -13.8
+    ],
+    "motion": "spinX",
+    "amp": -110,
+    "speed": 1,
+    "phase": 9.1,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Astrolabe_Belt.png"
+  }
+ },
+ "Shatterworld": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "ShatterworldRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "ShatterworldProp7C",
+    "pivot": [
+     0.0,
+     31.2,
+     -14.1
+    ],
+    "motion": "spinY",
+    "amp": 14,
+    "speed": 1,
+    "phase": 7.800000000000001,
+    "side": 1
+   },
+   {
+    "part": "ShatterworldProp8C",
+    "pivot": [
+     0.0,
+     31.5,
+     -14.1
+    ],
+    "motion": "spinY",
+    "amp": -30,
+    "speed": 1,
+    "phase": 9.1,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 21.6,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Shatterworld_Belt.png"
+  }
+ },
+ "Eclipse": {
+  "rarity": "Secret",
+  "parts": [
+   {
+    "part": "EclipseRoller",
+    "pivot": [
+     0.0,
+     1.8,
+     20.4
+    ],
+    "motion": "spinX",
+    "amp": 360,
+    "speed": 1,
+    "phase": 0,
+    "side": 1
+   },
+   {
+    "part": "EclipseProp6C",
+    "pivot": [
+     0.0,
+     29.4,
+     -14.4
+    ],
+    "motion": "spinZ",
+    "amp": 16,
+    "speed": 1,
+    "phase": 6.5,
+    "side": 1
+   }
+  ],
+  "belt": {
+   "tileStuds": 10.8,
+   "size": [
+    10.74,
+    0.57,
+    28.799999999999997
+   ],
+   "center": [
+    0,
+    2.115,
+    4.8
+   ],
+   "image": "Eclipse_Belt.png"
+  }
+ }
+}

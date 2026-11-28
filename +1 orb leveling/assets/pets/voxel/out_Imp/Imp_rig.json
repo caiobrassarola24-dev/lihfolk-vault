@@ -1,0 +1,66 @@
+{
+ "id": "Imp",
+ "glb": "Imp_rig.glb",
+ "studs_per_brick": 0.125,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    3.5,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    3.5
+   ],
+   "bricks": 0
+  },
+  {
+   "name": "Body",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    1.75,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    1.75
+   ],
+   "bricks": 1530
+  }
+ ],
+ "pieces": [
+  {
+   "name": "Body",
+   "bone": "Body",
+   "tris": 2516
+  }
+ ]
+}

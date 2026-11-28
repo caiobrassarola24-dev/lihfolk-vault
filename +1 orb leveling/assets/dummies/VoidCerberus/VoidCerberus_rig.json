@@ -1,0 +1,361 @@
+{
+ "id": "VoidCerberus",
+ "glb": "VoidCerberus_rig.glb",
+ "studs_per_brick": 2.5,
+ "max_tris_per_piece": 20000,
+ "note": "pivots: roblox = model space in studs after the 3D Importer (Y up, front = -Z); blender = studs in the .glb source scene",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "roblox_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "roblox_tail": [
+    0.0,
+    55.0,
+    0.0
+   ],
+   "blender_head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blender_tail": [
+    0.0,
+    0.0,
+    55.0
+   ],
+   "bricks": 0
+  },
+  {
+   "name": "chest",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    55.0,
+    10.0
+   ],
+   "roblox_tail": [
+    0.0,
+    57.5,
+    -37.5
+   ],
+   "blender_head": [
+    0.0,
+    10.0,
+    55.0
+   ],
+   "blender_tail": [
+    0.0,
+    -37.5,
+    57.5
+   ],
+   "bricks": 22164
+  },
+  {
+   "name": "headC",
+   "parent": "chest",
+   "roblox_head": [
+    0.0,
+    65.0,
+    -37.5
+   ],
+   "roblox_tail": [
+    0.0,
+    105.0,
+    -80.0
+   ],
+   "blender_head": [
+    0.0,
+    -37.5,
+    65.0
+   ],
+   "blender_tail": [
+    0.0,
+    -80.0,
+    105.0
+   ],
+   "bricks": 4268
+  },
+  {
+   "name": "headL",
+   "parent": "chest",
+   "roblox_head": [
+    -30.0,
+    57.5,
+    -32.5
+   ],
+   "roblox_tail": [
+    -50.0,
+    85.0,
+    -70.0
+   ],
+   "blender_head": [
+    30.0,
+    -32.5,
+    57.5
+   ],
+   "blender_tail": [
+    50.0,
+    -70.0,
+    85.0
+   ],
+   "bricks": 2496
+  },
+  {
+   "name": "headR",
+   "parent": "chest",
+   "roblox_head": [
+    30.0,
+    57.5,
+    -32.5
+   ],
+   "roblox_tail": [
+    50.0,
+    85.0,
+    -70.0
+   ],
+   "blender_head": [
+    -30.0,
+    -32.5,
+    57.5
+   ],
+   "blender_tail": [
+    -50.0,
+    -70.0,
+    85.0
+   ],
+   "bricks": 2496
+  },
+  {
+   "name": "tail",
+   "parent": "root",
+   "roblox_head": [
+    0.0,
+    55.0,
+    55.0
+   ],
+   "roblox_tail": [
+    0.0,
+    110.0,
+    85.0
+   ],
+   "blender_head": [
+    0.0,
+    55.0,
+    55.0
+   ],
+   "blender_tail": [
+    0.0,
+    85.0,
+    110.0
+   ],
+   "bricks": 3378
+  },
+  {
+   "name": "legFL",
+   "parent": "chest",
+   "roblox_head": [
+    -37.5,
+    50.0,
+    -30.0
+   ],
+   "roblox_tail": [
+    -42.5,
+    0.0,
+    -55.0
+   ],
+   "blender_head": [
+    37.5,
+    -30.0,
+    50.0
+   ],
+   "blender_tail": [
+    42.5,
+    -55.0,
+    0.0
+   ],
+   "bricks": 3525
+  },
+  {
+   "name": "legFR",
+   "parent": "chest",
+   "roblox_head": [
+    37.5,
+    50.0,
+    -30.0
+   ],
+   "roblox_tail": [
+    42.5,
+    0.0,
+    -55.0
+   ],
+   "blender_head": [
+    -37.5,
+    -30.0,
+    50.0
+   ],
+   "blender_tail": [
+    -42.5,
+    -55.0,
+    0.0
+   ],
+   "bricks": 3525
+  },
+  {
+   "name": "legBL",
+   "parent": "root",
+   "roblox_head": [
+    -35.0,
+    50.0,
+    37.5
+   ],
+   "roblox_tail": [
+    -40.0,
+    0.0,
+    35.0
+   ],
+   "blender_head": [
+    35.0,
+    37.5,
+    50.0
+   ],
+   "blender_tail": [
+    40.0,
+    35.0,
+    0.0
+   ],
+   "bricks": 3019
+  },
+  {
+   "name": "legBR",
+   "parent": "root",
+   "roblox_head": [
+    35.0,
+    50.0,
+    37.5
+   ],
+   "roblox_tail": [
+    40.0,
+    0.0,
+    35.0
+   ],
+   "blender_head": [
+    -35.0,
+    37.5,
+    50.0
+   ],
+   "blender_tail": [
+    -40.0,
+    35.0,
+    0.0
+   ],
+   "bricks": 3019
+  }
+ ],
+ "pieces": [
+  {
+   "name": "chest",
+   "bone": "chest",
+   "tris": 6336
+  },
+  {
+   "name": "chest_glow2",
+   "bone": "chest",
+   "tris": 198
+  },
+  {
+   "name": "chest_glow3",
+   "bone": "chest",
+   "tris": 50
+  },
+  {
+   "name": "headC",
+   "bone": "headC",
+   "tris": 1422
+  },
+  {
+   "name": "headC_glow2",
+   "bone": "headC",
+   "tris": 10
+  },
+  {
+   "name": "headC_glow3",
+   "bone": "headC",
+   "tris": 70
+  },
+  {
+   "name": "headL",
+   "bone": "headL",
+   "tris": 1460
+  },
+  {
+   "name": "headL_glow3",
+   "bone": "headL",
+   "tris": 86
+  },
+  {
+   "name": "headR",
+   "bone": "headR",
+   "tris": 1458
+  },
+  {
+   "name": "headR_glow3",
+   "bone": "headR",
+   "tris": 86
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "tris": 2946
+  },
+  {
+   "name": "tail_glow2",
+   "bone": "tail",
+   "tris": 64
+  },
+  {
+   "name": "legFL",
+   "bone": "legFL",
+   "tris": 1512
+  },
+  {
+   "name": "legFL_glow3",
+   "bone": "legFL",
+   "tris": 94
+  },
+  {
+   "name": "legFR",
+   "bone": "legFR",
+   "tris": 1528
+  },
+  {
+   "name": "legFR_glow3",
+   "bone": "legFR",
+   "tris": 94
+  },
+  {
+   "name": "legBL",
+   "bone": "legBL",
+   "tris": 1124
+  },
+  {
+   "name": "legBL_glow3",
+   "bone": "legBL",
+   "tris": 88
+  },
+  {
+   "name": "legBR",
+   "bone": "legBR",
+   "tris": 1116
+  },
+  {
+   "name": "legBR_glow3",
+   "bone": "legBR",
+   "tris": 88
+  }
+ ]
+}
