@@ -823,3 +823,37 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
   - Os eventos só são enviados do jogo publicado. Ver em Creator Dashboard → Analytics → Economy / Funnels / Custom (gráficos aparecem ~24 h depois).
   - Testado em Play: compra de arma 100 → 92 Wins pela linha nova, sem erros.
 - **Place não salvo pelo Claude** — salvar no Studio e publicar para o Analytics começar.
+- **Funis recorrentes (2026-11-30, skill rbx-instrument-analytics):** módulo `Analytics.Funnels`.
+  - `BattleRunW1` / `BattleRunW2` (uma sessão por corrida, no `OrbitBattleServer`): 1 Run Started → 2..19 Cleared Stage 1..18 (passo = fase + 1) → 20 Collected Wins (pad ou portal).
+  - Evento `RunEnded`: valor = fases limpas; campos: como acabou (Collect / Exit / Died or Left / Disconnect), mundo, faixa de rebirths.
+  - `RobuxPurchase` (no `OrbitReceipts`): 1 Prompt Opened → 2 Purchased; campo `Item - <chave do Products>`; vale para dev products e game passes.
+  - Limites do Roblox em uso: 3 funis + onboarding (de 10), 4 eventos custom (de 100), 1 moeda (de 10).
+  - Testado em Play: entrar na batalha, limpar a fase 1, sair com Exit e abrir a compra do X2 Strength dispararam os eventos certos, sem erros.
+  - Onde ver: Creator Dashboard → Analytics → Funnels / Custom / Economy (só do jogo publicado; ~24 h para aparecer). **Place não salvo pelo Claude.**
+
+## 2026-11-30 — Jogadores invisíveis fora do lobby
+- Dono: "quando um player passar o primeiro portal, ele fica invisivel para os outros, os players so vão conseguir se ver no lobby".
+- **Regra única** `ReplicatedStorage.OrbitTraining.PlayerVisibility.hidden(outro)`: o outro jogador some se **qualquer um dos dois** estiver numa Battle Run (atributo `BattleActive`, ligado ao passar o 1º portal até a corrida acabar). No lobby todos se veem.
+- `StarterPlayerScripts.OrbitPlayerVisibilityClient` (novo, só no cliente, nada replica):
+  - personagem: `LocalTransparencyModifier = 1` nas partes e decals; efeitos dentro do personagem desligados (aura, luzes, billboards);
+  - **colisão**: o cliente deixa de colidir com o personagem escondido;
+  - tag acima da cabeça (`PlayerGui.OverheadTags.<nome>`) desligada.
+  - Tudo volta ao normal quando os dois estão no lobby.
+- Mesma regra nos scripts de cada sistema: `OrbitPetsClient` (pets dos outros), `OrbitAurasClient` (aura), `OrbitTrainingClient` (armas em órbita), `OrbitSpecialsClient` (habilidades dos outros), `OrbitSFXClient` (sons dos outros). Os inimigos já eram desenhados só para o dono (`OwnerUserId`).
+- A colisão no lobby não mudou (os grupos de colisão do servidor não foram mexidos).
+- Testado em Play com 1 jogador: entrar na batalha mantém os próprios pets, órbitas e aura; o próprio personagem não some; sem erros. **Falta testar com 2 jogadores** (Studio → aba Test → Clients and Servers, 2 jogadores): um entra no portal e o outro deve parar de vê-lo.
+- **Place não salvo pelo Claude.**
+
+## 2026-11-30 — World 3: Oceano (mapa, inimigos, sistemas) — testado em Play
+- Dono: "crie o world 3 da mesma forma que os outros, tema oceânico ... foque no design do mapa"; ovos, armas e dummies ficam iguais aos do World 2 até ele importar os do oceano.
+- **Mapa** `workspace.TrainingGrounds3` (atributo WorldId 3): cópia do World 2 deslocada +2000 em X (spawn 4000, 1.5, 0; spawn desligado, só destino de viagem).
+  - Hub repintado: areia dourada, passarelas água-clara, paredes de rocha de recife cinza-esverdeada com topo verde-alga, palmeiras com tronco de madeira. Removidos cactos/abóboras/pedras do deserto.
+  - `TrainingGrounds3.Ocean`: mar ao redor de todas as ilhas (superfície + fundo), espuma branca no contorno, **farol** (marco do mundo) numa rocha a nordeste, 22 rochedos no mar, 5 **tentáculos de kraken** saindo da água.
+  - `Hub.OceanDressing` (grupos com história): praia NO (guarda-sóis, cadeiras, pranchas, castelo de areia), enseada NE (naufrágio, baú de tesouro, caixotes, âncora), tochas tiki na entrada da batalha, jardim de corais no sul, canto do cais (bote, boia salva-vidas), corais/algas no topo das paredes.
+  - **Battle Run (18 fases)**: recife 1–6 (areia, faixa d'água, corais/algas/baús), naufrágio 7–12 (passarela de madeira, navios, âncoras, barris, boias, tochas), Atlântida 13–18 (mármore, caminho turquesa com borda dourada, colunas, tridentes, lâmpadas-água-viva, ostras com pérola). Placas de fase e pads com os valores do World 3.
+  - Construtor: `ServerStorage.OceanThemeBuilder` (props em stud: coral, leque, cérebro, alga, concha, estrela-do-mar, baú, âncora, boia, bote, castelo de areia, tocha, naufrágio, farol, rochedo, tentáculo, coluna, tridente, lâmpada-água-viva, ostra; + guarda-sol/cadeira/prancha/palmeira do BrainrotGame_Assets_Pack).
+- **Inimigos** (`OrbitTraining.MobStyles`): Fishman, Crab Warrior, Puffer Brute (recife); Pirate Skeleton, Drowned Sailor, Shark Raider (naufrágio); Atlantean Guard, Siren, Mer-Knight (Atlântida). Chefes: King Crab (9), Ghost Captain (12), Shark Lord (15), The Sea King (18). `OrbitMobClient` aceita `t` (transparência) por peça.
+- **Balanceamento (PROPOSTA)** `OrbitBattleRules.World3Balance` / `Rules.Worlds[3]` (gerado do World 1 como o World 2): fase 1 pede ~3× a fase 18 do World 2 (108Sx) e paga ~3× (11.5T); fase 18 pede 24No e paga 9.8Qi. Ajustar com `_tools/balance_sim.py` (meta do dono: ~3h30 para zerar o World 3).
+- **Sistemas ligados**: `OrbitWorldServer` (viagem, `World3Unlocked` ao limpar a fase 18 do World 2), `OrbitBattleServer` (corrida do World 3, portal da fase 18 leva ao próximo mundo), **portal "WORLD 3 / OCEAN" no fim do World 2** (cópia do portal do World 1; pads dessa fase escondidos), `OrbitWorld2PortalClient` (banner/setas por mundo), `OrbitDataServer` (salva `World3Unlocked`, `HighestStage3`), menu Worlds (card do World 3 + foto `WorldPreviews/World3`), armas (botão em cada pilar; cliente por mundo), ovos (terraço do World 3), fuse, portal do hub, quests, World Boss, MenuController (melhor fase), Analytics (`HighestStage3`, funil `BattleRunW3`), dono no Studio (`World3Unlocked`). `PetsConfig.WorldRobuxBoost[3] = 10` (proposta).
+- Testado em Play: viagem ao World 3, 10 botões de arma ativos, entrar na batalha (inimigos do oceano desenhados: Puffer Brute, Crab Warrior, Fishman), placa da fase com valor novo, resumo da batalha com a melhor fase do World 3, card do menu com foto. Sem erros no console.
+- **Pendente:** ovos/pets, armas e dummies do oceano (dono importa); preços do World 3 com o simulador; skills das armas do World 3 (hoje usam as do World 2 por id). **Place não salvo pelo Claude.**
