@@ -1,4 +1,4 @@
-# Deep Diver Dummy - Ocean World Training Dummy (stud-voxel brick pipeline).
+# Deep Diver Dummy - Ocean World Training Dummy (stud-voxel brick pipeline, Round 2 1:1 refinement).
 # Reference = user 4-view turnaround (3/4 Hero, Front, Side, Back).
 # GLOW: subtle
 # Design coords: x right (= dummy's LEFT), y up, z back (front = -z). 1 voxel = 1 unit (= 2.5 studs in game).
@@ -14,8 +14,8 @@ OUT = os.path.join(HERE, 'out_' + os.path.splitext(os.path.basename(__file__))[0
 ID = 'DeepDiverDummy'
 STUD_PNG = os.path.join(SKILL, 'assets', 'roblox_square_studs.png')
 
-# Grid bounds: X in [-24, 24], Y in [0, 64], Z in [-15, 20]
-lo = np.array((-24.0, -0.5, -15.0)); hi = np.array((24.0, 63.5, 20.0))
+# Grid bounds: X in [-25, 25], Y in [0, 64], Z in [-16, 22]
+lo = np.array((-25.0, -0.5, -16.0)); hi = np.array((25.0, 63.5, 22.0))
 n = (hi - lo).astype(int)
 cx = lo[0] + .5 + np.arange(n[0]); cy = lo[1] + .5 + np.arange(n[1]); cz = lo[2] + .5 + np.arange(n[2])
 X, Y, Z = np.meshgrid(cx.astype(np.float32), cy.astype(np.float32), cz.astype(np.float32), indexing='ij')
@@ -29,10 +29,10 @@ def hx(h): return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.fl
 # Palette (16 solid colours + 1 emissive glow colour)
 BAS_L, BAS        = hx('726a87'), hx('433e57')                      # Pedestal top deck/collar & slate body
 WD_L, WD          = hx('b86b35'), hx('7d421a')                      # Ribbed wooden post
-BRZ_L, BRZ, BRZ_D = hx('cc7d30'), hx('9c551c'), hx('6b3610')        # Copper-bronze diving helmet dome & backpack tank
-GLD_L, GLD        = hx('ffd43d'), hx('eb991a')                      # Brass helmet ribs, riveted cuffs, chestplate & brackets
-NVY_L, NVY, NVY_D = hx('3c457d'), hx('252c57'), hx('161830')        # Dark navy diving suit arms, torso & pedestal dark recess
-HOSE_L, HOSE_D    = hx('24dbd0'), hx('129694')                      # Corrugated cyan-teal oxygen hose
+BRZ_L, BRZ, BRZ_D = hx('b56122'), hx('8a4414'), hx('5c2a0a')        # Rich copper-bronze diving helmet dome & backpack tank
+GLD_L, GLD        = hx('ffdc42'), hx('f0a31a')                      # Bright brass helmet ribs, riveted cuffs, chestplate & brackets
+NVY_L, NVY, NVY_D = hx('3e4782'), hx('262d5c'), hx('161830')        # Dark navy diving suit arms, torso & pedestal dark recess
+HOSE_L, HOSE_D    = hx('32ebd9'), hx('15a39c')                      # Bright cyan-teal corrugated oxygen hose
 RED, WHT          = hx('cc2224'), hx('f7f5f0')                      # Bullseye target rings
 GLOW = {2: hx('44fff6')}                                            # Glowing cyan visor, side portholes, backpack bubbles & base strips
 
@@ -94,170 +94,163 @@ m_priv = (Y >= 13.2) & (Y < 14.5) & (
 put(m_priv, BAS, p=p_pb, l=4); keep[m_priv] = True
 
 # ================================================================
-# 2. NAVY DIVING SUIT TORSO + OCTAGONAL GOLD CHESTPLATE + TARGET + STRAPS (Y = 20.5..38.8)
+# 2. NAVY DIVING SUIT TORSO + OCTAGONAL GOLD CHESTPLATE + BIG BULLSEYE + SHOULDER STRAPS (Y = 20.5..39.0)
 # ================================================================
-m_torso = (Y >= 20.5) & (Y < 37.8) & (AX < 8.8) & (AZ < 6.4) & ~((AX > 7.6) & (AZ > 5.2))
+m_torso = (Y >= 20.5) & (Y < 38.4) & (AX < 9.8) & (AZ < 6.8) & ~((AX > 8.4) & (AZ > 5.4))
 p_tr = newid()
-put(m_torso, NVY, p=p_tr, l=3)
-put(m_torso & (Y < 23.0), NVY_D, p=p_tr, l=3)
-put(m_torso & (Y >= 35.5), NVY_L, p=p_tr, l=3)
+put(m_torso, NVY, p=p_tr, l=3); keep[m_torso] = True
+put(m_torso & (Y < 22.8), NVY_D, p=p_tr, l=3)
+put(m_torso & (Y >= 36.2), NVY_L, p=p_tr, l=3)
 
-# Heavy Bronze/Gold Lower Waist Collar Band under Chestplate (Y in [20.5..22.6])
-m_wband = (Y >= 20.5) & (Y < 22.8) & (AX < 8.0) & (Z >= -7.4) & (Z < 6.6)
-put(m_wband, BRZ, p=p_tr, l=3)
-
-# Chunky Octagonal Golden Chestplate Harness (Y in [21.2..35.4], |X| < 8.0, Z in [-8.4..-4.6])
-cy_ch = np.abs(Y - 28.3)
-m_chest = (Y >= 21.2) & (Y < 35.4) & (AX < 8.0) & (Z >= -8.4) & (Z < -4.6) & ((AX + cy_ch) < 12.6)
+# Bold Octagonal Orange-Gold Chestplate (Y in [20.6..36.2], |X| < 8.6, Z in [-8.6..-4.8])
+cy_ch = np.abs(Y - 28.4)
+m_chest = (Y >= 20.6) & (Y < 36.2) & (AX < 8.6) & (Z >= -8.6) & (Z < -4.8) & ((AX + cy_ch) < 13.8)
 p_ch = newid()
 put(m_chest, GLD, p=p_ch, l=4); keep[m_chest] = True
-put(m_chest & ((Y >= 33.4) | (AX >= 6.8) | ((AX + cy_ch) >= 11.4)), GLD_L, p=p_ch, l=4)
-put(m_chest & (Y < 22.8), BRZ_L, p=p_ch, l=4)
+put(m_chest & ((Y >= 34.4) | (AX >= 7.2) | ((AX + cy_ch) >= 12.6)), GLD_L, p=p_ch, l=4)
+put(m_chest & (Y < 22.4), BRZ_L, p=p_ch, l=4)
 
-# Two Heavy Golden Shoulder Harness Straps connecting Chestplate over Shoulders to Backpack
-m_strap = (AX >= 4.4) & (AX < 8.2) & (
-    ((Y >= 34.4) & (Y < 38.6) & (Z >= -7.6) & (Z < 8.2)) |
-    ((Y >= 24.0) & (Y < 36.0) & (Z >= 4.8) & (Z < 7.6))
+# Two Crisp Narrower Golden Shoulder Harness Straps (leaving navy collar visible between them!)
+m_strap = (AX >= 5.6) & (AX < 8.6) & (
+    ((Y >= 34.4) & (Y < 39.2) & (Z >= -7.8) & (Z < 8.4)) |
+    ((Y >= 24.0) & (Y < 36.0) & (Z >= 5.2) & (Z < 7.8))
 )
 put(m_strap, GLD, p=p_ch, l=5); keep[m_strap] = True
-put(m_strap & (Y >= 37.0), GLD_L, p=p_ch, l=5)
+put(m_strap & (Y >= 37.6), GLD_L, p=p_ch, l=5)
 
-# Octagonal Bullseye Target inlaid in Chestplate (centered at X=0, Y=28.3, Z in [-9.0..-7.6])
+# Big Bold Octagonal Red-White-Red Bullseye Target inlaid in Chestplate (X=0, Y=28.4, Z in [-9.4..-7.6])
 d_oct = np.maximum(np.maximum(AX, cy_ch), (AX + cy_ch) * 0.72)
-m_tgt = (d_oct < 5.1) & (Z >= -9.0) & (Z < -7.6)
+m_tgt = (d_oct < 6.0) & (Z >= -9.4) & (Z < -7.6)
 p_tg = newid()
 put(m_tgt, RED, p=p_tg, l=6); keep[m_tgt] = True
-put(m_tgt & (d_oct >= 2.2) & (d_oct < 3.7), WHT, p=p_tg, l=6)
-put(m_tgt & (d_oct >= 1.1) & (d_oct < 2.2), RED, p=p_tg, l=6)
-put(m_tgt & (d_oct < 1.1), WHT, p=p_tg, l=6)
+put(m_tgt & (d_oct >= 2.7) & (d_oct < 4.4), WHT, p=p_tg, l=6)
+put(m_tgt & (d_oct >= 1.3) & (d_oct < 2.7), RED, p=p_tg, l=6)
+put(m_tgt & (d_oct < 1.3), WHT, p=p_tg, l=6)
 
 # ================================================================
-# 3. BULKY NAVY DIVING ARMS + GOLDEN RIVETED WRIST CUFFS + FISTS (Y = 17.6..37.2)
+# 3. CHUNKY BULKY NAVY DIVING ARMS + THICK GOLDEN RIVETED WRIST CUFFS + FISTS (Y = 17.6..38.0)
 # ================================================================
-# Shoulders & Upper Arms angling outward and down
-m_shld = sd_cap((8.6, 33.8, 0.0), (13.4, 32.0, 0.0), 4.0, 3.8) < 0
-m_farm = sd_cap((13.2, 31.2, 0.0), (15.4, 21.8, 0.0), 3.6, 3.4) < 0
-# Chunky Diving Mittens / Fists with inner thumb nub
-m_fist = (AX >= 11.4) & (AX < 19.2) & (Y >= 17.6) & (Y < 23.4) & (AZ < 3.6) & ~((AX > 17.6) & (Y < 19.4)) & ~((AX < 12.6) & (Y < 19.2))
+# Broad sloped navy shoulder pauldrons & chunky outward-angled diving suit arms!
+m_shld = sd_cap((9.4, 34.6, 0.0), (15.4, 32.0, 0.0), 4.6, 4.4) < 0
+m_farm = sd_cap((15.0, 31.2, 0.0), (17.2, 22.0, 0.0), 4.2, 3.8) < 0
+# Chunky Diving Mittens / Fists with inner thumb block
+m_fist = (AX >= 12.8) & (AX < 21.4) & (Y >= 17.4) & (Y < 23.6) & (AZ < 4.0) & ~((AX > 19.6) & (Y < 19.4)) & ~((AX < 14.0) & (Y < 19.0))
 m_arm_all = m_shld | m_farm | m_fist
 p_ar = newid()
 put(m_arm_all, NVY, p=p_ar, l=3); keep[m_arm_all] = True
-put(m_arm_all & (Y >= 33.0), NVY_L, p=p_ar, l=3)
-put(m_arm_all & (Y < 20.5), NVY_D, p=p_ar, l=3)
-# Shoulder bevel crease
-put(m_arm_all & (np.abs(Y - 30.2) < 0.65) & (AX >= 9.0), NVY_D, p=p_ar, l=3)
+put(m_arm_all & (Y >= 33.4), NVY_L, p=p_ar, l=3)
+put(m_arm_all & (Y < 20.6), NVY_D, p=p_ar, l=3)
+# Crisp dark joint crease between upper shoulder dome and lower arm
+put(m_arm_all & (np.abs(Y - 29.8) < 0.7) & (AX >= 10.0), NVY_D, p=p_ar, l=3)
 
-# Thick Golden Riveted Wrist Cuffs angled around Forearms (Y ~ 23.0..27.4)
-cuff_yc = 24.4 + (AX - 11.0) * 0.28
-m_cuff = (AX >= 10.6) & (AX < 19.8) & (np.abs(Y - cuff_yc) < 2.1) & (AZ < 4.5) & ~((AX > 18.6) & (AZ > 3.5))
+# Thick Angled Golden Riveted Wrist Cuffs around Forearms (|X| in [12.0..22.2], Y ~ 23.0..27.8)
+cuff_yc = 24.4 + (AX - 12.4) * 0.28
+m_cuff = (AX >= 12.0) & (AX < 22.2) & (np.abs(Y - cuff_yc) < 2.2) & (AZ < 4.9) & ~((AX > 21.0) & (AZ > 3.8))
 p_cf = newid()
 put(m_cuff, GLD, p=p_cf, l=5); keep[m_cuff] = True
-put(m_cuff & (Y >= cuff_yc + 0.6), GLD_L, p=p_cf, l=5)
-# Protruding brass cuff rivets
-m_criv = (np.abs(Y - cuff_yc) < 0.85) & (
-    ((AZ >= 4.0) & (AZ < 5.3) & ((np.abs(AX - 13.0) < 0.75) | (np.abs(AX - 17.2) < 0.75))) |
-    ((AX >= 19.2) & (AX < 20.5) & (AZ < 0.9))
+put(m_cuff & (Y >= cuff_yc + 0.7), GLD_L, p=p_cf, l=5)
+# Crisp Protruding Brass Cuff Rivets
+m_criv = (np.abs(Y - cuff_yc) < 0.9) & (
+    ((AZ >= 4.4) & (AZ < 5.7) & ((np.abs(AX - 14.6) < 0.8) | (np.abs(AX - 19.2) < 0.8))) |
+    ((AX >= 21.6) & (AX < 23.0) & (AZ < 1.0))
 )
 put(m_criv, GLD_L, p=p_cf, l=6); keep[m_criv] = True
 
 # ================================================================
-# 4. COPPER/BRONZE VINTAGE DIVING HELMET + GOLD CAGE + CYAN VISOR & PORTHOLES (Y = 36.6..58.2)
+# 4. BROAD ROUNDED COPPER-BRONZE DIVING HELMET + BRASS CAGE + CYAN VISOR & PORTHOLES (Y = 37.0..58.2)
 # ================================================================
-# Neck brass collar ring
-m_hneck = (Y >= 36.6) & (Y < 39.2) & (AX < 7.8) & (AZ < 7.4) & ((AX + AZ) < 13.2)
+# Brass neck collar ring
+m_hneck = (Y >= 37.0) & (Y < 39.6) & (AX < 8.4) & (AZ < 7.8) & ((AX + AZ) < 14.2)
 p_hm = newid()
 put(m_hneck, GLD, p=p_hm, l=5); keep[m_hneck] = True
 
-# Faceted Copper-Bronze Diving Helmet Dome (centered at X=0, Y=46.6, Z=0)
-hy = Y - 46.6
-r_helm = np.sqrt((AX / 8.8) ** 2 + (hy / 9.2) ** 2 + (AZ / 8.6) ** 2)
-m_hdome = (r_helm < 1.0) & (Y >= 38.4)
+# WIDE, CHUBBY Rounded-Faceted Copper-Bronze Diving Helmet Dome (centered X=0, Y=46.8, Z=0.4, radius ~ 10.6 wide!)
+hy = Y - 46.8
+r_helm = np.sqrt((AX / 10.6) ** 2 + (hy / 9.4) ** 2 + ((Z - 0.4) / 9.8) ** 2)
+m_hdome = (r_helm < 1.0) & (Y >= 38.6)
 put(m_hdome, BRZ, p=p_hm, l=4); keep[m_hdome] = True
-put(m_hdome & (Y >= 49.0), BRZ_L, p=p_hm, l=4)
+put(m_hdome & (Y >= 49.4), BRZ_L, p=p_hm, l=4)
 put(m_hdome & (Y < 41.2), BRZ_D, p=p_hm, l=4)
+# Subtle vertical dark panel seams on back copper dome (matches Back view!)
+put(m_hdome & (Z >= 3.0) & ((np.abs(AX - 4.4) < 0.48) | (np.abs(AX - 8.2) < 0.48)), BRZ_D, p=p_hm, l=4)
 
-# Stepped Golden Cage Ribs hugging the Helmet Dome (vertical center + side ribs + brow + rivets)
-m_hrib = m_hdome & (
-    (AX < 1.5) & (Z < 3.0) |
-    (np.abs(AX - 5.2) < 1.1) & (Z < 0.0) |
-    (AZ < 1.4) & (Y >= 47.0) |
-    (Y >= 38.4) & (Y < 40.4) & (Z < -4.0)
+# Crisp Narrow Brass Rivet Studs & Side Rib Straps on the Rich Copper Dome (keeping dome unmistakably COPPER-BRONZE!)
+m_hrib_f = (r_helm >= 0.92) & (r_helm < 1.06) & (Z < 1.0) & (Y >= 39.8) & (
+    ((AX < 1.0) & (Y >= 52.6)) |
+    ((np.abs(AX - 7.4) < 0.75) & (Y >= 40.4) & (Y < 53.0) & (Z >= -6.4) & (Z < 0.0))
 )
-# Raised protruding brass rib bands slightly outside dome
-m_hrib_out = (r_helm >= 0.92) & (r_helm < 1.07) & (Y >= 39.0) & (
-    ((AX < 1.6) & (Y >= 49.5)) |
-    ((np.abs(AX - 5.4) < 1.0) & (Z >= -7.8) & (Z < 1.5) & (Y >= 40.0) & (Y < 53.0))
+# Crisp protruding brass rivets spaced symmetrically around the copper dome brow & cheeks
+m_hriv = (r_helm >= 0.95) & (r_helm < 1.11) & (Z < 2.0) & (
+    ((np.abs(AX - 4.6) < 0.85) & (np.abs(Y - 53.8) < 0.85)) |
+    ((np.abs(AX - 8.2) < 0.85) & (np.abs(Y - 51.0) < 0.85)) |
+    ((np.abs(AX - 8.2) < 0.85) & (np.abs(Y - 41.2) < 0.85)) |
+    ((AX < 0.9) & (np.abs(Y - 54.8) < 0.85))
 )
-put(m_hrib | m_hrib_out, GLD, p=p_hm, l=5); keep[m_hrib | m_hrib_out] = True
-put((m_hrib | m_hrib_out) & (Y >= 48.0), GLD_L, p=p_hm, l=5)
+put(m_hrib_f | m_hriv, GLD, p=p_hm, l=5); keep[m_hrib_f | m_hriv] = True
+put((m_hrib_f | m_hriv) & (Y >= 50.0), GLD_L, p=p_hm, l=5)
 
-# Top Golden Exhaust Valve Cap (Y in [55.2..58.2], |X| < 2.6, |Z| < 2.6)
-m_hcap = (Y >= 55.2) & (Y < 58.2) & (AX < 2.6) & (AZ < 2.6) & ~((AX > 1.8) & (Y >= 56.8))
+# Small Flat-Topped Golden Top Exhaust Valve Cap (Y in [55.6..58.2], |X| < 2.5, |Z| < 2.5)
+m_hcap = (Y >= 55.6) & (Y < 58.2) & (AX < 2.6) & (AZ < 2.6) & ~((AX > 1.8) & (Y >= 57.0))
 put(m_hcap, GLD_L, p=p_hm, l=6); keep[m_hcap] = True
-put(m_hcap & (Y < 56.4), GLD, p=p_hm, l=6)
+put(m_hcap & (Y < 56.8), GLD, p=p_hm, l=6)
 
-# Large Front Glowing Cyan Faceplate Viewport + Raised Gold Bezel (Y in [40.4..51.2], Z in [-10.0..-6.6])
-m_vbez = (AX < 5.6) & (Y >= 40.4) & (Y < 51.2) & (Z >= -9.8) & (Z < -6.4) & ~((AX > 4.6) & (np.abs(Y - 45.8) > 4.4))
+# Large Front Glowing Cyan Square Viewport + Crisp Gold Bezel (leaving lush bronze dome visible on left, right & top!)
+m_vbez = (AX < 5.8) & (Y >= 40.8) & (Y < 51.4) & (Z >= -10.8) & (Z < -7.2) & ~((AX > 4.8) & (np.abs(Y - 46.1) > 4.4))
 put(m_vbez, GLD, p=p_hm, l=6); keep[m_vbez] = True
-put(m_vbez & (Y >= 48.5), GLD_L, p=p_hm, l=6)
-# Small protruding gold rivets at 4 corners & top/bottom of front bezel
-m_vriv = (Z >= -10.2) & (Z < -8.6) & (
-    ((np.abs(AX - 4.4) < 0.75) & ((np.abs(Y - 41.6) < 0.75) | (np.abs(Y - 50.0) < 0.75))) |
-    ((AX < 0.9) & (np.abs(Y - 40.8) < 0.75))
+put(m_vbez & (Y >= 49.0), GLD_L, p=p_hm, l=6)
+m_vriv = (Z >= -11.3) & (Z < -9.4) & (
+    ((np.abs(AX - 4.4) < 0.75) & ((np.abs(Y - 42.0) < 0.75) | (np.abs(Y - 50.2) < 0.75))) |
+    ((AX < 0.9) & (np.abs(Y - 41.2) < 0.75))
 )
 put(m_vriv, GLD_L, p=p_hm, l=7); keep[m_vriv] = True
-# Glowing Cyan Front Glass Window
-m_visor = (AX < 3.8) & (Y >= 42.0) & (Y < 49.6) & (Z >= -9.6) & (Z < -7.2)
+# Bright Glowing Cyan Front Glass Window
+m_visor = (AX < 4.0) & (Y >= 42.4) & (Y < 49.8) & (Z >= -10.6) & (Z < -8.0)
 put(m_visor, GLOW[2], k=2, st=False, p=newid(), l=7)
 
-# Left & Right Side Glowing Cyan Portholes + Gold Bezels (|X| in [7.2..10.2], Y in [42.6..48.2], |Z| < 3.0)
-m_pbez = (AX >= 7.2) & (AX < 10.2) & (Y >= 42.6) & (Y < 48.2) & (AZ < 3.0)
+# Left & Right Side Glowing Cyan Square Portholes + Gold Bezels (|X| in [9.2..12.2], Y in [43.0..48.8], |Z| < 3.2)
+m_pbez = (AX >= 9.0) & (AX < 12.2) & (Y >= 43.0) & (Y < 48.8) & (AZ < 3.2)
 put(m_pbez, GLD, p=p_hm, l=6); keep[m_pbez] = True
-put(m_pbez & (Y >= 46.8), GLD_L, p=p_hm, l=6)
-m_pglow = (AX >= 8.6) & (AX < 10.4) & (Y >= 43.8) & (Y < 47.0) & (AZ < 1.8)
+put(m_pbez & (Y >= 47.2), GLD_L, p=p_hm, l=6)
+m_pglow = (AX >= 10.6) & (AX < 12.4) & (Y >= 44.2) & (Y < 47.6) & (AZ < 1.9)
 put(m_pglow, GLOW[2], k=2, st=False, p=newid(), l=7)
 
 # ================================================================
-# 5. COPPER OXYGEN BACKPACK TANK + 3 ASCENDING GLOWING BUBBLES + CYAN AIR HOSE
+# 5. COPPER OXYGEN BACKPACK TANK + 3 SEPARATED ASCENDING CYAN BUBBLES + CORRUGATED CYAN AIR HOSE
 # ================================================================
-# Backpack Tank Box (Z in [6.4..14.6], Y in [23.0..41.2], |X| < 7.4)
-m_tank = (Z >= 6.4) & (Z < 14.6) & (Y >= 23.0) & (Y < 41.2) & (AX < 7.4) & ~((AX > 6.4) & (Z > 13.6))
+m_tank = (Z >= 6.8) & (Z < 15.6) & (Y >= 23.0) & (Y < 41.8) & (AX < 8.4) & ~((AX > 7.4) & (Z > 14.6))
 p_tk = newid()
 put(m_tank, BRZ, p=p_tk, l=4); keep[m_tank] = True
-put(m_tank & (Z >= 13.2), BRZ_L, p=p_tk, l=4)
+put(m_tank & (Z >= 14.0), BRZ_L, p=p_tk, l=4)
 # Heavy Golden Frame & Corner Brackets around Backpack Tank
-m_tk_gld = m_tank & (
-    ((Y < 25.0) | (Y >= 39.2)) & ((AX >= 4.2) | (Z >= 12.2)) |
-    ((AX >= 5.6) & (Z >= 11.4)) |
-    ((Y >= 39.4) & (AX < 4.5) & (Z >= 8.2) & (Z < 13.0))
+m_tk_bkt = (
+    ((Z >= 12.2) & (Z < 16.2) & ((((Y >= 22.8) & (Y < 26.2)) | ((Y >= 38.4) & (Y < 42.0))) & (AX >= 4.4) & (AX < 8.8))) |
+    ((Z >= 12.8) & (Z < 16.0) & (AX >= 6.6) & (AX < 8.8) & (Y >= 23.0) & (Y < 41.8)) |
+    ((Z >= 8.2) & (Z < 15.8) & (Y >= 39.8) & (Y < 42.2) & (AX < 8.6)) |
+    ((Z >= 8.2) & (Z < 15.8) & (Y >= 22.8) & (Y < 24.8) & (AX < 8.6))
 )
-# Raised corner brackets sticking out 0.8 on back/sides
-m_tk_bkt = (Z >= 11.6) & (Z < 15.2) & (
-    (((Y >= 22.8) & (Y < 26.2)) | ((Y >= 38.0) & (Y < 41.4))) & (AX >= 4.0) & (AX < 7.8)
-) | (Z >= 12.0) & (Z < 15.2) & (AX >= 5.6) & (AX < 7.8) & (Y >= 23.0) & (Y < 41.2)
-put(m_tk_gld | m_tk_bkt, GLD, p=p_tk, l=5); keep[m_tk_gld | m_tk_bkt] = True
-put((m_tk_gld | m_tk_bkt) & (Y >= 38.0), GLD_L, p=p_tk, l=5)
+put(m_tk_bkt, GLD, p=p_tk, l=5); keep[m_tk_bkt] = True
+put(m_tk_bkt & (Y >= 38.4), GLD_L, p=p_tk, l=5)
 
-# 3 Ascending Glowing Cyan Hollow Bubble Squares on Back Face of Tank (Z in [13.8..15.2])
-# Back view: viewer's left = +X (small bubble bottom-left), center = medium, viewer's right = -X (large bubble top-right)
-b1 = (np.maximum(np.abs(X - 2.6), np.abs(Y - 27.6)) < 1.1)
-b2_out = (np.maximum(np.abs(X - 0.2), np.abs(Y - 31.2)) < 1.85)
-b2_in  = (np.maximum(np.abs(X - 0.2), np.abs(Y - 31.2)) < 0.75)
-b3_out = (np.maximum(np.abs(X + 2.4), np.abs(Y - 35.2)) < 2.45)
-b3_in  = (np.maximum(np.abs(X + 2.4), np.abs(Y - 35.2)) < 1.25)
-m_bub = (Z >= 13.8) & (Z < 15.3) & (b1 | (b2_out & ~b2_in) | (b3_out & ~b3_in))
+# 3 CLEANLY SEPARATED Ascending Glowing Cyan Hollow Bubble Squares on Back Face of Tank (Z in [14.8..16.3])
+# Clear copper gaps between all 3 bubbles!
+b1 = (np.maximum(np.abs(X - 4.0), np.abs(Y - 26.2)) < 1.05)
+b2_out = (np.maximum(np.abs(X - 1.2), np.abs(Y - 30.2)) < 1.75)
+b2_in  = (np.maximum(np.abs(X - 1.2), np.abs(Y - 30.2)) < 0.75)
+b3_out = (np.maximum(np.abs(X + 2.8), np.abs(Y - 35.8)) < 2.45)
+b3_in  = (np.maximum(np.abs(X + 2.8), np.abs(Y - 35.8)) < 1.35)
+m_bub = (Z >= 14.8) & (Z < 16.4) & (b1 | (b2_out & ~b2_in) | (b3_out & ~b3_in))
 put(m_bub, GLOW[2], k=2, st=False, p=newid(), l=7)
 
-# Thick Corrugated Cyan-Teal Air Hose arching smoothly from Top of Helmet to Top of Backpack (X = 0)
-hose_pts = [(0.0, 56.2, 2.0), (0.0, 58.6, 5.2), (0.0, 58.4, 8.8), (0.0, 55.2, 11.4), (0.0, 49.5, 11.6), (0.0, 40.6, 10.6)]
+# Smoothly Arched Bright Cyan Corrugated Air Hose (exits behind top valve at Y=56.2 so it stays tucked in Front view!)
+hose_pts = [(0.0, 56.0, 2.2), (0.0, 58.2, 6.4), (0.0, 57.6, 10.6), (0.0, 54.0, 12.8), (0.0, 48.2, 13.0), (0.0, 41.2, 12.0)]
 m_hose = np.zeros(n, bool)
 for a, b in zip(hose_pts, hose_pts[1:]):
-    m_hose |= sd_cap(a, b, 2.15, 2.15, xs=X) < 0
+    m_hose |= sd_cap(a, b, 2.25, 2.25, xs=X) < 0
 p_hs = newid()
 put(m_hose, HOSE_L, p=p_hs, l=5); keep[m_hose] = True
-# Corrugated rings along the hose arch
-hose_ang = np.arctan2(Y - 46.0, Z - 5.5) * 8.0 + Y * 0.45
-hose_rib = (np.floor(hose_ang * 1.1) % 2) == 0
+# Subtle dark-teal corrugated rib rings (mostly bright cyan-aqua!)
+hose_s = np.arctan2(Y - 46.0, Z - 5.5) * 9.0 + Y * 0.45
+hose_rib = (np.floor(hose_s * 1.1) % 3) == 0
 put(m_hose & hose_rib, HOSE_D, p=p_hs, l=5)
 
 # ================================================================
@@ -398,11 +391,11 @@ def render_all():
         sc.render.filepath = p[:-4] + '_glow.png'; bpy.ops.render.render(write_still=True)
         sc.world.color = keep_w; g.hide_render = False
 
-    cen = (0, 30, 1); D = 124
+    cen = (0, 30, 1); D = 114
     for nm, az, el in (('ortho_front', 0, 0), ('ortho_side', 90, 0), ('ortho_back', 180, 0), ('ortho_top', 0, 89.9)):
-        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=74)
+        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=72)
     for nm, a in (('rest_34', (cen, D, -34, 14)), ('rest_front', (cen, D, 0, 6)), ('rest_side', (cen, D, 90, 6)), ('rest_back', (cen, D, 180, 6)),
-                  ('head34', ((0, 46, -2), 40, -22, 10))):
+                  ('head34', ((0, 47, -2), 42, -22, 10))):
         if ONLY and nm not in ONLY: continue
         view(nm, *a)
 
@@ -416,17 +409,17 @@ RIG = [
     ('post', 'root', (0, 9, 0), (0, 20, 0)),
     ('torso', 'post', (0, 20, 0), (0, 38, 0)),
     ('head', 'torso', (0, 38, 0), (0, 58, 0)),
-    ('armL', 'torso', (10, 33, 0), (16, 20, 0)),
-    ('armR', 'torso', (-10, 33, 0), (-16, 20, 0)),
+    ('armL', 'torso', (11, 33, 0), (18, 20, 0)),
+    ('armR', 'torso', (-11, 33, 0), (-18, 20, 0)),
 ]
 OVR = [
     (solid & (Y < 9.0), 'root'),
     (solid & (Y >= 9.0) & (Y < 20.5) & (AX < 5.2), 'post'),
-    (solid & (Y >= 20.5) & (Y < 38.4) & (AX <= 9.2), 'torso'),
-    (solid & (Y >= 38.4) & ~(m_tank | m_hose & (Y < 48.0)), 'head'),
-    (solid & (m_tank | m_hose & (Y < 48.0)), 'torso'),
-    (solid & (X > 9.0) & (Y >= 17.0) & (Y < 37.5) & (Z < 6.4), 'armL'),
-    (solid & (X < -9.0) & (Y >= 17.0) & (Y < 37.5) & (Z < 6.4), 'armR'),
+    (solid & (Y >= 20.5) & (Y < 39.0) & (AX <= 10.0), 'torso'),
+    (solid & (Y >= 38.6) & ~(m_tank | m_tk_bkt | m_hose & (Y < 49.0)), 'head'),
+    (solid & (m_tank | m_tk_bkt | m_bub | m_hose & (Y < 49.0)), 'torso'),
+    (solid & (X > 9.8) & (Y >= 17.0) & (Y < 38.0) & (Z < 6.8), 'armL'),
+    (solid & (X < -9.8) & (Y >= 17.0) & (Y < 38.0) & (Z < 6.8), 'armR'),
 ]
 brick_rig.export(ID, OUT, lo, kind, col, RIG, OVR, glow=GLOW,
                  pose={'torso': (5, 0, -3), 'head': (6, 0, 4)},

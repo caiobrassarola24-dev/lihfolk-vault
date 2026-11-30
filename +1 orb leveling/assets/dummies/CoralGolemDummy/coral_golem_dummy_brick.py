@@ -1,4 +1,4 @@
-# Coral Golem Dummy - Ocean World Training Dummy (stud-voxel brick pipeline).
+# Coral Golem Dummy - Ocean World Training Dummy (stud-voxel brick pipeline, Round 2 1:1 refinement).
 # Reference = user 4-view turnaround (3/4 Hero, Front, Side, Back).
 # GLOW: subtle
 # Design coords: x right (= dummy's LEFT), y up, z back (front = -z). 1 voxel = 1 unit (= 2.5 studs in game).
@@ -14,8 +14,8 @@ OUT = os.path.join(HERE, 'out_' + os.path.splitext(os.path.basename(__file__))[0
 ID = 'CoralGolemDummy'
 STUD_PNG = os.path.join(SKILL, 'assets', 'roblox_square_studs.png')
 
-# Grid bounds: X in [-27, 27], Y in [0, 62], Z in [-15, 15]
-lo = np.array((-27.0, -0.5, -15.0)); hi = np.array((27.0, 61.5, 15.0))
+# Grid bounds: X in [-27, 27], Y in [0, 62], Z in [-16, 16]
+lo = np.array((-27.0, -0.5, -16.0)); hi = np.array((27.0, 61.5, 16.0))
 n = (hi - lo).astype(int)
 cx = lo[0] + .5 + np.arange(n[0]); cy = lo[1] + .5 + np.arange(n[1]); cz = lo[2] + .5 + np.arange(n[2])
 X, Y, Z = np.meshgrid(cx.astype(np.float32), cy.astype(np.float32), cz.astype(np.float32), indexing='ij')
@@ -29,12 +29,14 @@ def hx(h): return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.fl
 # Palette (16 solid colours + 1 emissive glow colour)
 BAS_L, BAS        = hx('726a87'), hx('433e57')                      # Pedestal top deck/collar & slate body
 BLK               = hx('141a2b')                                    # Deep eye cavity & pedestal dark recess
-WD                = hx('a65c2b')                                    # Wooden post (seam shading creates plank grooves)
+WD                = hx('a65c2b')                                    # Wooden post
 GLD_L, GLD        = hx('ffdb42'), hx('e3981c')                      # Gold target medallion, heavy neck chain & base corners
-TEL_L             = hx('2de0d8')                                    # Bright turquoise front stone, head crown & brow ridge
-BLU_L, BLU, BLU_D = hx('2896d6'), hx('476496'), hx('263b66')        # Ocean-blue shoulders/head & slate-blue fists/stepped back
+TEL_L             = hx('2ae6de')                                    # Bright turquoise front stone, head crown & brow ridge
+BLU_L             = hx('299be0')                                    # Ocean-blue shoulders/head/front stone
+BLU               = hx('6380ba')                                    # Brighter medium periwinkle slate-blue fists & back slabs!
+BLU_D             = hx('3c548a')                                    # Shaded slate-blue stone seams & knuckle creases
 MOS_L, MOS_D      = hx('9be82a'), hx('4fa81d')                      # Vibrant lime-green draping moss
-COR_P, COR_O      = hx('f24184'), hx('ff7d2e')                      # Pink-to-orange branching shoulder corals
+COR_P, COR_O      = hx('f53d84'), hx('ff7d2b')                      # Hot pink lower branches & bright orange tips on shoulder corals
 RED, WHT          = hx('cc2629'), hx('f7f5f0')                      # Square bullseye target medallion
 GLOW = {2: hx('38f7ff')}                                            # Glowing cyan eyes, wrist energy rings & base strips
 
@@ -96,141 +98,136 @@ m_priv = (Y >= 13.0) & (Y < 14.3) & (
 put(m_priv, BAS, p=p_pb, l=4); keep[m_priv] = True
 
 # ================================================================
-# 2. STEPPED VOXEL SEA-STONE GOLEM TORSO + BACK MOSS + GOLD-CHAINED TARGET (Y = 20.5..43.2)
+# 2. STEPPED VOXEL SEA-STONE GOLEM TORSO + BRIGHTER SLATE BACK + GOLD-CHAINED TARGET (Y = 20.5..43.4)
 # ================================================================
-# Dramatic stepped V-tapered stone voxel torso (wide at top |X|=13.2, stepping in every ~3.5 bricks down to |X|=6.8 at Y=20.5)
 tier = np.floor((Y - 20.5) / 3.4)
-tw_x = np.clip(6.6 + tier * 1.35, 6.6, 13.4)
-tw_z_f = np.clip(5.2 + tier * 0.45, 5.2, 7.2)
-tw_z_b = np.clip(4.6 + tier * 0.95, 4.6, 9.2)
-m_torso = (Y >= 20.5) & (Y < 43.2) & (AX < tw_x) & (Z >= -tw_z_f) & (Z < tw_z_b) & ~((AX > tw_x - 1.6) & (Z > tw_z_b - 1.6))
+tw_x = np.clip(6.8 + tier * 1.45, 6.8, 13.8)
+tw_z_f = np.clip(5.4 + tier * 0.45, 5.4, 7.4)
+tw_z_b = np.clip(4.8 + tier * 0.95, 4.8, 9.6)
+m_torso = (Y >= 20.5) & (Y < 43.4) & (AX < tw_x) & (Z >= -tw_z_f) & (Z < tw_z_b) & ~((AX > tw_x - 1.6) & (Z > tw_z_b - 1.6))
 p_tr = newid()
 # Front torso: vibrant turquoise & ocean blue stepped stone!
 put(m_torso, TEL_L, p=p_tr, l=3); keep[m_torso] = True
 put(m_torso & ((tier % 2) == 1), BLU_L, p=p_tr, l=3)
-# Back torso: cooler slate-blue stepped voxel slabs (exact match to Back view!)
+# Back torso: CLEAN MEDIUM PERIWINKLE SLATE-BLUE stepped slabs (bright & legible in Back view!)
 m_back_slab = m_torso & (Z >= 1.5)
 put(m_back_slab, BLU, p=p_tr, l=3)
-put(m_back_slab & (((tier % 2) == 0) | (Y < 27.5)), BLU_D, p=p_tr, l=3)
-# Horizontal stone block seams on front & back
-put(m_torso & (np.abs((Y - 20.5) % 3.4) < 0.45), BLU_D, p=p_tr, l=3)
+put(m_back_slab & (np.abs((Y - 20.5) % 3.4) < 0.55), BLU_D, p=p_tr, l=3)
+put(m_back_slab & (Y < 24.0), BLU_D, p=p_tr, l=3)
+# Crisp horizontal seams on front
+put(m_torso & (Z < 1.5) & (np.abs((Y - 20.5) % 3.4) < 0.45), BLU_D, p=p_tr, l=3)
 
 # Scattered Hanging Lime-Green Moss Patches on the Slate-Blue Back (Back view!)
-m_bmoss = (Z >= tw_z_b - 1.2) & (Z < tw_z_b + 1.4) & (
-    ((X >= -6.2) & (X < -1.8) & (Y >= 32.5) & (Y < 42.5) & ~((X < -4.2) & (Y < 36.0))) |
-    ((X >= 0.4) & (X < 2.8) & (Y >= 36.2) & (Y < 42.6)) |
-    ((X >= 3.2) & (X < 5.6) & (Y >= 31.8) & (Y < 36.4)) |
-    ((X >= -1.2) & (X < 1.2) & (Y >= 29.0) & (Y < 33.0))
+m_bmoss = (Z >= tw_z_b - 1.2) & (Z < tw_z_b + 1.5) & (
+    ((X >= -6.4) & (X < -1.8) & (Y >= 32.5) & (Y < 43.0) & ~((X < -4.2) & (Y < 36.2))) |
+    ((X >= 0.4) & (X < 3.0) & (Y >= 36.4) & (Y < 43.0)) |
+    ((X >= 3.2) & (X < 5.8) & (Y >= 31.8) & (Y < 36.8)) |
+    ((X >= -1.2) & (X < 1.2) & (Y >= 29.0) & (Y < 33.4))
 )
 put(m_bmoss, MOS_L, p=newid(), l=5); keep[m_bmoss] = True
 put(m_bmoss & (Y < 34.5), MOS_D, p=NEXT[0], l=5)
 
-# Octagonal Gold-Framed Square Bullseye Target Medallion on Chest (X=0, Y=29.2, Z in [-9.6..-6.4])
-ty_t = np.abs(Y - 29.2)
+# BIGGER BOLD Octagonal Gold-Framed Square Bullseye Target Medallion (X=0, Y=30.0, Z in [-9.8..-6.2])
+ty_t = np.abs(Y - 30.0)
 d_oct = np.maximum(np.maximum(AX, ty_t), (AX + ty_t) * 0.72)
-m_tgt = (d_oct < 7.4) & (Z >= -9.4) & (Z < -6.2)
+m_tgt = (d_oct < 8.1) & (Z >= -9.6) & (Z < -6.2)
 p_tg = newid()
 put(m_tgt, GLD_L, p=p_tg, l=5); keep[m_tgt] = True
-put(m_tgt & (Y < 26.5), GLD, p=p_tg, l=5)
-# Crisp SQUARE red-white-red bullseye inside the golden medallion!
+put(m_tgt & (Y < 26.8), GLD, p=p_tg, l=5)
+# Crisp SQUARE red-white-red-white bullseye inside golden medallion!
 d_sq = np.maximum(AX, ty_t)
-m_tgt_in = (d_sq < 5.2) & (Z >= -9.6) & (Z < -7.2)
+m_tgt_in = (d_sq < 5.9) & (Z >= -9.9) & (Z < -7.2)
 put(m_tgt_in, RED, p=p_tg, l=6); keep[m_tgt_in] = True
-put(m_tgt_in & (d_sq >= 1.9) & (d_sq < 3.4), WHT, p=p_tg, l=6)
-put(m_tgt_in & (d_sq < 1.9), RED, p=p_tg, l=6)
-put(m_tgt_in & (d_sq < 0.8), WHT, p=p_tg, l=6)
+put(m_tgt_in & (d_sq >= 2.2) & (d_sq < 4.0), WHT, p=p_tg, l=6)
+put(m_tgt_in & (d_sq >= 0.9) & (d_sq < 2.2), RED, p=p_tg, l=6)
+put(m_tgt_in & (d_sq < 0.9), WHT, p=p_tg, l=6)
 
-# Chunky Golden Neck Chain Links suspending the Target Medallion from Shoulders!
-m_ch1 = sd_cap((3.4, 35.4, -7.8), (6.8, 37.8, -7.4), 1.35, 1.35) < 0
-m_ch2 = sd_cap((6.8, 37.8, -7.4), (9.6, 41.8, -5.8), 1.35, 1.35) < 0
-m_chain = (m_ch1 | m_ch2) & ~((AX >= 5.2) & (AX < 6.4) & (Y >= 36.4) & (Y < 37.6))
+# Chunky Golden Neck Chain Links suspending Target Medallion from Shoulders!
+m_ch1 = sd_cap((3.8, 36.8, -8.2), (7.2, 39.2, -7.8), 1.55, 1.55) < 0
+m_ch2 = sd_cap((7.2, 39.2, -7.8), (10.4, 43.2, -6.0), 1.55, 1.55) < 0
+m_chain = (m_ch1 | m_ch2) & ~((AX >= 5.6) & (AX < 6.8) & (Y >= 37.8) & (Y < 39.0))
 put(m_chain, GLD_L, p=p_tg, l=6); keep[m_chain] = True
-put(m_chain & (Y < 37.2), GLD, p=p_tg, l=6)
+put(m_chain & (Y < 38.6), GLD, p=p_tg, l=6)
 
 # ================================================================
-# 3. MASSIVE BLOCKY GOLEM SHOULDERS + DRIPPING MOSS + CORAL ANTLERS + HUGE FISTS WITH CYAN WRIST RINGS
+# 3. BROAD GOLEM SHOULDERS + MOSS + CHUNKY PINK-TO-ORANGE CORALS + MASSIVE BLOCKY FISTS
 # ================================================================
-# Broad Blocky Ocean-Blue & Turquoise Shoulder Slabs (|X| in [10.6..21.4], Y in [34.4..43.6], |Z| < 6.8)
-sh_bot = 35.4 - np.clip((AX - 11.0) * 0.25, 0, 2.2)
-sh_top = 43.4 - np.clip((AX - 16.0) * 0.45, 0, 2.5)
-m_shld = (AX >= 10.6) & (AX < 21.4) & (Y >= sh_bot) & (Y < sh_top) & (AZ < 6.8) & ~((AX > 19.6) & (AZ > 5.2))
+sh_bot = 35.6 - np.clip((AX - 11.2) * 0.25, 0, 2.2)
+sh_top = 43.8 - np.clip((AX - 16.5) * 0.40, 0, 2.4)
+m_shld = (AX >= 10.6) & (AX < 21.8) & (Y >= sh_bot) & (Y < sh_top) & (AZ < 7.0) & ~((AX > 20.0) & (AZ > 5.4))
 p_sh = newid()
 put(m_shld, BLU_L, p=p_sh, l=4); keep[m_shld] = True
-put(m_shld & (Y >= 39.2), TEL_L, p=p_sh, l=4)
-put(m_shld & (Z >= 3.2), BLU, p=p_sh, l=4)
+put(m_shld & (Y >= 39.6), TEL_L, p=p_sh, l=4)
+put(m_shld & (Z >= 3.4), BLU, p=p_sh, l=4)
 
-# Thick Dripping Lime-Green Moss Carpet draping over BOTH Shoulders (Front, Top, Side, Back!)
-moss_drip = 39.2 - 2.4 * ((np.floor((AX + AZ * 0.8) / 2.2) % 2) == 0) - np.where(np.abs(AX - 15.5) < 2.2, 2.0, 0.0)
-m_smoss = (AX >= 10.4) & (AX < 22.0) & (Y >= moss_drip) & (Y < sh_top + 1.6) & (AZ < 7.4) & (
-    (Y >= sh_top - 1.2) | (Z < -5.2) | (Z >= 5.2) | (AX >= 19.6)
+# Thick Dripping Lime-Green Moss Carpet over BOTH Shoulders
+moss_drip = 39.6 - 2.4 * ((np.floor((AX + AZ * 0.8) / 2.2) % 2) == 0) - np.where(np.abs(AX - 15.8) < 2.2, 2.0, 0.0)
+m_smoss = (AX >= 10.4) & (AX < 22.4) & (Y >= moss_drip) & (Y < sh_top + 1.6) & (AZ < 7.6) & (
+    (Y >= sh_top - 1.2) | (Z < -5.4) | (Z >= 5.4) | (AX >= 20.0)
 )
 p_ms = newid()
 put(m_smoss, MOS_L, p=p_ms, l=6); keep[m_smoss] = True
 put(m_smoss & (Y < moss_drip + 1.8), MOS_D, p=p_ms, l=6)
 
-# Symmetrical Pink-to-Orange Branching Coral Antlers sprouting from Shoulder Tops (Y in [43.0..58.0])
+# CHUNKIER Pink-to-Orange Branching Coral Antlers sprouting boldly from Shoulder Tops!
 p_cr = newid()
 m_c_base = (
-    (sd_cap((15.4, 43.2, 0.0), (15.8, 49.4, 0.0), 1.65, 1.4) < 0) |
-    (sd_cap((15.6, 47.6, 0.0), (19.6, 50.8, 0.2), 1.35, 1.15) < 0) |
-    (sd_cap((19.4, 50.6, 0.2), (19.8, 57.6, 0.2), 1.35, 1.15) < 0) |
-    (sd_cap((19.6, 54.6, 0.2), (17.0, 56.6, 0.2), 1.15, 1.0) < 0) |
-    (sd_cap((15.6, 48.2, 0.0), (12.6, 52.8, 0.4), 1.25, 1.05) < 0) |
-    (sd_cap((15.8, 46.8, -0.4), (17.2, 48.8, -3.2), 1.15, 0.95) < 0)
+    (sd_cap((15.2, 43.4, 0.0), (15.8, 49.8, 0.0), 2.15, 1.85) < 0) |
+    (sd_cap((15.6, 48.0, 0.0), (20.0, 51.4, 0.2), 1.8, 1.55) < 0) |
+    (sd_cap((19.8, 51.2, 0.2), (20.4, 58.4, 0.2), 1.8, 1.55) < 0) |
+    (sd_cap((20.0, 54.8, 0.2), (16.8, 57.2, 0.2), 1.5, 1.25) < 0) |
+    (sd_cap((15.4, 48.6, 0.0), (12.2, 53.6, 0.4), 1.65, 1.35) < 0) |
+    (sd_cap((15.8, 47.0, -0.4), (17.2, 49.2, -3.6), 1.45, 1.15) < 0)
 )
 put(m_c_base, COR_P, p=p_cr, l=7); keep[m_c_base] = True
-# Smooth voxel transition from hot pink base to vivid orange upper tips!
-put(m_c_base & ((Y >= 51.6) | ((AX >= 17.8) & (Y >= 49.8))), COR_O, p=p_cr, l=7)
+# Crisp transition: Hot pink lower half & inner fork -> Vivid orange upper/outer tips!
+put(m_c_base & ((Y >= 53.2) | ((AX >= 18.6) & (Y >= 51.6))), COR_O, p=p_cr, l=7)
 
-# Heavy Blocky Slate-Blue Golem Forearms & Oversized Knuckle Fists (|X| in [13.0..25.4], Y in [18.4..35.4])
-# Upper arm connecting shoulder to forearm
-m_uarm = sd_cap((15.2, 35.0, 0.0), (18.4, 28.5, 0.0), 4.6, 4.8) < 0
-# Massive blocky fist slightly tilted outward at bottom
-fx_c = 19.6 + (28.0 - Y) * 0.16
-m_fist = (Y >= 18.4) & (Y < 29.8) & (np.abs(AX - fx_c) < 5.6) & (AZ < 5.8) & ~((np.abs(AX - fx_c) > 4.4) & (AZ > 4.6)) & ~((Y < 20.0) & (np.abs(AX - fx_c) > 4.4))
+# MASSIVE CHUNKY VERTICAL-TILTED GOLEM ARMS & HUGE SQUARE KNUCKLE FISTS (|X| in [13.2..25.6], Y in [18.0..35.8])
+# Upper forearm connecting squarely from shoulder into massive fist
+m_uarm = (Y >= 28.0) & (Y < 35.8) & (np.abs(AX - (16.6 + (35.8 - Y) * 0.25)) < 4.6) & (AZ < 5.2) & ~((np.abs(AX - (16.6 + (35.8 - Y) * 0.25)) > 3.6) & (AZ > 4.2))
+# Huge chunky square knuckle fists hanging boldly at sides!
+fx_c = 19.6 + (28.0 - Y) * 0.14
+m_fist = (Y >= 18.0) & (Y < 29.2) & (np.abs(AX - fx_c) < 5.8) & (AZ < 6.0) & ~((np.abs(AX - fx_c) > 4.6) & (AZ > 4.8)) & ~((Y < 19.6) & (np.abs(AX - fx_c) > 4.6))
 m_arm_all = m_uarm | m_fist
 p_ar = newid()
 put(m_arm_all, BLU, p=p_ar, l=4); keep[m_arm_all] = True
-put(m_arm_all & (Y < 21.8), BLU_D, p=p_ar, l=4)
-# Finger division creases & horizontal knuckle joint grooves
-f_creases = ((Y < 25.0) & ((np.abs(AX - (fx_c - 1.6)) < 0.48) | (np.abs(AX - (fx_c + 1.8)) < 0.48))) | (np.abs(Y - 24.4) < 0.48)
-put(m_fist & f_creases & ((Z < -3.6) | (Z > 3.6) | (Y < 21.0)), BLU_D, p=p_ar, l=5)
+# Crisp vertical finger divisions & knuckle ridge creases in darker slate blue!
+f_creases = ((Y < 25.0) & ((np.abs(AX - (fx_c - 1.8)) < 0.52) | (np.abs(AX - (fx_c + 1.8)) < 0.52))) | (np.abs(Y - 24.4) < 0.52)
+put(m_fist & f_creases & ((Z < -4.0) | (Z > 4.0) | (Y < 20.6)), BLU_D, p=p_ar, l=5)
+put(m_arm_all & (Y < 20.2), BLU_D, p=p_ar, l=4)
 
-# Glowing Cyan Horizontal Energy Band wrapping around BOTH Wrists + Side Accent Strip!
-w_yc = 28.0 - (AX - 15.0) * 0.22
-m_wring = m_arm_all & (np.abs(Y - w_yc) < 1.15) & ((Z < -3.6) | (Z > 3.6) | (AX >= fx_c + 3.6) | (AX <= fx_c - 3.6))
-# Small vertical glowing bar down outer side of wrist (matches Side view!)
-m_wside = m_fist & (AX >= fx_c + 4.2) & (AZ < 1.2) & (Y >= 24.8) & (Y < w_yc + 0.8)
+# Crisp Horizontal Glowing Cyan Energy Ring wrapping around BOTH Wrists + Outer Vertical Bar (Side view!)
+w_yc = 27.6 - (AX - 16.0) * 0.16
+m_wring = m_arm_all & (np.abs(Y - w_yc) < 1.15) & ((Z < -3.8) | (Z > 3.8) | (AX >= fx_c + 3.8) | (AX <= fx_c - 3.8))
+m_wside = m_fist & (AX >= fx_c + 4.4) & (AZ < 1.2) & (Y >= 24.0) & (Y < w_yc + 0.8)
 put(m_wring | m_wside, GLOW[2], k=2, st=False, p=newid(), l=7)
 
 # ================================================================
-# 4. CHUNKY STEPPED OCEAN-STONE GOLEM HEAD + FURROWED V-BROW + GLOWING CYAN EYES (Y = 42.0..56.4)
+# 4. WIDER STEPPED OCEAN-STONE GOLEM HEAD + BLAZING CYAN EYES + OVERHANGING V-BROW (Y = 42.0..57.6)
 # ================================================================
-# Stepped blocky dome stone head (widest at jaw |X|=8.2, stepping up in voxel tiers to crown Y=56.4)
-htier = np.floor((Y - 42.0) / 2.8)
-hw_x = np.interp(Y, [42.0, 46.5, 51.0, 54.0, 56.4], [8.2, 8.0, 7.0, 5.2, 3.2])
-hw_z = np.interp(Y, [42.0, 47.0, 51.5, 54.5, 56.4], [7.2, 7.4, 6.4, 4.8, 3.0])
-m_head = (Y >= 42.0) & (Y < 56.4) & (AX < hw_x) & (AZ < hw_z) & ~((AX > hw_x - 1.4) & (AZ > hw_z - 1.4))
+# Chunky stepped voxel pyramid/dome head (more distinctly stepped & ocean-blue!)
+hw_x = np.where(Y < 47.0, 9.2, np.where(Y < 51.4, 8.2, np.where(Y < 54.6, 6.4, 4.4)))
+hw_z = np.where(Y < 47.0, 7.6, np.where(Y < 51.4, 7.0, np.where(Y < 54.6, 5.4, 3.8)))
+m_head = (Y >= 42.0) & (Y < 57.6) & (AX < hw_x) & (AZ < hw_z) & ~((AX > hw_x - 1.4) & (AZ > hw_z - 1.4))
 p_hd = newid()
 put(m_head, BLU_L, p=p_hd, l=5); keep[m_head] = True
-put(m_head & (Y >= 52.0), TEL_L, p=p_hd, l=5)
+put(m_head & (Y >= 53.6), TEL_L, p=p_hd, l=5)
 put(m_head & (Z >= 3.2), BLU, p=p_hd, l=5)
-# Stepped horizontal stone grooves
-put(m_head & (np.abs((Y - 42.0) % 2.8) < 0.42), BLU_D, p=p_hd, l=5)
+put(m_head & ((np.abs(Y - 47.0) < 0.45) | (np.abs(Y - 51.4) < 0.45) | (np.abs(Y - 54.6) < 0.45)), BLU_D, p=p_hd, l=5)
 
-# Deep Dark Eye Cavity + Boxy Center Stone Nose Bridge (Z in [-7.8..-5.2])
-m_ecav = (Y >= 45.2) & (Y < 48.8) & (AX < 6.0) & (Z >= -7.8) & (Z < -4.8)
+# Deep Dark Eye Recess + Boxy Center Stone Nose Bridge + BRIGHT PROUD GLOWING CYAN EYES!
+m_ecav = (Y >= 44.4) & (Y < 48.8) & (AX < 6.4) & (Z >= -8.0) & (Z < -4.8)
 put(m_ecav, BLK, st=False, p=p_hd, l=6); keep[m_ecav] = True
-# Boxy nose bridge dividing eyes & lower stone jaw chin protruding slightly
-m_nose = (Y >= 42.4) & (Y < 46.8) & (AX < 1.5) & (Z >= -8.0) & (Z < -5.2)
+m_nose = (Y >= 42.2) & (Y < 46.6) & (AX < 1.5) & (Z >= -8.4) & (Z < -5.2)
 put(m_nose, BLU_L, p=p_hd, l=6); keep[m_nose] = True
-# Glowing Cyan Eyes inside cavity
-m_eyes = (Y >= 45.6) & (Y < 47.6) & (AX >= 1.8) & (AX < 5.0) & (Z >= -7.4) & (Z < -5.8)
-put(m_eyes, GLOW[2], k=2, st=False, p=newid(), l=7)
+# Proud Bright Glowing Cyan Eyes clearly visible right under the V-brow!
+m_eyes = (Y >= 44.8) & (Y < 47.2) & (AX >= 1.8) & (AX < 5.4) & (Z >= -8.3) & (Z < -6.2)
+put(m_eyes, GLOW[2], k=2, st=False, p=newid(), l=8)
 
-# Heavy Angry V-Shaped Furrowed Bright-Turquoise Brow Ridge scowling down over eyes!
-brow_y = 46.6 + AX * 0.42
-m_brow = (AX < 6.8) & (Y >= brow_y) & (Y < brow_y + 2.4) & (Z >= -8.8) & (Z < -5.6)
+# Fierce Heavy V-Shaped Furrowed Bright-Turquoise Brow Ridge scowling down ABOVE the glowing eyes!
+brow_y = 47.2 + AX * 0.42
+m_brow = (AX < 7.4) & (Y >= brow_y) & (Y < brow_y + 2.4) & (Z >= -9.4) & (Z < -5.8)
 put(m_brow, TEL_L, p=p_hd, l=7); keep[m_brow] = True
 put(m_brow & (Y < brow_y + 0.9), BLU_L, p=p_hd, l=7)
 
@@ -370,11 +367,11 @@ def render_all():
         sc.render.filepath = p[:-4] + '_glow.png'; bpy.ops.render.render(write_still=True)
         sc.world.color = keep_w; g.hide_render = False
 
-    cen = (0, 30, 0); D = 128
+    cen = (0, 30, 0); D = 116
     for nm, az, el in (('ortho_front', 0, 0), ('ortho_side', 90, 0), ('ortho_back', 180, 0), ('ortho_top', 0, 89.9)):
-        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=76)
+        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=74)
     for nm, a in (('rest_34', (cen, D, -34, 14)), ('rest_front', (cen, D, 0, 6)), ('rest_side', (cen, D, 90, 6)), ('rest_back', (cen, D, 180, 6)),
-                  ('head34', ((0, 47, -2), 42, -22, 10))):
+                  ('head34', ((0, 48, -2), 42, -22, 10))):
         if ONLY and nm not in ONLY: continue
         view(nm, *a)
 
@@ -387,15 +384,15 @@ RIG = [
     ('root', None, (0, 0, 0), (0, 9, 0)),
     ('post', 'root', (0, 9, 0), (0, 20, 0)),
     ('torso', 'post', (0, 20, 0), (0, 43, 0)),
-    ('head', 'torso', (0, 43, 0), (0, 56, 0)),
+    ('head', 'torso', (0, 43, 0), (0, 57, 0)),
     ('armL', 'torso', (14, 38, 0), (20, 20, 0)),
     ('armR', 'torso', (-14, 38, 0), (-20, 20, 0)),
 ]
 OVR = [
     (solid & (Y < 9.0), 'root'),
     (solid & (Y >= 9.0) & (Y < 20.5) & (AX < 5.2), 'post'),
-    (solid & (Y >= 20.5) & (Y < 43.2) & (AX <= 13.0) & ~m_arm_all, 'torso'),
-    (solid & (Y >= 42.4) & (AX < 9.2), 'head'),
+    (solid & (Y >= 20.5) & (Y < 43.4) & (AX <= 13.4) & ~m_arm_all, 'torso'),
+    (solid & (Y >= 42.2) & (AX < 9.8), 'head'),
     (solid & (X > 10.4) & (m_shld | m_smoss | m_c_base | m_arm_all), 'armL'),
     (solid & (X < -10.4) & (m_shld | m_smoss | m_c_base | m_arm_all), 'armR'),
 ]

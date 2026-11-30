@@ -362,14 +362,9 @@
 - Árvore funcionando: config `ReplicatedStorage.OrbitTraining.Upgrades` (nós, custos, Q/R do hex), servidor `OrbitUpgradeServer` (RemoteFunction `UpgradeAction`, WalkSpeed, FriendsInServer), cliente `StarterPlayerScripts.OrbitUpgradesClient`. Efeitos: Power em `OrbitTrainingServer.trainingMultiplier`, Crit em `Rules.gain(…, critMultiplier)`, Wins no `settle` do `OrbitBattleServer`, Luck no `roll` do `OrbitPetService`. Salva `data.Upgrades` no `OrbitDataServer`. Ícones Speed/Crit desenhados com Frames (PNGs em `assets/ui/icons/` para subir no Roblox se quiser). Backup da UI antiga: `ServerStorage._Backup_2026-11-12_Upgrades`.
 
 ## Do not touch
-- `ServerStorage._Backup_2026-11-11_ChainedAuraImport` (rig importado original, cor laranja)
-- `ServerStorage._Backup_2026-11-11_UpperPodium` (UpperShowcases com as 3 vitrines locked, deck de cima, placa ORBIT WEAPONS e caveira antes de subir o 3º degrau)
-- `ServerStorage._Backup_2026-11-10_PetsEggsBoards` (kit/config/modelos de pets e ovos, EggTerrace, Leaderboards, painel DEV e botão Auras antes da troca)
-- `ServerStorage._Backup_2026-11-10_QuestsDailyBoards` (scripts, menu Quests, HUD.Utility e placas antes de Quests/Daily/Leaderboards)
-- `ServerStorage._Backup_2026-11-10_ContactAndPads` (antes do dano por contato e da mudança dos botões do Stage 10)
-- `ServerStorage._Backup_2026-11-10_SkeletonBoss` (OrbitBattleRules/Server/EnemyClient antes do boss) e `ServerStorage.SkeletonBoss` (rig original, ligado ao `RBX_ANIMSAVES` — para animar, arraste para o Workspace)
-- `ServerStorage._Backup_Auditoria_2026-11-08`, `_Backup_2026-11-09_Rebirth`, `_Backup_2026-11-09_StoreRedo`, `SpawnLayoutBefore`, `TrainingYardOriginal`, `OriginalMapParts` (backups de rollback)
-- `ServerStorage.Templates` e `GameUITemplate` (fontes dos templates — copiar, não editar)
+- `ServerStorage.SkeletonBoss` (rig original do chefe, ligado ao `RBX_ANIMSAVES` — para animar, arraste para o Workspace) e `ServerStorage.RBX_ANIMSAVES`.
+- `ServerStorage.Templates` e `GameUITemplate` (fontes dos templates — copiar, não editar). `ServerStorage.StudsV2Kit` (peças da UI Studs V2).
+- (2026-11-30: os backups antigos que estavam aqui — Auditoria 11-08, Rebirth/StoreRedo 11-09, PetsEggsBoards/QuestsDailyBoards/ContactAndPads/SkeletonBoss 11-10, ChainedAuraImport/UpperPodium 11-11 — e `SpawnLayoutBefore`, `TrainingYardOriginal`, `OriginalMapParts` foram excluídos a pedido do dono; continuam no histórico de versões do Roblox.)
 
 
 ## Ovos voxel novos (2026-11-12)
@@ -916,3 +911,39 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
 - **Itens flutuando:** 9 assentados no chão. (Os que pareciam flutuar no topo das paredes estão apoiados nas peças `CapOverhang` a 24 studs; não flutuam.)
 - **Árvores "de papel" trocadas:** todos os leques de coral (`CoralFan`) e as algas altas soltas (`Kelp`, `KelpClump`) do World 3 saíram. No lugar, árvores do pack de 600+ (`AssetLibrary.StudNature600`): fases do recife = palmeiras (`PALM_TALL/SMALL`) e mangue (`TREE_MANGROVE`), naufrágio = mangue, Atlântida não tinha (mantém colunas e lâmpadas). Fases: 200 itens finos trocados por 50 árvores + 102 plantas sólidas do pack (`BEACH_PLANT`, `JUNGLE_BUSH`, `BEACH_GRASS`). Lobby: 35 trocados por 12 árvores + 18 plantas; os 30 leques dentro das floreiras viraram corais redondos. Árvores a 16–18 studs uma da outra, fora da faixa de luta, dos inimigos, dos pads e dos portões (`W3DecorPlacer`, sem encostar em outro item).
 - Backup antes das mudanças: `ServerStorage._Backup_2026-11-30_W3DecorFix`. Câmera do Studio de volta para Fixed. **Place não salvo pelo Claude.**
+
+## 2026-11-30 — Limpeza e otimização do place (dono: "o studio está travando bastante, otimize e exclua tudo que não usamos há mais de 4 dias")
+- Antes: 469 mil instâncias (ServerStorage 355 mil, Workspace 68 mil). Depois: ~405 mil.
+- **Excluídos (71 itens, 74.810 instâncias):** todos os `_Backup_*` e fontes de importação datados até 2026-11-25 (`NewDummySources_*`, `MiniBossSources_*`, `PetSources_*`), menos os protegidos na seção "Do not touch".
+- **Mantidos:** backups de 26 a 30/11 (21 itens), os 9 backups da seção "Do not touch" (aguardando o dono), `SpawnLayoutBefore`, `TrainingYardOriginal`, `OriginalMapParts`, `Templates`, `GameUITemplate`, `RBX_ANIMSAVES`, `SkeletonBoss` e todos os kits/modelos usados por scripts.
+- **World 3:** 322 luzes (PointLight) tiradas de peças pequenas repetidas (164 lâmpadas-água-viva, 55 tochas, 47 baús, 29 boias, 15 tridentes, 12 ostras). As partes Neon continuam brilhando. Ficaram 20 luzes (farol, portões, portal, prédios do lobby, vitrines).
+- **Sombras:** desligadas em 1.419 peças de decoração (menores que 30 studs ou Neon) nos 3 mundos.
+- Testado em Play: o jogo carrega sem erros. **Place não salvo pelo Claude.** As versões antigas continuam no histórico de versões do Roblox.
+- **Segunda rodada (dono: "se forem coisas que não iremos usar mais com certeza pode excluir"):** excluídos os 9 backups antigos da seção "Do not touch", `SpawnLayoutBefore`, `TrainingYardOriginal`, `OriginalMapParts` (31.611 instâncias; nenhum script apontava para eles) e `Templates.UIverse Nametag Kit` (o kit já está instalado no jogo). Mantidos por estarem em uso ou serem fonte: o resto de `Templates` (VFX das habilidades/cutscenes, animais, ovos, auras, pack Brainrot), `OrbitEventTemplates` (clima), `GameUITemplate`, `StudsV2Kit`, `RBX_ANIMSAVES`, `SkeletonBoss`, `OrbitBattleAssets`, `UltimateAdminAbusePack` e os backups de 26 a 30/11. Place: 469 mil → 373 mil instâncias (ServerStorage 355 mil → 249 mil). Testado em Play: carrega sem erros. **Place não salvo pelo Claude.**
+
+## 2026-11-30 — Novo Lich do World Boss e 6 dummies oceânicos no World 3 (dono: "importei um boss no workspace para substituir nosso lich atual, veja se está muito pesado e se dá pra fazer animações e ataque com ele, também importei 6 dummies para colocar no world 3")
+- **Peso:** chefe = 1 MeshPart com skin (`ConnectedShell`), 4.000 triângulos, 1 textura, 9 bones. Dummies: 3,8k–8,4k triângulos cada. Tudo leve (limite de 20k por malha).
+- **Chefe:** o novo Lich (encapuzado com foice) agora é o `ServerStorage.OrbitWorldBossModels.Umbra`. O nome "Umbra" foi mantido, então votação, ataques e VFX do Umbra continuam iguais. O Umbra de voxel antigo está em `ServerStorage._Backup_2026-11-30_UmbraVoxel`.
+  - Escala ajustada para a altura do antigo (≈39 studs antes do BossScale). O pivô está virado para que a frente da malha seja o -Z (o jogo vira o chefe para os jogadores). Atributos: `JointRig`, `BoneRig`, `HoverOffset=4`.
+  - Peças invisíveis `handL` (Hand.L), `handR` (ponta da foice) e `head` seguem os bones a cada frame. Os VFX de mão e boca saem delas.
+  - `OrbitWorldBossClient`: `buildJoints` reconhece `BoneRig` e `animateBoneRig` anima o `Bone.Transform` (poses escritas no espaço do modelo e convertidas para o bone):
+    - parado: levitação e robe/cauda balançando;
+    - CleaveCone: foice puxada e golpe lateral girando o tronco;
+    - Slam: foice por cima da cabeça e golpe para baixo;
+    - Barrage/NormalStrike: golpe e mão esquerda conjurando;
+    - Sweep (lasers em cruz): braços abertos;
+    - Nova/Enrage/VoidBlink: sobe, braços abertos, cabeça para cima.
+  - Testado em Play com `OrbitTriggerWorldBoss:Fire("Umbra")`: aparece, levita, encara o jogador, ataques e lasers funcionam, console sem erros.
+- **Dummies do World 3** (`TrainingGrounds3.Hub.Landmarks.TrainingYard`): reduzidos a 1/15, virados para a TrainingPosition, peças `Fig_*` com `DummyFigure` (o tilt do hit funciona) e o bullseye na frente do torso. Nomes dos modelos, requisitos e multiplicadores não mudaram.
+
+  | Slot | Novo nome | Requisito |
+  |---|---|---|
+  | Sand | DIVER DUMMY | R46 ×150 |
+  | Cactus | CORAL CRAB DUMMY | R50 ×200 |
+  | Mummy | PIRATE DUMMY | R54 ×280 |
+  | Scarab | CAPTAIN DUMMY | R58 ×380 |
+  | Nomad | KRAKEN DUMMY | R62 ×520 |
+  | Golem (Robux, área Arcane) | LOBSTER KING DUMMY | Robux, igual |
+
+  - As figuras antigas estão em `ServerStorage._W3OldDummyFigures`. Os 3 de Robux restantes (Void, Inferno, Celestial) seguem com o visual do World 2.
+- Os modelos "Scene" importados foram removidos do Workspace. **Place não salvo pelo Claude.**

@@ -1,4 +1,4 @@
-# Kraken King Dummy - Ocean World Training Dummy (stud-voxel brick pipeline).
+# Kraken King Dummy - Ocean World Training Dummy (stud-voxel brick pipeline, Round 2 1:1 refinement).
 # Reference = user 4-view turnaround (3/4 Hero, Front, Side, Back).
 # GLOW: subtle
 # Design coords: x right (= dummy's LEFT), y up, z back (front = -z). 1 voxel = 1 unit (= 2.5 studs in game).
@@ -14,8 +14,8 @@ OUT = os.path.join(HERE, 'out_' + os.path.splitext(os.path.basename(__file__))[0
 ID = 'KrakenKingDummy'
 STUD_PNG = os.path.join(SKILL, 'assets', 'roblox_square_studs.png')
 
-# Grid bounds: X in [-29, 29], Y in [0, 62], Z in [-16, 17]
-lo = np.array((-29.0, -0.5, -16.0)); hi = np.array((29.0, 61.5, 17.0))
+# Grid bounds: X in [-32, 32], Y in [0, 64], Z in [-17, 17]
+lo = np.array((-32.0, -0.5, -17.0)); hi = np.array((32.0, 63.5, 17.0))
 n = (hi - lo).astype(int)
 cx = lo[0] + .5 + np.arange(n[0]); cy = lo[1] + .5 + np.arange(n[1]); cz = lo[2] + .5 + np.arange(n[2])
 X, Y, Z = np.meshgrid(cx.astype(np.float32), cy.astype(np.float32), cz.astype(np.float32), indexing='ij')
@@ -31,10 +31,10 @@ BAS_L, BAS        = hx('726a87'), hx('433e57')                      # Pedestal t
 BLK               = hx('161424')                                    # Eye cavities & pedestal dark recess
 WD_L, WD          = hx('b86b35'), hx('7d421a')                      # Plain ribbed wooden post
 GLD_L, GLD        = hx('ffe042'), hx('e09619')                      # Royal gold crown, pauldron borders, target frame & base corners
-KRK_L, KRK, KRK_D = hx('cc3de6'), hx('9622ba'), hx('601280')        # Bright magenta-purple, royal purple & shaded kraken skin
-CAP_D             = hx('3e126e')                                    # Deep royal-violet cape fabric
-NVY               = hx('1c2c66')                                    # Dark navy shoulder pauldron cores & crown backing
-ROY_B             = hx('1c54ff')                                    # Electric royal-blue stepped bottom cape border
+KRK_L, KRK, KRK_D = hx('d13ee8'), hx('9822bd'), hx('5f1180')        # Bright magenta-purple, royal purple & shaded kraken skin
+CAP_D             = hx('451478')                                    # Deep royal-violet cape fabric
+NVY               = hx('1a2c6b')                                    # Dark navy shoulder pauldron cores & crown backing
+ROY_B             = hx('1c58ff')                                    # Electric royal-blue stepped bottom cape border
 RED, WHT          = hx('cc2429'), hx('f7f5f0')                      # Square bullseye target rings
 CYN_S             = hx('1cb8c4')                                    # Teal gem bezel accents
 GLOW = {2: hx('38f7ff')}                                            # Glowing cyan eyes, crown/pauldron gems, tentacle suckers & base strips
@@ -78,150 +78,147 @@ p_bc = newid()
 put(m_bcorn, GLD, p=p_bc, l=3); keep[m_bcorn] = True
 put(m_bcorn & (Y >= 6.8), GLD_L, p=p_bc, l=3)
 
-# Plain Ribbed Wooden Post (no riveted collar band on Kraken King reference!)
 m_post = (Y >= 7.2) & (Y < 20.5) & (AX < 3.6) & (AZ < 3.6) & ~((AX > 2.8) & (AZ > 2.8))
 p_pst = newid()
 put(m_post, WD_L, p=p_pst, l=2)
 put(m_post & ((np.abs(AX - 1.5) < 0.45) | (np.abs(AZ - 1.5) < 0.45)), WD, p=p_pst, l=2)
 
 # ================================================================
-# 2. RIBBED PURPLE KRAKEN TORSO + ROYAL VIOLET/BLUE CAPE + PIXEL-GOLD TARGET (Y = 19.6..40.5)
+# 2. RIBBED PURPLE KRAKEN TORSO + WIDE ROYAL CAPE WITH ELECTRIC BLUE HEM + PIXEL-GOLD TARGET
 # ================================================================
-# Stepped Voxel Kraken Torso (|X| widening from 8.2 at Y=20 to 11.8 at Y=38)
-t_w = 8.2 + np.clip((Y - 19.6) * 0.22, 0, 3.6)
-m_torso = (Y >= 19.6) & (Y < 40.2) & (AX < t_w) & (AZ < 6.4) & ~((AX > t_w - 1.4) & (AZ > 5.2))
+t_w = 8.4 + np.clip((Y - 19.6) * 0.24, 0, 4.0)
+m_torso = (Y >= 19.6) & (Y < 40.5) & (AX < t_w) & (AZ < 6.6) & ~((AX > t_w - 1.4) & (AZ > 5.4))
 p_tr = newid()
 put(m_torso, KRK, p=p_tr, l=3); keep[m_torso] = True
-# Horizontal ribbed belly segments
 put(m_torso & (np.abs((Y - 20.0) % 2.8) < 0.55), KRK_D, p=p_tr, l=3)
 put(m_torso & (Y < 22.0), KRK_D, p=p_tr, l=3)
 
-# Broad Flared Royal Voxel Cape draping behind Torso with Stepped Royal-Blue Hem! (Y in [19.4..39.8], Z in [3.4..11.2])
-cp_w = 10.6 + np.clip((39.8 - Y) * 0.30, 0, 6.2)
-cp_z_b = 6.2 + np.clip((39.8 - Y) * 0.22, 0, 4.6)
-cp_z_f = cp_z_b - 2.6
-# Stepped bottom hem profile (dips slightly lower at outer wings and center!)
-cp_bot = 19.8 + np.where(AX < 5.5, 1.4, np.where(AX < 10.5, 0.2, np.where(AX < 14.5, 1.4, 2.8)))
-m_cape = (Y >= cp_bot) & (Y < 39.8) & (AX < cp_w) & (Z >= cp_z_f) & (Z < cp_z_b)
-# Also fill side drape wings wrapping slightly forward behind arms so cape reads wide in Front view
-m_cape_wing = (Y >= cp_bot + 0.4) & (Y < 34.0) & (AX >= t_w - 1.2) & (AX < cp_w) & (Z >= 1.4) & (Z < cp_z_b)
+# BROAD DRAMATIC ROYAL CAPE flaring wide past torso sides so it frames the front silhouette vividly!
+cp_w = 11.0 + np.clip((40.5 - Y) * 0.34, 0, 7.2)
+cp_z_b = 6.2 + np.clip((40.5 - Y) * 0.24, 0, 5.2)
+cp_z_f = cp_z_b - 2.8
+cp_bot = 18.6 + np.where(AX < 5.8, 1.4, np.where(AX < 11.6, 0.2, np.where(AX < 15.6, 1.4, 2.8)))
+m_cape = (Y >= cp_bot) & (Y < 40.5) & (AX < cp_w) & (Z >= cp_z_f) & (Z < cp_z_b)
+m_cape_wing = (Y >= cp_bot + 0.4) & (Y < 35.0) & (AX >= t_w - 1.4) & (AX < cp_w) & (Z >= 0.4) & (Z < cp_z_b)
 m_cape_all = m_cape | m_cape_wing
 p_cp = newid()
 put(m_cape_all, CAP_D, p=p_cp, l=4); keep[m_cape_all] = True
-# Subtle vertical cape folds in Back view
-put(m_cape_all & (np.abs(AX - 5.2) < 1.2) & (Z >= cp_z_b - 1.4), KRK_D, p=p_cp, l=4)
-# Vibrant Electric Royal-Blue Stepped Bottom Hem Border!
-m_cp_hem = m_cape_all & (Y < cp_bot + 2.4)
+# Subtle vertical violet pleat highlights in Back view
+put(m_cape_all & (np.abs(AX - 5.4) < 1.5) & (Z >= cp_z_b - 1.5), KRK_D, p=p_cp, l=4)
+# THICK CRISP ELECTRIC ROYAL-BLUE STEPPED HEM BORDER!
+m_cp_hem = m_cape_all & (Y < cp_bot + 2.8)
 put(m_cp_hem, ROY_B, p=p_cp, l=5); keep[m_cp_hem] = True
 
-# Pixel-Stepped Golden Crest Frame + Square Red-White Bullseye Target on Chest (X=0, Y=29.2, Z in [-9.4..-6.0])
-# Stepped shield outline: wide top/sides (|X| < 8.4), stepped notch at top corners and slight stepped point at bottom!
-tg_w = np.where(Y >= 35.6, 6.4, np.where(Y >= 24.0, 8.4, np.where(Y >= 22.0, 6.4, 4.2)))
-m_tgt_fr = (Y >= 20.6) & (Y < 37.6) & (AX < tg_w) & (Z >= -9.0) & (Z < -5.8)
+# BIGGER Pixel-Stepped Golden Crest Frame + Square Red-White Bullseye Target (X=0, Y=29.2, Z in [-9.6..-6.0])
+tg_w = np.where(Y >= 36.0, 6.8, np.where(Y >= 23.6, 9.0, np.where(Y >= 21.6, 6.8, 4.4)))
+m_tgt_fr = (Y >= 20.2) & (Y < 38.0) & (AX < tg_w) & (Z >= -9.2) & (Z < -5.8)
 p_tg = newid()
 put(m_tgt_fr, GLD_L, p=p_tg, l=5); keep[m_tgt_fr] = True
-put(m_tgt_fr & ((Y < 23.0) | (AX >= tg_w - 1.0)), GLD, p=p_tg, l=5)
-# Crisp SQUARE red-white-red-white bullseye target inlaid on front
+put(m_tgt_fr & ((Y < 22.8) | (AX >= tg_w - 1.1)), GLD, p=p_tg, l=5)
 d_sq = np.maximum(AX, np.abs(Y - 29.6))
-m_tgt_in = (d_sq < 5.6) & (Z >= -9.4) & (Z < -7.2)
+m_tgt_in = (d_sq < 6.0) & (Z >= -9.6) & (Z < -7.2)
 put(m_tgt_in, RED, p=p_tg, l=6); keep[m_tgt_in] = True
-put(m_tgt_in & (d_sq >= 2.2) & (d_sq < 3.9), WHT, p=p_tg, l=6)
-put(m_tgt_in & (d_sq >= 1.1) & (d_sq < 2.2), RED, p=p_tg, l=6)
-put(m_tgt_in & (d_sq < 1.1), WHT, p=p_tg, l=6)
+put(m_tgt_in & (d_sq >= 2.4) & (d_sq < 4.2), WHT, p=p_tg, l=6)
+put(m_tgt_in & (d_sq >= 1.2) & (d_sq < 2.4), RED, p=p_tg, l=6)
+put(m_tgt_in & (d_sq < 1.2), WHT, p=p_tg, l=6)
 
 # ================================================================
-# 3. ROYAL NAVY & GOLD SHOULDER PAULDRONS WITH CYAN GEMS + CURVING TENTACLE ARMS WITH CYAN SUCKERS
+# 3. DARK-NAVY & GOLD-BORDERED SHOULDER PAULDRONS WITH BIG CYAN GEMS + HUGE FLEXING TENTACLES
 # ================================================================
-# Flared Ornate Navy & Gold Shoulder Pauldrons (|X| in [8.8..18.4], Y in [34.4..44.0], |Z| < 6.8)
-pl_y0 = 37.8 - np.clip((AX - 9.0) * 0.35, 0, 3.2)
-pl_y1 = 44.0 - np.clip((AX - 11.2) * 0.45, 0, 3.6)
-m_pauld = (AX >= 8.8) & (AX < 18.4) & (Y >= pl_y0) & (Y < pl_y1) & (AZ < 6.6) & ~((AX > 16.8) & (AZ > 5.0))
+# Sculpted Dark-Navy Pauldrons with CLEAN OUTER-EDGE-ONLY Gold Borders (so the center stays RICH DARK NAVY!)
+pl_y0 = 38.2 - np.clip((AX - 9.2) * 0.36, 0, 3.6)
+pl_y1 = 44.8 - np.clip((AX - 11.4) * 0.45, 0, 3.8)
+m_pauld = (AX >= 9.0) & (AX < 19.6) & (Y >= pl_y0) & (Y < pl_y1) & (AZ < 7.0) & ~((AX > 18.0) & (AZ > 5.2))
 p_pl = newid()
 put(m_pauld, NVY, p=p_pl, l=5); keep[m_pauld] = True
-# Thick bright golden stepped border around entire pauldron!
-m_pl_gld = m_pauld & ((Y < pl_y0 + 1.6) | (Y >= pl_y1 - 1.4) | (AX >= 16.8) | (AZ >= 5.2))
+# Edge-only bright golden border around bottom & outer rim (leaving big dark navy face for the glowing cyan diamond gem!)
+m_pl_gld = m_pauld & ((Y < pl_y0 + 1.6) | (AX >= 17.8) | ((Y >= pl_y1 - 1.3) & (AX < 11.8)) | ((AZ >= 5.6) & (Y < pl_y0 + 3.0)))
 put(m_pl_gld, GLD_L, p=p_pl, l=6); keep[m_pl_gld] = True
-put(m_pl_gld & (Y < pl_y0 + 1.4), GLD, p=p_pl, l=6)
-# Glowing Cyan Diamond Gem mounted on upper crest of each shoulder pauldron!
-d_pgem = (np.abs(AX - 13.6) / 2.2) + (np.abs(Y - 41.2) / 2.2) + (AZ / 2.6)
-m_pgem = (d_pgem < 1.0) & (Y >= 39.2)
-put(m_pgem, GLOW[2], k=2, st=False, p=newid(), l=7)
+put(m_pl_gld & (Y < pl_y0 + 1.1), GLD, p=p_pl, l=6)
 
-# Huge Curving Flexing Purple Tentacle Arms sweeping OUT and UP with Glowing Cyan Square Suckers!
-# Path: under pauldron (11.5, 34.0) -> out-down elbow (19.6, 30.2) -> outer bend (25.2, 33.4) -> rising arm (26.2, 39.4) -> curled tip (21.6, 42.6)
-tent_pts = [(11.4, 34.4, -0.5), (15.8, 31.4, -0.8), (20.6, 30.2, -1.0), (25.2, 33.4, -1.2), (26.4, 38.6, -1.2), (23.8, 42.4, -1.0), (20.6, 41.8, -0.8)]
-tent_rad = [3.4, 3.2, 3.3, 3.2, 2.9, 2.4, 1.8]
+# BIG PROMINENT Glowing Cyan Diamond Gem centered right on the Dark Navy Pauldron (visible Front, 3/4, Side & Back!)
+d_pgem = (np.abs(AX - 14.0) / 2.5) + (np.abs(Y - 41.8) / 2.5) + (AZ / 3.8)
+m_pgem = (d_pgem < 1.0) & (Y >= 39.2) & (Z >= -7.4) & (Z < 7.4)
+# Slightly proud on front, top, and back faces of pauldron
+m_pgem_f = (np.abs(AX - 14.0) / 2.3 + np.abs(Y - 41.2) / 2.3 < 1.0) & (Z >= -7.5) & (Z < -5.2)
+m_pgem_b = (np.abs(AX - 14.0) / 2.3 + np.abs(Y - 41.2) / 2.3 < 1.0) & (Z >= 5.2) & (Z < 7.5)
+put(m_pgem | m_pgem_f | m_pgem_b, GLOW[2], k=2, st=False, p=newid(), l=7)
+
+# HUGE CHUNKY FLEXING PURPLE TENTACLE ARMS sweeping wide out & curling HIGH UP above shoulders!
+tent_pts = [(11.8, 34.4, -0.5), (16.6, 30.8, -0.8), (22.2, 29.8, -1.0), (27.4, 33.6, -1.2), (28.8, 40.4, -1.2), (25.4, 45.2, -1.0), (21.6, 44.2, -0.8)]
+tent_rad = [3.8, 3.6, 3.8, 3.6, 3.3, 2.7, 2.0]
 m_tent = np.zeros(n, bool)
 for (a, b), (r0, r1) in zip(zip(tent_pts, tent_pts[1:]), zip(tent_rad, tent_rad[1:])):
     m_tent |= sd_cap(a, b, r0, r1) < 0
 p_tn = newid()
 put(m_tent, KRK, p=p_tn, l=5); keep[m_tent] = True
-put(m_tent & (Y >= 37.5), KRK_L, p=p_tn, l=5)
+put(m_tent & (Y >= 39.0), KRK_L, p=p_tn, l=5)
 put(m_tent & (Y < 31.2), KRK_D, p=p_tn, l=5)
 
-# 2 Big Chunky Square Glowing Cyan Suction Pads along outer/front curve of EACH Tentacle!
-m_suck1 = (AX >= 22.0) & (AX < 26.8) & (Y >= 30.6) & (Y < 34.2) & (Z >= -5.2) & (Z < -1.8)
-m_suck2 = (AX >= 24.4) & (AX < 28.8) & (Y >= 35.8) & (Y < 39.4) & (Z >= -5.0) & (Z < -1.4)
+# 2 CRISP SEPARATED SQUARE GLOWING CYAN SUCTION PADS on outer/front bend of EACH Tentacle!
+# Clean gap between lower sucker (Y=31.2..34.4) and upper sucker (Y=37.4..40.6) so they never smear together!
+m_suck1 = (AX >= 23.8) & (AX < 27.4) & (Y >= 31.2) & (Y < 34.4) & (Z >= -5.6) & (Z < -2.2)
+m_suck2 = (AX >= 26.2) & (AX < 29.8) & (Y >= 37.6) & (Y < 40.8) & (Z >= -5.4) & (Z < -2.0)
 put(m_suck1 | m_suck2, GLOW[2], k=2, st=False, p=newid(), l=7)
 
 # ================================================================
-# 4. STEPPED VOXEL KRAKEN HEAD + HANGING FACE TENTACLES + FURROWED BROW + ROYAL GOLD CROWN (Y = 36.2..60.0)
+# 4. WIDER KRAKEN HEAD + PROUD CARVED CTHULHU FACE TENTACLES + BIG EYES/V-BROW + TALL ROYAL CROWN
 # ================================================================
-# Stepped Pyramid-Domed Purple Kraken Mantle Head (Y in [39.5..51.8])
-hw_x = np.interp(Y, [39.5, 44.0, 48.0, 51.8], [9.6, 9.2, 8.2, 6.8])
-hw_z = np.interp(Y, [39.5, 44.5, 48.5, 51.8], [7.2, 7.6, 7.0, 6.2])
-m_head = (Y >= 39.5) & (Y < 51.8) & (AX < hw_x) & (AZ < hw_z) & ~((AX > hw_x - 1.4) & (AZ > hw_z - 1.4))
+hw_x = np.where(Y < 44.0, 10.6, np.where(Y < 47.6, 9.6, np.where(Y < 50.4, 8.6, 7.2)))
+hw_z = np.where(Y < 44.0, 7.8, np.where(Y < 47.6, 7.6, np.where(Y < 50.4, 7.0, 6.4)))
+m_head = (Y >= 39.5) & (Y < 52.4) & (AX < hw_x) & (AZ < hw_z) & ~((AX > hw_x - 1.4) & (AZ > hw_z - 1.4))
 p_hd = newid()
 put(m_head, KRK, p=p_hd, l=5); keep[m_head] = True
-put(m_head & (Y >= 47.4), KRK_L, p=p_hd, l=5)
-put(m_head & (np.abs((Y - 40.0) % 2.6) < 0.45), KRK_D, p=p_hd, l=5)
+put(m_head & (Y >= 47.6), KRK_L, p=p_hd, l=5)
+put(m_head & ((np.abs(Y - 44.0) < 0.45) | (np.abs(Y - 47.6) < 0.45)), KRK_D, p=p_hd, l=5)
 
-# Deep Dark Eye Sockets + Glowing Bright Cyan Eyes + Heavy Furrowed V-Shaped Brow Ridge!
-m_esock = (Y >= 42.6) & (Y < 45.8) & (AX < 6.2) & (Z >= -8.0) & (Z < -5.2)
+# Deep Dark Eye Cavities + BIGGER GLOWING CYAN EYES + HEAVY ANGRY V-FURROWED BROW!
+m_esock = (Y >= 42.8) & (Y < 46.6) & (AX < 6.8) & (Z >= -8.4) & (Z < -5.2)
 put(m_esock, BLK, st=False, p=p_hd, l=6); keep[m_esock] = True
-m_eyes = (Y >= 43.0) & (Y < 45.0) & (AX >= 1.6) & (AX < 5.0) & (Z >= -7.8) & (Z < -5.8)
+m_eyes = (Y >= 43.4) & (Y < 45.8) & (AX >= 1.8) & (AX < 5.6) & (Z >= -8.4) & (Z < -6.2)
 put(m_eyes, GLOW[2], k=2, st=False, p=newid(), l=8)
-# Angry V-furrowed bright magenta-purple brow ridge overhanging eyes
-brow_y = 44.8 + AX * 0.36
-m_brow = (AX < 6.8) & (Y >= brow_y) & (Y < brow_y + 2.2) & (Z >= -8.8) & (Z < -5.6)
+# Heavy overhanging V-furrowed bright magenta-purple brow ridge!
+brow_y = 45.6 + AX * 0.42
+m_brow = (AX < 7.6) & (Y >= brow_y) & (Y < brow_y + 2.5) & (Z >= -9.6) & (Z < -5.8)
 put(m_brow, KRK_L, p=p_hd, l=7); keep[m_brow] = True
 
-# 4 Chunky Hanging Purple Cthulhu Beard/Mouth Tentacles on Front of Face (Y in [36.4..43.2], Z in [-9.6..-6.0])
-m_ft1 = (AX >= 0.4) & (AX < 2.6) & (Y >= 36.4) & (Y < 43.0) & (Z >= -9.6) & (Z < -6.2)
-m_ft2 = (AX >= 3.4) & (AX < 5.8) & (Y >= 37.4) & (Y < 42.6) & (Z >= -9.0) & (Z < -5.8)
-m_ft_bridge = (AX < 5.6) & (Y >= 41.2) & (Y < 43.2) & (Z >= -8.8) & (Z < -5.8)
-m_ftent = m_ft1 | m_ft2 | m_ft_bridge
+# 4 DRAMATIC PROUDLY-EXTRUDED CTHULHU FACE/BEARD TENTACLES with DEEP DARK GAPS BETWEEN EACH FINGER!
+# Carve dark recessed backdrop behind the 4 hanging face tentacles so their 4-finger silhouette pops like crazy!
+m_ft_back = (AX < 6.8) & (Y >= 36.2) & (Y < 43.2) & (Z >= -8.4) & (Z < -6.2)
+put(m_ft_back, BLK, st=False, p=p_hd, l=6); keep[m_ft_back] = True
+# 2 Inner Long Center Tentacles (|X| in [0.7..2.9]) + 2 Outer Tentacles (|X| in [4.1..6.4]) protruding out to Z = -10.8!
+m_ft_in  = (AX >= 0.7) & (AX < 2.9) & (Y >= 36.0) & (Y < 43.2) & (Z >= -10.8) & (Z < -7.4)
+m_ft_out = (AX >= 4.1) & (AX < 6.4) & (Y >= 37.4) & (Y < 42.8) & (Z >= -10.2) & (Z < -7.0)
+m_ft_top = (AX < 6.2) & (Y >= 41.6) & (Y < 43.4) & (Z >= -10.2) & (Z < -7.0)
+m_ftent = m_ft_in | m_ft_out | m_ft_top
 put(m_ftent, KRK_L, p=p_hd, l=7); keep[m_ftent] = True
-put(m_ftent & (Y < 38.6), KRK, p=p_hd, l=7)
+put(m_ftent & ((Y < 37.8) | (Z > -8.6)), KRK, p=p_hd, l=7)
 
-# Ornate Golden Royal King Crown with Glowing Cyan Diamond Gems (Y in [49.8..60.0])
-# Base crown headband ring (gold outer, navy lining)
-m_cband = (Y >= 49.8) & (Y < 52.8) & (AX < 8.4) & (AZ < 7.8) & ~((AX > 7.2) & (AZ > 6.6))
+# TALL BOLD ORNATE ROYAL GOLD KING CROWN with 3 SHARP PEAKS + BIG GLOWING CYAN DIAMOND GEMS (Y in [50.2..62.0])
+m_cband = (Y >= 50.2) & (Y < 53.2) & (AX < 8.8) & (AZ < 8.0) & ~((AX > 7.6) & (AZ > 6.8))
 p_cr = newid()
 put(m_cband, GLD_L, p=p_cr, l=6); keep[m_cband] = True
-put(m_cband & (Y < 51.0), GLD, p=p_cr, l=6)
-# Crown navy inner core
-m_ccore = (Y >= 52.4) & (Y < 56.6) & (AX < 6.8) & (AZ < 6.2) & ~((AX > 5.8) & (AZ > 5.2))
+put(m_cband & (Y < 51.4), GLD, p=p_cr, l=6)
+m_ccore = (Y >= 52.8) & (Y < 57.2) & (AX < 7.2) & (AZ < 6.4) & ~((AX > 6.0) & (AZ > 5.4))
 put(m_ccore, NVY, p=p_cr, l=6); keep[m_ccore] = True
 
-# Tall Pointed Central Front Crown Peak (X=0, Y up to 60.0) & Matching Back Center Peak!
-pk_h_fb = np.where(AX < 4.2, 60.0 - AX * 1.8, 52.8)
-m_cpk_f = (Y >= 52.4) & (Y < pk_h_fb) & (AX < 4.2) & (Z >= -8.6) & (Z < -5.2)
-m_cpk_b = (Y >= 52.4) & (Y < pk_h_fb) & (AX < 4.2) & (Z >= 5.0) & (Z < 8.0)
-# Pointed Left & Right Side Crown Peaks (|X| in [5.4..8.8], Y up to 57.6)
-pk_h_lr = np.where(AZ < 3.6, 57.8 - AZ * 1.4, 52.8)
-m_cpk_lr = (Y >= 52.4) & (Y < pk_h_lr) & (AX >= 5.2) & (AX < 8.6) & (AZ < 3.6)
+# Tall Pointed Central Front Crown Spire (Y up to 62.0!) & Matching Back Center Spire!
+pk_h_fb = np.where(AX < 4.6, 62.0 - AX * 1.9, 53.2)
+m_cpk_f = (Y >= 52.8) & (Y < pk_h_fb) & (AX < 4.6) & (Z >= -9.0) & (Z < -5.4)
+m_cpk_b = (Y >= 52.8) & (Y < pk_h_fb) & (AX < 4.6) & (Z >= 5.2) & (Z < 8.4)
+# Tall Left & Right Side Crown Spires (Y up to 59.2!)
+pk_h_lr = np.where(AZ < 4.0, 59.4 - AZ * 1.5, 53.2)
+m_cpk_lr = (Y >= 52.8) & (Y < pk_h_lr) & (AX >= 5.4) & (AX < 9.0) & (AZ < 4.0)
 m_cpeaks = m_cpk_f | m_cpk_b | m_cpk_lr
 put(m_cpeaks, GLD_L, p=p_cr, l=7); keep[m_cpeaks] = True
-# Dark navy inner triangle inset on front & back crown peaks
-put(m_cpk_f & (Y < pk_h_fb - 1.6) & (AX < 2.8) & (Z < -6.8), NVY, p=p_cr, l=7)
-put(m_cpk_b & (Y < pk_h_fb - 1.6) & (AX < 2.8) & (Z > 6.4), NVY, p=p_cr, l=7)
+put(m_cpk_f & (Y < pk_h_fb - 1.8) & (AX < 3.0) & (Z < -7.2), NVY, p=p_cr, l=7)
+put(m_cpk_b & (Y < pk_h_fb - 1.8) & (AX < 3.0) & (Z > 6.6), NVY, p=p_cr, l=7)
 
-# Glowing Cyan Diamond Gems inlaid in Front Center Crown Peak & Both Side Crown Peaks!
-d_cgem_f = (AX / 2.2) + (np.abs(Y - 55.2) / 2.6)
-m_cgem_f = (d_cgem_f < 1.0) & (Z >= -9.2) & (Z < -6.8)
-d_cgem_s = (AZ / 1.7) + (np.abs(Y - 54.6) / 2.0)
-m_cgem_s = (d_cgem_s < 1.0) & (AX >= 6.8) & (AX < 9.2)
+# BIG Glowing Cyan Diamond Gems inlaid in Front Center Crown Spire & Both Side Crown Spires!
+d_cgem_f = (AX / 2.5) + (np.abs(Y - 56.2) / 2.9)
+m_cgem_f = (d_cgem_f < 1.0) & (Z >= -9.6) & (Z < -7.2)
+d_cgem_s = (AZ / 1.9) + (np.abs(Y - 55.4) / 2.2)
+m_cgem_s = (d_cgem_s < 1.0) & (AX >= 7.2) & (AX < 9.6)
 put(m_cgem_f | m_cgem_s, GLOW[2], k=2, st=False, p=newid(), l=8)
 
 # ================================================================
@@ -358,9 +355,9 @@ def render_all():
         sc.render.filepath = p[:-4] + '_glow.png'; bpy.ops.render.render(write_still=True)
         sc.world.color = keep_w; g.hide_render = False
 
-    cen = (0, 30, 0); D = 132
+    cen = (0, 31, 0); D = 120
     for nm, az, el in (('ortho_front', 0, 0), ('ortho_side', 90, 0), ('ortho_back', 180, 0), ('ortho_top', 0, 89.9)):
-        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=78)
+        if not ONLY or nm in ONLY: view(nm, cen, 220, az, el, ortho=80)
     for nm, a in (('rest_34', (cen, D, -34, 14)), ('rest_front', (cen, D, 0, 6)), ('rest_side', (cen, D, 90, 6)), ('rest_back', (cen, D, 180, 6)),
                   ('head34', ((0, 48, -2), 44, -22, 10))):
         if ONLY and nm not in ONLY: continue
@@ -375,17 +372,17 @@ RIG = [
     ('root', None, (0, 0, 0), (0, 8, 0)),
     ('post', 'root', (0, 8, 0), (0, 19, 0)),
     ('torso', 'post', (0, 19, 0), (0, 40, 0)),
-    ('head', 'torso', (0, 40, 0), (0, 60, 0)),
-    ('armL', 'torso', (12, 34, 0), (25, 38, -1)),
-    ('armR', 'torso', (-12, 34, 0), (-25, 38, -1)),
+    ('head', 'torso', (0, 40, 0), (0, 62, 0)),
+    ('armL', 'torso', (13, 34, 0), (27, 40, -1)),
+    ('armR', 'torso', (-13, 34, 0), (-27, 40, -1)),
 ]
 OVR = [
     (solid & (Y < 8.4), 'root'),
     (solid & (Y >= 8.4) & (Y < 19.8) & (AX < 4.5), 'post'),
     (solid & (m_torso | m_cape_all | m_tgt_fr), 'torso'),
-    (solid & (Y >= 39.5) & ~(m_pauld | m_pgem | m_tent | m_suck1 | m_suck2) | m_ftent, 'head'),
-    (solid & (X > 8.6) & (m_pauld | m_pgem | m_tent | m_suck1 | m_suck2), 'armL'),
-    (solid & (X < -8.6) & (m_pauld | m_pgem | m_tent | m_suck1 | m_suck2), 'armR'),
+    (solid & (Y >= 39.5) & ~(m_pauld | m_pgem | m_pgem_f | m_pgem_b | m_tent | m_suck1 | m_suck2) | m_ftent | m_ft_back, 'head'),
+    (solid & (X > 8.8) & (m_pauld | m_pgem | m_pgem_f | m_pgem_b | m_tent | m_suck1 | m_suck2), 'armL'),
+    (solid & (X < -8.8) & (m_pauld | m_pgem | m_pgem_f | m_pgem_b | m_tent | m_suck1 | m_suck2), 'armR'),
 ]
 brick_rig.export(ID, OUT, lo, kind, col, RIG, OVR, glow=GLOW,
                  pose={'torso': (5, 0, -3), 'head': (6, 0, 4)},
