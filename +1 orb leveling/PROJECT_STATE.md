@@ -947,3 +947,60 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
 
   - As figuras antigas estão em `ServerStorage._W3OldDummyFigures`. Os 3 de Robux restantes (Void, Inferno, Celestial) seguem com o visual do World 2.
 - Os modelos "Scene" importados foram removidos do Workspace. **Place não salvo pelo Claude.**
+- **Correção (dono: "Volte o golem"):** o dummy de Robux `GolemDummy` do World 3 voltou a ser o golem ARCANE DUMMY (figura, nome, cor e bullseye copiados do World 2). O rei lagosta ficou guardado em `ServerStorage._W3SpareDummyFigures.LobsterKingFigure`, já na escala certa, para usar depois. No World 3, só os 5 dummies de rebirth são oceânicos.
+
+## 2026-11-30 — Skills das armas do World 3 (dono: "agora vamos fazer as skills das armas do world 3, elas tem que ser feitas da mesma forma idêntica do world 1 e 2")
+- Novo módulo `ReplicatedStorage.OrbitTraining.OrbitW3Specials`, no mesmo formato do `OrbitW2Specials`. O kit de ferramentas foi copiado dele: um relógio de efeito por cast (`OrbitFXFreeze` congela), cartão de título com raridade, beats nos tempos de dano do servidor, camadas do template (`ReplicatedStorage.VFX`) e a `AnimeLayer` por cima (clones nos hits e finisher).
+- `OrbitSpecialsClient` carrega o W3 logo depois do W2. `Specials` ganhou Hits e sons próprios das 13 armas, e `Specials.Borrow` ficou vazio: nada mais é emprestado do W1 ou W2. `SpecialPoses` ganhou a pose do corpo de cada arma.
+- Cada arma é um degrau acima da anterior e acima do World 2 (LEGENDARY → GODLY). A AnimeLayer vai do tier 4 ao 10 (o W2 vai do 1 ao 10).
+
+| Arma | Skill | Hits (s) | O que acontece |
+|---|---|---|---|
+| Driftwood Harpoon | TIDE HARPOON | 0,35 / 0,62 / 1,1 | 2 arpões em jatos d'água; arpão gigante cai do céu e sobe um gêiser |
+| Coral Fang | CORAL BITE | 0,3 / 0,52 / 0,74 / 1,2 | 3 cortes com espinhos de coral; mandíbula de coral fecha no alvo |
+| Barnacle Crusher | BARNACLE QUAKE | 0,45 / 0,75 / 1,05 / 1,45 | 3 marteladas com pedras; martelo gigante, anel de tremor e 6 gêiseres |
+| Cursed Pirate Hook | CURSED HOOK | 0,4 / 0,7 / 1,0 / 1,5 | ganchos fantasmas em correntes verdes; gancho gigante sobe de um poço fantasma |
+| Nautilus Chakram | NAUTILUS SPIRAL | 0,35 / 0,55 / 0,75 / 0,95 / 1,55 | chakram em espiral dourada cortando; mergulha num redemoinho |
+| Urchin Mace | URCHIN BARRAGE | 0,3 / 0,48 / 0,66 / 0,84 / 1,45 | chuva de ouriços; maça gigante explode em espinhos |
+| Tidebreaker Anchor | TIDEBREAKER | 0,55 / 1,0 / 1,7 | âncora girando na corrente; cai do céu com uma onda gigante |
+| Manta Ray Blade | MANTA SWEEP | 0,4 / 0,62 / 0,84 / 1,06 / 1,7 | 4 raias espectrais cortando; raia gigante mergulha |
+| Jellyfish Core | JELLYFISH STORM | 0,5 / 0,8 / 1,1 / 1,4 / 2,0 | águas-vivas com raios; água-viva gigante descarrega (cúpula elétrica) |
+| Sea Serpent Whip | SERPENT TIDE | 0,4 / 0,65 / 0,9 / 1,15 / 1,9 | 4 chicotadas; serpente marinha se enrola e ataca |
+| Abyssal Trident | ABYSSAL JUDGEMENT | 0,5 / 0,85 / 1,2 / 2,0 | 3 tridentes de portais; tridente gigante num pilar d'água, o chão racha em 3 |
+| Leviathan Fang | LEVIATHAN REND | 0,35 / 0,55 / 0,75 / 1,1 / 2,1 | garras e corte em X; boca do leviatã sai do chão e morde |
+| Black Tide Singularity | BLACK TIDE COLLAPSE | 0,6 / 0,9 / 1,2 / 1,5 / 1,8 / 2,4 | singularidade de água negra puxa tudo; colapsa e explode com 6 gêiseres |
+
+- Testado em Play com o preview do Studio (`PreviewWeaponSpecial`): as 13 rodaram sem nenhum aviso ou erro no console, com capturas do Black Tide, da Tidebreaker e da Leviathan. **Place não salvo pelo Claude.**
+
+## 2026-11-30 — Skills do World 3 refeitas: v2 com água texturizada e criaturas (dono: "ficou bom mas tá praticamente idêntico ao do world 2, queria habilidades novas, talvez alguma animação texturizada de água, ou jogando peixes, algo criativo, novo, bem visual")
+- **Substitui a tabela da seção anterior.** A v1 está em `ServerStorage._Backup_2026-11-30_W3SpecialsV1`.
+- O `OrbitW3Specials` mantém só a parte técnica do W2 (relógio de efeito e cartão de título). Saíram a AnimeLayer (clones, barras pretas), os sigilos e os cortes do slash pack, que deixavam tudo igual ao W2.
+- **Assets novos em `ReplicatedStorage.OrbitTraining.W3FX`:**
+  - `Water`: emissores de água animada (flipbooks) copiados de `Templates/Alot vfx` (Particle Pack Water Based e Golden Particle Pack Anime): water9, WaterSlash, AnimeWater1/2, AnimeSplash, Water1/3/4/5, Pulse, mist, shards, Fishes2 e outros.
+  - O `bubbles` original (16694595394) não é liberado para o jogo e foi trocado por um sprite de bolha (456477850).
+  - `Creatures`: 20 criaturas de `Templates/Animals`, malhas com skin e cabeça em −Z: Whale, Skeleton Megalodon, Swordfish, Sailfish, Tuna, Barracuda, Stingray, Pufferfish, Jellyfish, Crab, Turtle, Goldfish, Lionfish, Butterflyfish, Regal Angelfish, Moorish Idol, Coral Goby, Boxfish, Kraken, Aqua Dragon.
+  - As criaturas nadam curvando os bones em onda (`creature().swim`) ou balançando os membros (`.wave`, para kraken e caranguejo).
+- **Base comum:**
+  - `whit`: golpe de água com explosão 8×8, slash de água, gotas e splash no chão.
+  - `crash`: finalização com anéis de água, névoa, chuva de gotas e bolhas.
+  - `waterPortal`: portal de água girando.
+  - Tom azul "debaixo d'água" no começo de cada cast.
+
+| Arma | Skill nova | Hits (s) | O que acontece |
+|---|---|---|---|
+| Driftwood Harpoon | BIG CATCH | 0,35 / 0,62 / 1,15 | arpão com jato d'água; atum gigante pula do portal e cai em cima |
+| Coral Fang | REEF FRENZY | 0,4 / 0,65 / 0,9 / 1,35 | cardume de peixes tropicais circula e atravessa o alvo |
+| Barnacle Crusher | CRAB CRUSH | 0,5 / 0,85 / 1,2 / 1,6 | caranguejo gigante sai da areia, dá botes e pula em cima |
+| Cursed Pirate Hook | GHOST SHIP | 0,55 / 0,85 / 1,15 / 1,7 | navio fantasma atira balas de canhão e mergulha no alvo |
+| Nautilus Chakram | WATER TORNADO | 0,4 / 0,65 / 0,9 / 1,15 / 1,65 | tornado de água texturizada com peixes girando; explode |
+| Urchin Mace | PUFFER BOMBS | 0,35 / 0,55 / 0,75 / 0,95 / 1,55 | baiacus incham e estouram; baiacu gigante explode em espinhos |
+| Tidebreaker Anchor | TSUNAMI | 0,6 / 1,0 / 1,75 | âncora; onda gigante (parede de vidro + água presa às peças + crista de espuma) com 3 tartarugas surfando |
+| Manta Ray Blade | STINGRAY SQUADRON | 0,4 / 0,62 / 0,84 / 1,06 / 1,7 | esquadrão de arraias; arraia gigante mergulha |
+| Jellyfish Core | JELLY STORM | 0,5 / 0,8 / 1,1 / 1,4 / 2,0 | 5 águas-vivas com raios; água-viva gigante descarrega |
+| Sea Serpent Whip | AQUA DRAGON | 0,4 / 0,65 / 0,9 / 1,15 / 1,9 | chicotes de água; dragão de água sai do portal, dá a volta e mergulha |
+| Abyssal Trident | KRAKEN CALL | 0,5 / 0,85 / 1,2 / 2,0 | tridente abre o abismo; kraken sobe, ataca e esmaga |
+| Leviathan Fang | MEGALODON | 0,4 / 0,7 / 1,0 / 2,1 | tubarão circula com a barbatana de fora, morde e salta de baixo do alvo |
+| Black Tide Singularity | WHALE FALL | 0,6 / 0,9 / 1,2 / 1,5 / 2,4 | singularidade negra; baleia colossal cai em cima, chuva de peixes |
+
+- `Specials`: hits, nomes e sons atualizados. `SpecialPoses` sem mudança.
+- Testado em Play: as 13 sem nenhum aviso ou erro, 59–60 FPS durante os casts, e cada uma conferida em captura. **Place não salvo pelo Claude.**
