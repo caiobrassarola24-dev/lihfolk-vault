@@ -1,0 +1,46 @@
+# Simulação da progressão — 2026-11-30
+
+Script: `_tools/balance_sim.py`. Para rodar: `python balance_sim.py 60`. Variáveis opcionais:
+- `SEED=n`: semente do sorteio.
+- `EGGS=n`: ovos por rebirth.
+- `NOMUT=1`: sem mutações.
+
+O script copia as fórmulas que estão no Studio hoje: `Rules`, `RebirthConfig`, `OrbitProgression.requiredPower`, `OrbitBattleRules` (World 1 e World 2), `Weapons`, dummies (`PowerMultiplier` / `RequiredRebirths`), `Auras` (Power e dano = Power^0,65), `PetsConfig` (ovos de Wins, mutações 1/20 ×2 … 1/600 ×8, Shiny ×5 com 4 cópias, Index +1%) e `Upgrades` (nós de Power, Wins e Crit). Também entra o streak de quests (+20%). Se algum valor mudar no Studio, atualizar no script.
+
+## Jogador simulado (ativo, sem Robux)
+- Treina no melhor dummy liberado + auto clicker grátis.
+- Faz rebirth assim que bate o level.
+- 1 batalha por rebirth, no pico de Power, até onde cada fase leva no máximo 60 s.
+- Compra sempre o que mais aumenta o Power por Win: arma, aura ou upgrade.
+- Depois choca até 15 ovos do melhor ovo de Wins ao alcance.
+- Não conta: amigos, boosts, Daily, World Boss, códigos, Robux.
+
+## Resultado
+
+| Cenário | Libera World 2 | Termina World 2 |
+|---|---|---|
+| Completo (4 sementes) | 1h09–1h12 | 2h12–2h16 |
+| 3 ovos por rebirth | ~1h25 | ~2h30 |
+| 3 ovos, sem mutação | 1h39 | 2h48 |
+| 1 ovo, sem mutação | 2h06 | 3h22 |
+
+Nenhum rebirth passa de 5 min. **Não há travamento** quando auras e pets entram na conta.
+
+## O que mais pesa
+
+| Simulação | Libera World 2 | Termina World 2 |
+|---|---|---|
+| Tudo | 1h07 | 2h10 |
+| Sem auras | 1h40 | 4h22 |
+| Sem pets | ~30 h | ~55 h (28 rebirths de mais de 30 min) |
+
+Os pets dominam: o bônus é somado e multiplicado por Shiny ×5 e mutação até ×8. No fim do World 1 o bônus dos pets já passa de ×450.
+
+A primeira versão desta nota (só armas, ovos simples e upgrades, sem auras, sem mutação, sem Shiny) apontava travamento de 1–2 h por rebirth no fim do World 1. Era efeito do modelo incompleto e está descartada.
+
+## Decisão do dono (2026-11-30)
+- "Está bem coerente zerar o World 2 em 2h10".
+- O **World 3** vem depois, com meta de **~3h30 para completar o 3º mundo**.
+- Nada do balanceamento foi mudado.
+- Ao criar o World 3, usar este script para mirar o ritmo: ~1h20 a mais depois do World 2, sem rebirth travado.
+- Depois do lançamento, comparar com os eventos `Rebirth` e `NewBestStage` do Analytics. Jogadores reais compram pior que o simulado e devem levar mais tempo.
