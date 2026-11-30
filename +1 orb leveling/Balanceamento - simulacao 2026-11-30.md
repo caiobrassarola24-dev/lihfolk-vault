@@ -44,3 +44,10 @@ A primeira versão desta nota (só armas, ovos simples e upgrades, sem auras, se
 - Nada do balanceamento foi mudado.
 - Ao criar o World 3, usar este script para mirar o ritmo: ~1h20 a mais depois do World 2, sem rebirth travado.
 - Depois do lançamento, comparar com os eventos `Rebirth` e `NewBestStage` do Analytics. Jogadores reais compram pior que o simulado e devem levar mais tempo.
+
+## World 3 (2026-11-30, "Adjust World 3 balance")
+- O simulador agora inclui o World 3 (gerado como no jogo) e os dummies do World 3. Valores padrão = os do jogo.
+- Com as armas e ovos do World 3 ainda iguais aos do World 2, o jogador chega ao World 3 com a melhor arma e a melhor aura. Só o multiplicador de rebirth cresce (~+13% por rebirth) contra ~2× mais Power por rebirth. Com os valores iniciais (fase 1 = 3× a fase 18 do W2, curva 0,66) o World 3 **nunca** era terminado: travava na fase ~15, com rebirths de horas.
+- **Aplicado:** fase 1 = Power da fase 18 do World 2 (35.9Sx), curva 0,39 (fase 18 = 3.1Oc), recompensa 3× (fase 1 paga 11.5T, fase 18 paga 9.8Qi). Os 5 dummies de rebirth do World 3: Sand R46 ×150, Cactus R50 ×200, Mummy R54 ×280, Scarab R58 ×380, Nomad R62 ×520. Os 4 de Robux não mudaram.
+- Resultado (4 sementes): termina o World 3 entre 3h17 e 3h36 (meta do dono ~3h30), nenhum rebirth acima de 30 min (os últimos levam 11–18 min).
+- **Refazer quando chegarem as armas, ovos e dummies do oceano**: eles adicionam Power, então a curva poderá voltar a ser mais íngreme (até ~0,5–0,66).

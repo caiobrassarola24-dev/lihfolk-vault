@@ -10,7 +10,7 @@ Player model (assumptions, change below):
   * before each rebirth (peak Power) does ONE battle run, going as far as stages clear in <= STAGE_LIMIT s
   * spends Wins: next weapons first, then Power/Wins upgrade nodes, then eggs of the best affordable Wins egg
 """
-import math, random, sys
+import math, random, sys, os
 
 import os
 random.seed(int(os.environ.get("SEED", "7")))
@@ -48,7 +48,14 @@ def rebirth_wins(r): return 1 + 0.02 * r
 # ---------------------------------------------------------------- dummies (world, required rebirths, multiplier)
 DUMMIES = [(1, 0, 1.5), (1, 2, 3), (1, 5, 5), (1, 9, 8), (1, 14, 11), (1, 20, 25), (1, 30, 50), (1, 45, 100), (1, 60, 250),
            (2, 14, 28), (2, 20, 25), (2, 26, 40), (2, 30, 50), (2, 34, 60), (2, 38, 85), (2, 42, 120), (2, 45, 100), (2, 60, 250)]
-def best_dummy(world, r): return max(m for w, q, m in DUMMIES if w == world and r >= q)
+# World 3 dummies: the 4 Robux-area dummies keep the shared values (Golem x25 R20, Anubis x50 R30, Sphinx x100 R45,
+# Pharaoh x250 R60); the 5 rebirth dummies get World 3 values (env W3_DUMMIES="req:mult,req:mult,...")
+W3_DUMMIES = [(3, 20, 25), (3, 30, 50), (3, 45, 100), (3, 60, 250)]
+for pair in os.environ.get("W3_DUMMIES", "46:150,50:200,54:280,58:380,62:520").split(","):
+    q, m = pair.split(":")
+    W3_DUMMIES.append((3, int(q), float(m)))
+DUMMIES += W3_DUMMIES
+def best_dummy(world, r): return max([m for w, q, m in DUMMIES if w == world and r >= q] or [1.5])
 
 # ---------------------------------------------------------------- weapons (name, price, training, world)
 WEAPONS = [("RustyKnife", 0, 1, 1), ("Karambit", 1, 2, 1), ("TwinDagger", 8, 4, 1), ("HeavyKnife", 35, 9, 1), ("SmallAxe", 150, 20, 1),
@@ -81,6 +88,16 @@ for i, (rec, rew, tot) in enumerate(W1, 1):
     # boss is ~60% of a boss stage's HP; the rest are normal enemies
     mult = (0.6 * 1.45 + 0.4 * 1.15) if i in BOSS_STAGES else 1.15
     W2.append((w2rec, rew * 4.5e6, tot * scale * mult))
+# World 3 (ocean, 2026-11-30): generated from World 1 like World 2 (OrbitBattleRules.World3Balance)
+W3_BASE = float(os.environ.get("W3_BASE", "1"))      # stage 1 asks W3_BASE x World 2 stage 18's power
+W3_EXP = float(os.environ.get("W3_EXP", "0.39"))     # growth exponent over World 1's curve
+W3_REWARD = float(os.environ.get("W3_REWARD", "3"))  # stage 1 pays W3_REWARD x World 2 stage 18's reward
+W3 = []
+for i, (rec, rew, tot) in enumerate(W1, 1):
+    w3rec = sig(sig(W2[-1][0] * W3_BASE) * (max(1, rec / 10) ** W3_EXP))
+    scale = w3rec / rec
+    mult = (0.6 * 1.45 + 0.4 * 1.15) if i in BOSS_STAGES else 1.15
+    W3.append((w3rec, rew * sig(W2[-1][1] * W3_REWARD), tot * scale * mult))
 
 # ---------------------------------------------------------------- upgrades (Power / Wins / Crit nodes, Wins cost)
 UPG = [("Power1", "P", 0.15, 50), ("Wins1", "W", 0.10, 75), ("Power2", "P", 0.25, 600), ("Wins2", "W", 0.15, 1200),
@@ -120,7 +137,7 @@ def hms(t):
 
 class P: pass
 p = P()
-p.t = 0.0; p.r = 0; p.wins = 0.0; p.weapon = 0; p.world = 1; p.best = {1: 0, 2: 0}; p.upg = set(); p.aura = 0
+p.t = 0.0; p.r = 0; p.wins = 0.0; p.weapon = 0; p.world = 1; p.best = {1: 0, 2: 0, 3: 0}; p.upg = set(); p.aura = 0
 p.pets = []            # [kind, base multiplier, shiny, mutation multiplier]
 p.discovered = set(); p.echo = 0.0
 events = []
@@ -154,7 +171,7 @@ def train_to(level_goal):
     return level, power
 
 def battle(power, level, world):
-    stages = W1 if world == 1 else W2
+    stages = W1 if world == 1 else (W2 if world == 2 else W3)
     n = min(level, max_orbits(p.r))
     dps = power * aura_damage(AURAS[p.aura][2]) * combat_mult(n) / cycle(n)
     t, got, cleared = RUN_OVERHEAD, 0.0, 0
@@ -241,6 +258,12 @@ while p.t < MAX_HOURS * 3600:
         log("*** UNLOCKS WORLD 2 ***")
     if p.world == 2 and p.best[2] >= 18:
         log("*** CLEARS WORLD 2 ***")
+        if os.environ.get("STOP_W2") == "1":
+            break
+        p.world = 3
+        log("*** UNLOCKS WORLD 3 ***")
+    if p.world == 3 and p.best[3] >= 18:
+        log("*** CLEARS WORLD 3 ***")
         break
 
 for t, m in events:
