@@ -64,6 +64,16 @@ WEAPONS = [("RustyKnife", 0, 1, 1), ("Karambit", 1, 2, 1), ("TwinDagger", 8, 4, 
            ("DesertBlade", 30e6, 24000, 2), ("CobraWhip", 120e6, 65000, 2), ("ScarabTome", 500e6, 175000, 2), ("AnkhStaff", 2e9, 470000, 2),
            ("FalconBow", 9e9, 1.3e6, 2), ("SandHourglass", 40e9, 3.6e6, 2), ("PyramidShard", 180e9, 10e6, 2), ("SunChakram", 800e9, 28e6, 2),
            ("PharaohScepter", 3.5e12, 78e6, 2), ("SandstormScythe", 16e12, 220e6, 2)]
+# World 3 ocean weapons (2026-11-30): geometric chain after SandstormScythe. Env: W3W_P0 (first price), W3W_PS (price
+# step), W3W_T0 (first +Strength), W3W_TS (strength step). W3W_OFF=1 drops them (World 3 with World 2 gear).
+W3_WEAPON_IDS = ["DriftwoodHarpoon", "CoralFang", "BarnacleCrusher", "CursedPirateHook", "NautilusChakram", "UrchinMace",
+                 "TidebreakerAnchor", "MantaRayBlade", "JellyfishCore", "SeaSerpentWhip", "AbyssalTrident", "LeviathanFang",
+                 "BlackTideSingularity"]
+if os.environ.get("W3W_OFF") != "1":
+    _p0, _ps = float(os.environ.get("W3W_P0", "1e15")), float(os.environ.get("W3W_PS", "2.6"))
+    _t0, _ts = float(os.environ.get("W3W_T0", "400e6")), float(os.environ.get("W3W_TS", "2.0"))
+    for _i, _id in enumerate(W3_WEAPON_IDS):
+        WEAPONS.append((_id, sig(_p0 * _ps ** _i) if "sig" in dir() else _p0 * _ps ** _i, _t0 * _ts ** _i, 3))
 
 # ---------------------------------------------------------------- stages: (recommended power, reward, total HP)
 def hp(*groups): return sum(n * h for n, h in groups)
@@ -90,7 +100,7 @@ for i, (rec, rew, tot) in enumerate(W1, 1):
     W2.append((w2rec, rew * 4.5e6, tot * scale * mult))
 # World 3 (ocean, 2026-11-30): generated from World 1 like World 2 (OrbitBattleRules.World3Balance)
 W3_BASE = float(os.environ.get("W3_BASE", "1"))      # stage 1 asks W3_BASE x World 2 stage 18's power
-W3_EXP = float(os.environ.get("W3_EXP", "0.39"))     # growth exponent over World 1's curve
+W3_EXP = float(os.environ.get("W3_EXP", "0.69"))     # growth exponent over World 1's curve
 W3_REWARD = float(os.environ.get("W3_REWARD", "3"))  # stage 1 pays W3_REWARD x World 2 stage 18's reward
 W3 = []
 for i, (rec, rew, tot) in enumerate(W1, 1):
