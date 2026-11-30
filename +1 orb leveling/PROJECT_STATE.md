@@ -871,4 +871,22 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
 - `OceanThemeBuilder`: novos `B.place`/`B.nature`/`B.animal` (kit costeiro `AssetLibrary.StudNature600` + animais de `Templates.Animals`, estáticos).
 - Lobby (`Hub.OceanNature`): 46 plantas de praia nas paredes, 14 rochas, 14 conchas, 6 troncos, 6 palmeiras pequenas, 7 caranguejos, 3 tartarugas; 15 floreiras de coral + 7 tochas na borda da praça. Mar (`Ocean.SeaLife`): 8 focas, 13 peixes saltando com espuma, 10 águas-vivas, 5 arraias, baleia com esguicho.
 - Terraço de armas repintado (mármore/azul); cercados dos 5 dummies de rebirth do World 3 com areia, madeira e corais.
-- **Falta:** decorar mais as 18 fases (ideias: caranguejos/tartarugas/peixes no recife, troncos e ossos de tubarão no naufrágio, estátua de Poseidon e águas-vivas na Atlântida). **Place não salvo pelo Claude.**
+- **Falta:** decorar mais as 18 fases (ideias: caranguejos/tartarugas/peixes no recife, troncos e ossos de tubarão no naufrágio, estátua de Poseidon e águas-vivas na Atlântida). **Place não salvo pelo Claude.** → feito na seção abaixo.
+
+## 2026-11-30 — World 3: decoração terminada (só oceano, sem sobreposição, fases cheias) — testado em Play
+- Dono: "termine de arrumar as decorações do world 3 ... tudo em tema de oceano, não deixe assets um dentro do outro, retire as palmeiras ... densidade ok e deixe os stages bem mais decorados".
+- **Fora do tema, removido:** 52 palmeiras/árvores do hub (`Palm_*`, `NatureFill`, `PALM_TALL/SMALL`) e os 2 `PharaohObelisk` do paredão do fim (EndCliff). As árvores eram a maior causa de itens um dentro do outro (copas cobrindo guarda-sóis, baús, caranguejos). Lugares das árvores reaproveitados: 34 corais/algas em `Hub.OceanReplace`.
+- **Flutuando, corrigido:** 2 focas a 13 studs acima do mar (apagadas), 6 focas ~3 studs acima dos rochedos e 2 corais no ar junto do farol (assentados).
+- **Sobreposição:** 56 itens afastados um do outro e 4 corais apagados (sem espaço). Auditoria final em 2.267 itens: só 8 pares que se tocam, todos objetos apoiados de propósito (focas em rochedos, corais no topo da rocha do farol).
+- **Fases (`StageNN.Scenery.OceanDecor2`, novo):** ferramentas em `ServerStorage.W3StageDecor` (`decorate(i)`) + `ServerStorage.W3DecorPlacer` (só aceita peça cuja caixa não encosta em nada, com margem; áreas proibidas: caminho, inimigos, pads de Wins). Por fase:
+  - faixas laterais: grupos com história (recife: jardim de coral, rocha+algas, tesouro com moedas, tartaruga e caranguejos, poça de maré; naufrágio: mastro quebrado com âncora, canhão com balas, bote com boia, ossada de megalodonte, baú com moedas e tocha; Atlântida: ruína de colunas, santuário do tridente com lâmpadas-água-viva, concha gigante com pérola, monumento de cavalo-marinho no pedestal, arco com dourado);
+  - pé da parede: alga/coral (lâmpada-água-viva na Atlântida) a cada ~26 studs;
+  - topo das paredes: coral, alga, foca / tocha, âncora / lâmpada, coluna;
+  - no mar ao lado: rochedos, navios naufragados, monumentos de Poseidon (Atlântida);
+  - na arena: peças médias (coral, rocha, baú, coluna quebrada) longe dos pontos de nascimento, e miúdas na altura do tornozelo (capim marinho, conchas, estrelas, pedrinhas, moedas).
+  - Total: 62 a 166 peças por fase (fase 18 = chefe, 166), ~10,2 mil partes novas, todas ancoradas, sem colisão, sem toque e sem consulta.
+- Rochas da biblioteca (lilás) repintadas como pedra de recife. Paredão do fim repintado com as cores da Atlântida + 2 tridentes e 4 lâmpadas (`EndCliff.OceanCrown`).
+- Testado em Play: fases 37, 44, 50 e 54 (chefe The Sea King) carregam e lutam, sem erros no console. Câmera do Studio voltou para Fixed.
+- Backup: `ServerStorage._Backup_2026-11-30_W3Decor` (cenários do hub, das 18 fases, EndCliff, SeaLife e a lista das posições das árvores).
+- Não conferido: desempenho no celular com o World 3 inteiro (StreamingEnabled ajuda; ~38 mil instâncias no `TrainingGrounds3`). **Place não salvo pelo Claude.**
+- **Teleporte do World 3 no menu Worlds (dono: "cadê o teleporte do world 3"):** no `StarterGui.GameUI.Main.Worlds.List.World3` o botão `Travel`, o `State` e a `MapPreview` estavam `Visible = false` (sobra do card "Coming Soon"); o `OrbitWorldsClient` só troca textos, então o card aparecia roxo e vazio. Ligados como no World 2, título na mesma posição do World 2. Foto `OrbitTraining.WorldPreviews.World3` refeita a partir do hub atual + mar/farol (a antiga ainda tinha cactos, caixotes e palmeiras; cópia antiga no backup `_Backup_2026-11-30_W3Decor`). Testado em Play: card com foto e Teleport, viagem ao World 3 (4000, 4.7, 0), "You are here" depois. O portal no fim do World 2 (fase 36) também levou ao World 3 no teste.
