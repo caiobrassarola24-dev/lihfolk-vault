@@ -1,6 +1,6 @@
 """
 Shared Coordinate Specification (SPEC) & Watertight Blockbench Voxel Geometry Kit
-for CrimsonDragon_Hytale V2 (1:1 Match to Reference Turnaround Sheet).
+for CrimsonDragon_Hytale V2 (R2 Calibrated Match to Reference Turnaround Sheet).
 
 Coordinate System (Blender):
   Front = -Y, Back = +Y, Left = +X, Right = -X, Up = +Z, Ground = Z=0.0
@@ -21,76 +21,75 @@ REF_DIR  = os.path.join(V2_DIR, "ref_crops")
 BOSSES_DIR = r"C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\LihFolk Vault V2\+1 orb leveling\assets\bosses"
 REF_IMG  = r"C:\Users\caiom\.gemini\antigravity\brain\b2bb9719-2570-48fa-8c2d-27be959501ca\.user_uploaded\media_1796075686762_aa3f488b.jpg"
 
-# Exact measured reference proportions (normalized to Height ~9.0 studs, ground Z=0.0)
+# Calibrated R2 reference proportions (ground Z=0.0, height ~8.2 studs)
 SPEC = {
-    # Bone pivots (head_xyz, tail_xyz) and anatomical anchors
     "bones": {
         "root":      (None,     (0.0,  0.00, 0.00), (0.0,  0.00, 1.40)),
-        "torso":     ("root",   (0.0, -0.70, 2.75), (0.0, -3.15, 2.95)),
-        "neck":      ("torso",  (0.0, -2.85, 3.25), (0.0, -4.75, 4.45)),
-        "head":      ("neck",   (0.0, -4.75, 4.45), (0.0, -7.50, 4.75)),
-        "jaw":       ("head",   (0.0, -4.95, 3.95), (0.0, -7.25, 3.45)),
-        "wing_L":    ("torso",  ( 1.10, -1.20, 4.10), ( 4.45, -0.85, 8.40)),
-        "wing_R":    ("torso",  (-1.10, -1.20, 4.10), (-4.45, -0.85, 8.40)),
-        "foreleg_L": ("torso",  ( 2.20, -2.85, 3.45), ( 2.55, -3.15, 0.10)),
-        "foreleg_R": ("torso",  (-2.20, -2.85, 3.45), (-2.55, -3.15, 0.10)),
-        "hindleg_L": ("torso",  ( 2.05,  1.15, 2.85), ( 2.45,  1.45, 0.10)),
-        "hindleg_R": ("torso",  (-2.05,  1.15, 2.85), (-2.45,  1.45, 0.10)),
-        "tail_1":    ("torso",  (0.0,  2.00, 2.55), (0.0,  4.65, 1.45)),
-        "tail_2":    ("tail_1", (0.0,  4.65, 1.45), (0.0,  7.45, 1.20)),
-        "tail_3":    ("tail_2", (0.0,  7.45, 1.20), (0.0,  9.75, 1.95)),
+        "torso":     ("root",   (0.0, -0.70, 2.55), (0.0, -3.30, 2.85)),
+        "neck":      ("torso",  (0.0, -2.80, 3.45), (0.0, -4.55, 4.95)),
+        "head":      ("neck",   (0.0, -4.55, 4.95), (0.0, -6.95, 5.15)),
+        "jaw":       ("head",   (0.0, -4.75, 4.44), (0.0, -6.75, 4.02)),
+        "wing_L":    ("torso",  ( 1.10, -1.05, 4.15), ( 3.65, -1.25, 7.95)),
+        "wing_R":    ("torso",  (-1.10, -1.05, 4.15), (-3.65, -1.25, 7.95)),
+        "foreleg_L": ("torso",  ( 2.15, -2.75, 3.40), ( 2.52, -3.05, 0.10)),
+        "foreleg_R": ("torso",  (-2.15, -2.75, 3.40), (-2.52, -3.05, 0.10)),
+        "hindleg_L": ("torso",  ( 1.85,  1.25, 2.75), ( 1.85,  1.40, 0.10)),
+        "hindleg_R": ("torso",  (-1.85,  1.25, 2.75), (-1.85,  1.40, 0.10)),
+        "tail_1":    ("torso",  (0.0,  1.85, 2.35), (0.0,  4.45, 1.38)),
+        "tail_2":    ("tail_1", (0.0,  4.45, 1.38), (0.0,  7.05, 1.28)),
+        "tail_3":    ("tail_2", (0.0,  7.05, 1.28), (0.0,  9.25, 1.78)),
     },
     "torso": {
-        "chest_c":  (0.0, -2.25, 2.95),
-        "chest_sz": (3.55, 2.45, 2.50),
-        "waist_c":  (0.0, -0.45, 2.62),
-        "waist_sz": (2.95, 2.35, 2.10),
-        "hip_c":    (0.0,  1.25, 2.60),
-        "hip_sz":   (2.80, 2.10, 2.00),
+        "chest_c":  (0.0, -2.55, 2.55),
+        "chest_sz": (3.85, 2.75, 2.85),
+        "waist_c":  (0.0, -0.50, 2.35),
+        "waist_sz": (3.25, 2.40, 2.35),
+        "hip_c":    (0.0,  1.30, 2.40),
+        "hip_sz":   (2.95, 2.15, 2.10),
     },
     "neck": {
-        "p0": (0.0, -2.85, 3.25),
-        "p1": (0.0, -3.85, 3.90),
-        "p2": (0.0, -4.75, 4.45),
+        "p0": (0.0, -2.80, 3.45),
+        "p1": (0.0, -3.75, 4.25),
+        "p2": (0.0, -4.55, 4.95),
     },
     "head": {
-        "cranium_c": (0.0, -5.25, 4.72),
-        "snout_c":   (0.0, -6.55, 4.62),
-        "snout_tip_y": -7.55,
-        "jaw_hinge": (0.0, -4.95, 3.95),
+        "cranium_c": (0.0, -5.05, 5.20),
+        "snout_c":   (0.0, -6.20, 5.06),
+        "snout_tip_y": -6.98,
+        "jaw_hinge": (0.0, -4.75, 4.44),
     },
     "foreleg": {
-        "sh":  (2.20, -2.85, 3.45),
-        "elb": (2.52, -2.40, 1.95),
-        "wr":  (2.55, -3.15, 0.85),
-        "paw": (2.55, -3.22, 0.42),
+        "sh":  (2.15, -2.75, 3.40),
+        "elb": (2.52, -2.35, 1.85),
+        "wr":  (2.52, -3.05, 0.85),
+        "paw": (2.52, -3.12, 0.40),
     },
     "hindleg": {
-        "hip":  (2.05, 1.15, 2.85),
-        "knee": (2.35, 0.55, 1.75),
-        "hock": (2.45, 1.85, 1.05),
-        "ank":  (2.45, 1.48, 0.55),
-        "paw":  (2.45, 1.38, 0.40),
+        "hip":  (1.85, 1.25, 2.75),
+        "knee": (1.92, 0.55, 1.65),
+        "hock": (1.88, 1.90, 1.00),
+        "ank":  (1.85, 1.50, 0.52),
+        "paw":  (1.85, 1.40, 0.38),
     },
     "wing": {
-        "sh":    (1.10, -1.20, 4.10),
-        "elb":   (2.45, -0.25, 6.10),
-        "wr":    (4.45, -0.85, 8.40),
-        "o1":    (6.55, -0.45, 7.65),
-        "o2":    (7.95,  0.35, 5.10),
-        "otip":  (8.30,  1.35, 1.35),
-        "f1m":   (6.40,  1.45, 5.30),
-        "f1t":   (6.85,  3.25, 1.85),
-        "f2m":   (5.00,  1.85, 5.65),
-        "f2t":   (5.15,  4.05, 2.35),
-        "f3m":   (3.55,  1.75, 5.85),
-        "f3t":   (3.35,  3.95, 2.85),
-        "flank": (1.35,  1.85, 3.15),
+        "sh":    (1.10, -1.05, 4.15),
+        "elb":   (2.25, -0.75, 5.70),
+        "wr":    (3.65, -1.25, 7.95),
+        "o1":    (5.20,  2.65, 7.65),
+        "o2":    (6.48,  5.15, 5.45),
+        "otip":  (7.10,  6.55, 1.72),
+        "f1m":   (5.05,  2.75, 5.20),
+        "f1t":   (5.50,  6.20, 1.85),
+        "f2m":   (3.80,  2.55, 5.50),
+        "f2t":   (4.00,  5.60, 2.35),
+        "f3m":   (2.60,  2.05, 5.65),
+        "f3t":   (2.60,  4.65, 2.85),
+        "flank": (1.25,  2.15, 2.70),
     },
     "tail": [
-        ("tail_1", (0.0, 2.00, 2.55), (0.0, 4.65, 1.45), 1.95, 1.65, 1.38, 1.22, 4, False),
-        ("tail_2", (0.0, 4.65, 1.45), (0.0, 7.45, 1.20), 1.38, 1.22, 0.94, 0.88, 4, False),
-        ("tail_3", (0.0, 7.45, 1.20), (0.0, 9.75, 1.95), 0.94, 0.88, 0.58, 0.56, 4, True),
+        ("tail_1", (0.0, 1.85, 2.35), (0.0, 4.45, 1.38), 2.15, 1.85, 1.62, 1.44, 5, False),
+        ("tail_2", (0.0, 4.45, 1.38), (0.0, 7.05, 1.28), 1.62, 1.44, 1.28, 1.18, 5, False),
+        ("tail_3", (0.0, 7.05, 1.28), (0.0, 9.25, 1.78), 1.28, 1.18, 1.02, 0.96, 4, True),
     ],
 }
 
@@ -135,7 +134,7 @@ def make_pixel_art_material():
     tex_emi.extension = "CLIP"
     if "Emission Color" in bsdf.inputs:
         links.new(tex_emi.outputs["Color"], bsdf.inputs["Emission Color"])
-        bsdf.inputs["Emission Strength"].default_value = 1.40
+        bsdf.inputs["Emission Strength"].default_value = 1.15
 
     return mat
 
@@ -221,6 +220,46 @@ def _frame_from_dir(tang, up_hint=Vector((0, 0, 1))):
     right = t.cross(u).normalized()
     up = right.cross(t).normalized()
     return right, up, t
+
+
+def add_px_box_along(bm, uv_layer, uv_reg, center, fwd_vec, size_w_l_h, up_hint=Vector((0, 0, 1)),
+                     tile="crimson_plain", face_tiles=None, face_opts=None):
+    """Symmetric coaxial box aligned along fwd_vec (local +Y = fwd, +X = right, +Z = up)."""
+    c = Vector(center)
+    r, u, t = _frame_from_dir(Vector(fwd_vec), up_hint=up_hint)
+    hw, hl, hh = size_w_l_h[0] * 0.5, size_w_l_h[1] * 0.5, size_w_l_h[2] * 0.5
+    local_v = [
+        c - r * hw - t * hl - u * hh,  # 0
+        c + r * hw - t * hl - u * hh,  # 1
+        c + r * hw + t * hl - u * hh,  # 2
+        c - r * hw + t * hl - u * hh,  # 3
+        c - r * hw - t * hl + u * hh,  # 4
+        c + r * hw - t * hl + u * hh,  # 5
+        c + r * hw + t * hl + u * hh,  # 6
+        c - r * hw + t * hl + u * hh,  # 7
+    ]
+    vs = [bm.verts.new(p) for p in local_v]
+    face_defs = [
+        ("front",  (0, 1, 5, 4)),
+        ("back",   (2, 3, 7, 6)),
+        ("right",  (1, 2, 6, 5)),
+        ("left",   (3, 0, 4, 7)),
+        ("top",    (7, 6, 5, 4)),
+        ("bottom", (3, 2, 1, 0)),
+    ]
+    ft = face_tiles or {}
+    fo = face_opts or {}
+    for fname, idxs in face_defs:
+        f = bm.faces.new([vs[i] for i in idxs])
+        f.smooth = False
+        opts = fo.get(fname, {})
+        set_quad_uv(
+            f, uv_layer, uv_reg, ft.get(fname, tile),
+            flip_u=opts.get("flip_u", False),
+            flip_v=opts.get("flip_v", False),
+            rot90=opts.get("rot90", 0),
+            uv_sub=opts.get("uv_sub", None),
+        )
 
 
 def add_px_taper(bm, uv_layer, uv_reg, pts, radii, tile="horn_bone", sides=4, cap_ends=True, up_hint=Vector((0, 0, 1))):
@@ -320,29 +359,39 @@ def add_dorsal_spike(bm, uv_layer, uv_reg, base_pos, dir_vec, width=0.44, depth=
     )
 
 
-def add_stepped_claw(bm, uv_layer, uv_reg, x, y_base, width=0.34, length=0.72, height=0.44, tile="claw_cream"):
-    """Chunky 2-tier Hytale stepped wedge claw seated cleanly on Z=0.0."""
-    # Rear blocky knuckle base seated on Z=0.0
-    add_px_box(
-        bm, uv_layer, uv_reg,
-        center=(x, y_base - length * 0.22, height * 0.50),
-        size=(width, length * 0.52, height),
-        tile=tile,
-    )
-    # Forward tapered wedge tip touching Z=0.0 cleanly (never negative!)
-    add_px_taper(
-        bm, uv_layer, uv_reg,
-        [
-            (x, y_base - length * 0.36, height * 0.46),
-            (x, y_base - length * 0.78, height * 0.34),
-            (x, y_base - length * 1.05, height * 0.18),
-        ],
-        [(width * 0.56, height * 0.46), (width * 0.42, height * 0.34), (width * 0.24, height * 0.18)],
-        tile=tile, sides=4, up_hint=Vector((0, 0, 1)),
-    )
+def add_stepped_claw(bm, uv_layer, uv_reg, x, y_base, width=0.42, length=0.66, height=0.50, tile="claw_cream"):
+    """Chunky, blunt 2-tier Hytale wedge claw seated flat at Z=0.0 (never negative)."""
+    # Station list: (y_offset, half_width, z_bottom, z_top)
+    stations = [
+        (y_base + length * 0.15, width * 0.50, 0.0, height),
+        (y_base - length * 0.34, width * 0.46, 0.0, height * 0.94),
+        (y_base - length * 0.78, width * 0.36, 0.0, height * 0.52),
+        (y_base - length * 1.00, width * 0.26, 0.0, height * 0.22),
+    ]
+    rings = []
+    for yy, hw, zb, zt in stations:
+        rings.append([
+            bm.verts.new(Vector((x - hw, yy, zb))),
+            bm.verts.new(Vector((x + hw, yy, zb))),
+            bm.verts.new(Vector((x + hw, yy, zt))),
+            bm.verts.new(Vector((x - hw, yy, zt))),
+        ])
+    for i in range(len(rings) - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(4):
+            sn = (s + 1) % 4
+            f = bm.faces.new([r0[s], r0[sn], r1[sn], r1[s]])
+            f.smooth = False
+            set_quad_uv(f, uv_layer, uv_reg, tile)
+    f_back = bm.faces.new(list(reversed(rings[0])))
+    f_back.smooth = False
+    set_quad_uv(f_back, uv_layer, uv_reg, tile)
+    f_tip = bm.faces.new(rings[-1])
+    f_tip.smooth = False
+    set_quad_uv(f_tip, uv_layer, uv_reg, tile)
 
 
-def add_solid_tri_panel(bm, uv_layer, uv_reg, p_a, p_b, p_c, thickness=0.07, uv_a=(0.5, 1.0), uv_b=(0.0, 0.0), uv_c=(1.0, 0.0)):
+def add_solid_tri_panel(bm, uv_layer, uv_reg, p_a, p_b, p_c, thickness=0.08, uv_a=(0.5, 1.0), uv_b=(0.0, 0.0), uv_c=(1.0, 0.0)):
     pa, pb, pc = Vector(p_a), Vector(p_b), Vector(p_c)
     nv = (pb - pa).cross(pc - pa)
     if nv.length < 1e-6:
@@ -372,7 +421,10 @@ def add_solid_tri_panel(bm, uv_layer, uv_reg, p_a, p_b, p_c, thickness=0.07, uv_
         set_quad_uv(fs, uv_layer, uv_reg, "crimson_plain")
 
 
-def add_scalloped_wing_panel(bm, uv_layer, uv_reg, p_apex, p_tip_a, p_tip_b, thickness=0.07, arch_rise=0.72, steps=6):
+def add_scalloped_wing_panel(
+    bm, uv_layer, uv_reg, p_apex, p_tip_a, p_tip_b,
+    thickness=0.09, arch_rise=1.18, steps=10, rim_tile="obsidian_purple",
+):
     p_apex = Vector(p_apex)
     p_a = Vector(p_tip_a)
     p_b = Vector(p_tip_b)
@@ -418,7 +470,7 @@ def add_scalloped_wing_panel(bm, uv_layer, uv_reg, p_apex, p_tip_a, p_tip_b, thi
 
         frim = bm.faces.new([vf_bot[i], vb_bot[i], vb_bot[i + 1], vf_bot[i + 1]])
         frim.smooth = False
-        set_quad_uv(frim, uv_layer, uv_reg, "crimson_plain")
+        set_quad_uv(frim, uv_layer, uv_reg, rim_tile)
 
     f_side_a = bm.faces.new([vf_apex, vb_apex, vb_bot[0], vf_bot[0]])
     f_side_a.smooth = False

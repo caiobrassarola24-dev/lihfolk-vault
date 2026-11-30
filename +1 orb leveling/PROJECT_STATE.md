@@ -1035,3 +1035,16 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
 
 - `Specials`: hits, nomes e sons atualizados. `SpecialPoses` sem mudança.
 - Testado em Play: as 13 sem nenhum aviso ou erro, 59–60 FPS durante os casts, e cada uma conferida em captura. **Place não salvo pelo Claude.**
+
+## 2026-11-30 — Ovos do World 3 (oceano)
+- Mesmo pipeline dos ovos anteriores: `assets/eggs/voxel/eggs_voxel.py`, funções `coral_reef` e `abyss` em `EGGS` (`ev.build_all(["CoralEgg","AbyssEgg"])`).
+- **CoralEgg**: turquesa de laguna com crista de espuma, faixa dourada em zigue-zague, pintinhas de coral, arbusto de coral rosa e azul-piscina no topo, estrela-do-mar laranja na frente, areia e conchas no pé.
+- **AbyssEgg**: azul-meia-noite e violeta com runas de losango ciano (padrão dos pets do oceano), faixa dourada com gemas ciano e magenta, coroa dourada com dois chifres e a isca luminosa de peixe-pescador no topo, anel violeta e pontas de tentáculo no pé.
+- Saída: `out_CoralEgg/CoralEgg_rig.glb` e `out_AbyssEgg/AbyssEgg_rig.glb` (~3k tris cada), com prévias em `out_<Egg>/render/<Egg>_tex.png`.
+- **Proposta de pets** (os 10 pets do oceano em `assets/pets/*Pet_rig.glb`, que ainda não estão no Studio):
+  - Coral Egg: CoralCrab, TempleTurtle, Nautilus, CoralAxolotl, RoyalSeahorse.
+  - Abyss Egg: LunarJelly, AbyssAngler, CelestialManta, SpectralSerpent, KrakenKing.
+- **Próximo:**
+  - O dono importa os 2 .glb dos ovos e os 10 pets no Studio.
+  - Montar `VoxelEggs` (escala 0.32 + Highlight), `EggModels/{Base,Gold,...}`, `EggIconModels` e o terraço do World 3 (trocar Sand e Pharaoh).
+  - Preencher o PetsConfig (preços, odds e multiplicadores) e rodar o `balance_sim.py`: os pets são o maior multiplicador, então o ritmo de 3h40–3h51 vai mudar.

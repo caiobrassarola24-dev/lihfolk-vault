@@ -376,7 +376,115 @@ def pharaoh(g):
     g.fshape(lambda X, Y, Z: (Y < 1) & (X * X + Z * Z <= 4 ** 2), hx('1b3a8a'))
 
 
+# ---------------------------------------------------------------- World 3 (ocean), 2026-11-30
+def coral_reef(g):
+    """Coral Egg: turquoise lagoon egg with a wavy foam crest, pink/orange coral polka spots and a gold zigzag band
+    (the ocean pets' gold trim), a pink + teal coral bush growing on top, an orange starfish on the front,
+    sand with shells at the foot"""
+    base = tones('0f7f86', '22c3bf', '8ff0e0')
+    FOAM, SURF = hx('f4fffb'), hx('c8fff3')
+    GOLD, GOLDD = hx('f2b53a'), hx('b77a1c')
+    SPOT1, SPOT2 = hx('ff6f8f'), hx('ff9a3c')
+    BAND = YC - 2.5
+    def c(X, Y, Z):
+        out = base(X, Y, Z)
+        a = ang(X, Z)
+        wave = YC + 5.5 + 1.2 * np.sin(a * 5)                                   # foam crest on the upper half
+        out = np.where((np.abs(Y - wave) < .9)[:, None], FOAM, out)
+        out = np.where(((Y - wave > .9) & (Y - wave < 1.9))[:, None], SURF, out)
+        zig = BAND + .9 * np.sign(np.sin(a * 8))                                 # gold zigzag band
+        out = np.where((np.abs(Y - zig) < .8)[:, None], GOLD, out)
+        out = np.where((np.abs(Y - (BAND - 1.6)) < .45)[:, None], GOLDD, out)
+        spot = (noise(X, Y, Z, 1.9) > .95) & (Y < wave - 1) & (np.abs(Y - zig) > 1.4)
+        out = np.where((spot & (np.sin(X * 3.1 + Z) > 0))[:, None], SPOT1, out)
+        return np.where((spot & (np.sin(X * 3.1 + Z) <= 0))[:, None], SPOT2, out)
+    body(g, c)
+    top = int(YC + HH)
+    PINK, PINKL, TEAL, TEALL = hx('ff5c8a'), hx('ff9ab8'), hx('2fd6d0'), hx('9ffff4')
+    def branch(x, z, h, col, tip, arms):
+        column(g, x, z, top - 2, top + h, 1, col)
+        g.fbox(x, x + 1, top + h, top + h + 1, z, z + 1, tip)
+        for dx, dz, y0, hh in arms:
+            g.fbox(x + dx, x + dx + 1, top + y0, top + y0 + 1, z + dz, z + dz + 1, col)
+            g.fbox(x + 2 * dx, x + 2 * dx + 1, top + y0, top + y0 + hh, z + 2 * dz, z + 2 * dz + 1, col)
+            g.fbox(x + 2 * dx, x + 2 * dx + 1, top + y0 + hh, top + y0 + hh + 1, z + 2 * dz, z + 2 * dz + 1, tip)
+    branch(0, 0, 7, PINK, PINKL, ((1, 0, 2, 3), (-1, 0, 4, 2)))                 # tall pink fan coral
+    branch(-2, 1, 4, TEAL, TEALL, ((0, 1, 2, 2),))                              # teal staghorn
+    branch(2, -1, 3, TEAL, TEALL, ((1, 0, 1, 2),))
+    g.fbox(-1, 2, top - 1, top, -1, 2, hx('e8d39a'))                            # sand tuft under the bush
+    # starfish on the front, between crest and band
+    STAR, STARL = hx('ff8a2a'), hx('ffc06a')
+    y0 = int(YC)
+    star = [(0, 0), (0, 1), (0, 2), (0, 3), (-1, 1), (1, 1), (-2, 1), (2, 1), (-3, 2), (3, 2), (-1, -1), (1, -1), (-2, -2), (2, -2)]
+    _front_stamp(g, star, STAR, y0)
+    _front_stamp(g, [(0, 1)], STARL, y0)
+    # sand + shells at the foot
+    SAND, SANDL, SHELL, SHELLP = hx('e3c98a'), hx('f6e2b0'), hx('fff4ea'), hx('ffb3c8')
+    for i, a in enumerate(np.linspace(0, 2 * math.pi, 7, endpoint=False)):
+        x, _, z = on_surface(a + .3, -.85)
+        x *= 1.3; z *= 1.3
+        w = 3 if i % 2 else 2
+        g.fbox(int(x) - w, int(x) + w, 0, 1, int(z) - w, int(z) + w, SAND)
+        g.fbox(int(x) - w + 1, int(x) + w - 1, 1, 2, int(z) - w + 1, int(z) + w - 1, SANDL)
+        if i % 2 == 0:
+            g.fbox(int(x) + w - 1, int(x) + w + 1, 1, 2, int(z), int(z) + 1, SHELL if i % 4 else SHELLP)
+
+
+def abyss(g):
+    """Abyss Egg: midnight navy -> violet egg with glowing cyan diamond runes (the ocean pets' pattern), a gold band
+    with cyan and magenta gems, a gold crown with two pale horns and an anglerfish lure glowing on top,
+    a dark violet ring and tentacle tips at the foot"""
+    base = tones('0b1033', '1d2470', '4b2f9e')
+    RUNE, RUNEL, VIO = hx('2fe8ff'), hx('b6fbff'), hx('7a3fd6')
+    GOLD, GOLDL, GOLDD, MAG = hx('f2c23a'), hx('ffe27a'), hx('b8860b'), hx('ff4fd0')
+    BAND = YC - 1.5
+    def c(X, Y, Z):
+        out = base(X, Y, Z)
+        a = ang(X, Z)
+        u = (a + math.pi) / (math.pi / 3)                                       # 6 diamonds around
+        du = np.abs((u % 1) - .5) * 6.0
+        upper = np.abs(Y - (YC + 5)) + du                                        # diamond outlines (upper row)
+        lower = np.abs(Y - (YC - 6.5)) + np.abs(((u + .5) % 1) - .5) * 6.0      # offset lower row
+        out = np.where(((upper > 2.2) & (upper < 3.2))[:, None], RUNE, out)
+        out = np.where((upper < 1.0)[:, None], RUNEL, out)
+        out = np.where(((lower > 1.6) & (lower < 2.5))[:, None], VIO, out)
+        out = np.where((np.abs(Y - BAND) < 1.1)[:, None], GOLD, out)
+        return np.where((np.abs(Y - (BAND - 1.6)) < .45)[:, None], GOLDD, out)
+    body(g, c)
+    for i, a in enumerate(np.linspace(0, 2 * math.pi, 8, endpoint=False)):     # gems on the band
+        x, y, z = on_surface(a + math.pi / 8, egg_t(np.array([BAND]))[0])
+        nx, nz = math.cos(a + math.pi / 8), math.sin(a + math.pi / 8)
+        xx, zz = int(round(x - nx * .4)), int(round(z - nz * .4))
+        g.fbox(xx - 1, xx + 1, int(BAND) - 1, int(BAND) + 1, zz - 1, zz + 1, RUNE if i % 2 else MAG)
+    top = int(YC + HH)
+    g.fbox(-3, 4, top - 1, top + 1, -3, 4, GOLDD)                                # crown
+    g.fbox(-3, 4, top + 1, top + 2, -3, 4, GOLD)
+    for x, z in ((-3, -3), (3, -3), (-3, 3), (3, 3), (0, -3), (0, 3), (-3, 0), (3, 0)):
+        g.fbox(x, x + 1, top + 2, top + 3, z, z + 1, GOLDL)
+    g.fbox(-1, 2, top + 2, top + 3, -4, -3, RUNE)                                # front gem
+    HORN = hx('e8dcc0')
+    for s in (-1, 1):                                                            # two curved horns
+        g.fbox(s * 4 if s > 0 else -4, s * 4 + 1 if s > 0 else -3, top + 1, top + 4, 0, 1, HORN)
+        g.fbox(s * 5 if s > 0 else -5, s * 5 + 1 if s > 0 else -4, top + 4, top + 6, 0, 1, HORN)
+    STALK = hx('3a2a7a')                                                         # angler lure
+    g.fbox(0, 1, top + 2, top + 6, 0, 1, STALK)
+    g.fbox(0, 1, top + 6, top + 7, -1, 0, STALK); g.fbox(0, 1, top + 7, top + 8, -2, -1, STALK)
+    g.fbox(-1, 2, top + 5, top + 8, -4, -2, RUNE)
+    g.fbox(0, 1, top + 6, top + 7, -4, -3, RUNEL)
+    # foot: violet ring + tentacle tips curling out
+    g.fshape(lambda X, Y, Z: (Y < 1) & (X * X + Z * Z < 7 ** 2) & (X * X + Z * Z > 4 ** 2), hx('3a1f7a'))
+    g.fshape(lambda X, Y, Z: (Y < 1) & (X * X + Z * Z <= 4 ** 2), hx('0b1033'))
+    TEN, TENL = hx('8a3fe0'), hx('c78bff')
+    for i, a in enumerate(np.linspace(0, 2 * math.pi, 6, endpoint=False)):
+        nx, nz = math.cos(a + .5), math.sin(a + .5)
+        x0, z0 = nx * 7.5, nz * 7.5
+        g.fbox(int(round(x0)), int(round(x0)) + 1, 0, 2, int(round(z0)), int(round(z0)) + 1, TEN)
+        g.fbox(int(round(x0 + nx)), int(round(x0 + nx)) + 1, 0, 1, int(round(z0 + nz)), int(round(z0 + nz)) + 1, TEN)
+        g.fbox(int(round(x0)), int(round(x0)) + 1, 2, 3, int(round(z0)), int(round(z0)) + 1, TENL)
+
+
 EGGS = {
+    'CoralEgg': coral_reef, 'AbyssEgg': abyss,                                                 # World 3
     'BasicEgg': basic, 'CrystalEgg': crystal_egg, 'FrostEgg': frost, 'BlossomEgg': blossom, 'LavaEgg': lava,
     'GoldenEgg': golden, 'OceanEgg': ocean, 'GalaxyEgg': galaxy, 'JungleEgg': jungle, 'CandyEgg': candy,
     'SandEgg': sand, 'PharaohEgg': pharaoh,                                                   # World 2
