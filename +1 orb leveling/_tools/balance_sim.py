@@ -55,7 +55,18 @@ for pair in os.environ.get("W3_DUMMIES", "46:150,50:200,54:280,58:380,62:520").s
     q, m = pair.split(":")
     W3_DUMMIES.append((3, int(q), float(m)))
 DUMMIES += W3_DUMMIES
-def best_dummy(world, r): return max([m for w, q, m in DUMMIES if w == world and r >= q] or [1.5])
+# Robux training areas (TrainingAreas.lua): (min multiplier, bonus). Bought areas scale with the player (2026-11-30):
+# max(min, best unlocked REBIRTH dummy of the world x (1 + bonus)). Rebirth-unlocked (not bought) = fixed min.
+AREAS = {1: (25, 0.25), 2: (50, 0.5), 3: (100, 0.75), 4: (250, 1.0)}
+AREA_MULTS = {25, 50, 100, 250}
+BOUGHT = [AREAS[int(x)] for x in os.environ.get("ROBUX_AREAS", "").split(",") if x]  # e.g. ROBUX_AREAS="4" or "1,4"
+def best_free(world, r):
+    return max([m for w, q, m in DUMMIES if w == world and r >= q and m not in AREA_MULTS] or [1.5])
+def best_dummy(world, r):
+    best = max([m for w, q, m in DUMMIES if w == world and r >= q] or [1.5])
+    for mn, bonus in BOUGHT:
+        best = max(best, mn, best_free(world, r) * (1 + bonus))
+    return best
 
 # ---------------------------------------------------------------- weapons (name, price, training, world)
 WEAPONS = [("RustyKnife", 0, 1, 1), ("Karambit", 1, 2, 1), ("TwinDagger", 8, 4, 1), ("HeavyKnife", 35, 9, 1), ("SmallAxe", 150, 20, 1),
@@ -100,7 +111,7 @@ for i, (rec, rew, tot) in enumerate(W1, 1):
     W2.append((w2rec, rew * 4.5e6, tot * scale * mult))
 # World 3 (ocean, 2026-11-30): generated from World 1 like World 2 (OrbitBattleRules.World3Balance)
 W3_BASE = float(os.environ.get("W3_BASE", "1"))      # stage 1 asks W3_BASE x World 2 stage 18's power
-W3_EXP = float(os.environ.get("W3_EXP", "0.69"))     # growth exponent over World 1's curve
+W3_EXP = float(os.environ.get("W3_EXP", "0.76"))     # growth exponent over World 1's curve
 W3_REWARD = float(os.environ.get("W3_REWARD", "3"))  # stage 1 pays W3_REWARD x World 2 stage 18's reward
 W3 = []
 for i, (rec, rew, tot) in enumerate(W1, 1):
@@ -161,11 +172,17 @@ def pet_mult():
 def crit_scale():
     cc = 0.05 + upg_total("CC"); cm = 2 + upg_total("CD")
     return 1 + cc * (cm - 1)
+# Evolution chapters (2026-11-30): 24 forms; a form is reachable when max_orbits(rebirths) >= its MinOrbits.
+# Each reachable form above the first adds FORM_BONUS Power (additive), env FORM_BONUS (0 = off).
+FORM_MIN_ORBITS = [1, 9, 13, 21, 28, 34, 43, 52, 61, 70, 80, 90, 98, 104, 110, 116, 120, 136, 146, 156, 164, 170, 174, 178]
+FORM_BONUS = float(os.environ.get("FORM_BONUS", "0.04"))
+def forms_reached(r): return sum(1 for m in FORM_MIN_ORBITS if max_orbits(r) >= m)
+def form_mult(r): return 1 + FORM_BONUS * (forms_reached(r) - 1)
 def train_mult(aura=None, weapon=None, power_upg=None):
     a = AURAS[p.aura if aura is None else aura][2]
     w = WEAPONS[p.weapon if weapon is None else weapon][2]
     u = 1 + (upg_total("P") if power_upg is None else power_upg)
-    return w * rebirth_power(p.r) * a * pet_mult() * u * (1 + STREAK) * crit_scale()
+    return w * rebirth_power(p.r) * a * pet_mult() * u * (1 + STREAK) * crit_scale() * form_mult(p.r)
 
 def train_to(level_goal):
     level, progress, power = 1, 0.0, p.echo

@@ -1,0 +1,428 @@
+"""
+Shared Coordinate Specification (SPEC) & Watertight Blockbench Voxel Geometry Kit
+for CrimsonDragon_Hytale V2 (1:1 Match to Reference Turnaround Sheet).
+
+Coordinate System (Blender):
+  Front = -Y, Back = +Y, Left = +X, Right = -X, Up = +Z, Ground = Z=0.0
+  (glTF export converts Blender -Y -> Roblox -Z Front at 1 unit = 1 stud).
+"""
+import os
+import json
+import math
+import bmesh
+import bpy
+from mathutils import Vector, Matrix, Euler
+
+V2_DIR   = r"C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\LihFolk Vault V2\+1 orb leveling\assets\crimson_dragon_hytale_v2"
+TEX_DIR  = os.path.join(V2_DIR, "textures")
+REN_DIR  = os.path.join(V2_DIR, "renders")
+ANIM_DIR = os.path.join(V2_DIR, "anim")
+REF_DIR  = os.path.join(V2_DIR, "ref_crops")
+BOSSES_DIR = r"C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\LihFolk Vault V2\+1 orb leveling\assets\bosses"
+REF_IMG  = r"C:\Users\caiom\.gemini\antigravity\brain\b2bb9719-2570-48fa-8c2d-27be959501ca\.user_uploaded\media_1796075686762_aa3f488b.jpg"
+
+# Exact measured reference proportions (normalized to Height ~9.0 studs, ground Z=0.0)
+SPEC = {
+    # Bone pivots (head_xyz, tail_xyz) and anatomical anchors
+    "bones": {
+        "root":      (None,     (0.0,  0.00, 0.00), (0.0,  0.00, 1.40)),
+        "torso":     ("root",   (0.0, -0.70, 2.75), (0.0, -3.15, 2.95)),
+        "neck":      ("torso",  (0.0, -2.85, 3.25), (0.0, -4.75, 4.45)),
+        "head":      ("neck",   (0.0, -4.75, 4.45), (0.0, -7.50, 4.75)),
+        "jaw":       ("head",   (0.0, -4.95, 3.95), (0.0, -7.25, 3.45)),
+        "wing_L":    ("torso",  ( 1.10, -1.20, 4.10), ( 4.45, -0.85, 8.40)),
+        "wing_R":    ("torso",  (-1.10, -1.20, 4.10), (-4.45, -0.85, 8.40)),
+        "foreleg_L": ("torso",  ( 2.20, -2.85, 3.45), ( 2.55, -3.15, 0.10)),
+        "foreleg_R": ("torso",  (-2.20, -2.85, 3.45), (-2.55, -3.15, 0.10)),
+        "hindleg_L": ("torso",  ( 2.05,  1.15, 2.85), ( 2.45,  1.45, 0.10)),
+        "hindleg_R": ("torso",  (-2.05,  1.15, 2.85), (-2.45,  1.45, 0.10)),
+        "tail_1":    ("torso",  (0.0,  2.00, 2.55), (0.0,  4.65, 1.45)),
+        "tail_2":    ("tail_1", (0.0,  4.65, 1.45), (0.0,  7.45, 1.20)),
+        "tail_3":    ("tail_2", (0.0,  7.45, 1.20), (0.0,  9.75, 1.95)),
+    },
+    "torso": {
+        "chest_c":  (0.0, -2.25, 2.95),
+        "chest_sz": (3.55, 2.45, 2.50),
+        "waist_c":  (0.0, -0.45, 2.62),
+        "waist_sz": (2.95, 2.35, 2.10),
+        "hip_c":    (0.0,  1.25, 2.60),
+        "hip_sz":   (2.80, 2.10, 2.00),
+    },
+    "neck": {
+        "p0": (0.0, -2.85, 3.25),
+        "p1": (0.0, -3.85, 3.90),
+        "p2": (0.0, -4.75, 4.45),
+    },
+    "head": {
+        "cranium_c": (0.0, -5.25, 4.72),
+        "snout_c":   (0.0, -6.55, 4.62),
+        "snout_tip_y": -7.55,
+        "jaw_hinge": (0.0, -4.95, 3.95),
+    },
+    "foreleg": {
+        "sh":  (2.20, -2.85, 3.45),
+        "elb": (2.52, -2.40, 1.95),
+        "wr":  (2.55, -3.15, 0.85),
+        "paw": (2.55, -3.22, 0.42),
+    },
+    "hindleg": {
+        "hip":  (2.05, 1.15, 2.85),
+        "knee": (2.35, 0.55, 1.75),
+        "hock": (2.45, 1.85, 1.05),
+        "ank":  (2.45, 1.48, 0.55),
+        "paw":  (2.45, 1.38, 0.40),
+    },
+    "wing": {
+        "sh":    (1.10, -1.20, 4.10),
+        "elb":   (2.45, -0.25, 6.10),
+        "wr":    (4.45, -0.85, 8.40),
+        "o1":    (6.55, -0.45, 7.65),
+        "o2":    (7.95,  0.35, 5.10),
+        "otip":  (8.30,  1.35, 1.35),
+        "f1m":   (6.40,  1.45, 5.30),
+        "f1t":   (6.85,  3.25, 1.85),
+        "f2m":   (5.00,  1.85, 5.65),
+        "f2t":   (5.15,  4.05, 2.35),
+        "f3m":   (3.55,  1.75, 5.85),
+        "f3t":   (3.35,  3.95, 2.85),
+        "flank": (1.35,  1.85, 3.15),
+    },
+    "tail": [
+        ("tail_1", (0.0, 2.00, 2.55), (0.0, 4.65, 1.45), 1.95, 1.65, 1.38, 1.22, 4, False),
+        ("tail_2", (0.0, 4.65, 1.45), (0.0, 7.45, 1.20), 1.38, 1.22, 0.94, 0.88, 4, False),
+        ("tail_3", (0.0, 7.45, 1.20), (0.0, 9.75, 1.95), 0.94, 0.88, 0.58, 0.56, 4, True),
+    ],
+}
+
+
+def load_uv_reg():
+    with open(os.path.join(TEX_DIR, "atlas_regions.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def srgb(hex_str):
+    h = hex_str.lstrip("#")
+    r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
+    def to_lin(c):
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return (to_lin(r), to_lin(g), to_lin(b), 1.0)
+
+
+def make_pixel_art_material():
+    mat = bpy.data.materials.new(name="Mat_CrimsonDragon_Hytale")
+    nt = mat.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    bsdf = nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.56
+    bsdf.inputs["Metallic"].default_value = 0.10
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+
+    tex_alb = nodes.new("ShaderNodeTexImage")
+    img_alb = bpy.data.images.load(os.path.join(TEX_DIR, "albedo.png"))
+    img_alb.colorspace_settings.name = "sRGB"
+    tex_alb.image = img_alb
+    tex_alb.interpolation = "Closest"
+    tex_alb.extension = "CLIP"
+    links.new(tex_alb.outputs["Color"], bsdf.inputs["Base Color"])
+
+    tex_emi = nodes.new("ShaderNodeTexImage")
+    img_emi = bpy.data.images.load(os.path.join(TEX_DIR, "emit.png"))
+    img_emi.colorspace_settings.name = "sRGB"
+    tex_emi.image = img_emi
+    tex_emi.interpolation = "Closest"
+    tex_emi.extension = "CLIP"
+    if "Emission Color" in bsdf.inputs:
+        links.new(tex_emi.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = 1.40
+
+    return mat
+
+
+def make_bm():
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    return bm, uv
+
+
+def finish_bm(name, bm, mat):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def set_quad_uv(face, uv_layer, uv_reg, tile_name, flip_u=False, flip_v=False, rot90=0, uv_sub=None):
+    u0, v0, u1, v1 = uv_reg[tile_name]
+    if uv_sub is not None:
+        su0, sv0, su1, sv1 = uv_sub
+        du, dv = u1 - u0, v1 - v0
+        u0, u1 = u0 + du * su0, u0 + du * su1
+        v0, v1 = v0 + dv * sv0, v0 + dv * sv1
+    if flip_u:
+        u0, u1 = u1, u0
+    if flip_v:
+        v0, v1 = v1, v0
+    uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    if rot90:
+        r = rot90 % 4
+        uvs = uvs[r:] + uvs[:r]
+    for loop, uv in zip(face.loops, uvs):
+        loop[uv_layer].uv = uv
+
+
+def add_px_box(bm, uv_layer, uv_reg, center, size, rot_euler=(0, 0, 0), tile="crimson_magma", face_tiles=None, face_opts=None):
+    hx, hy, hz = size[0] * 0.5, size[1] * 0.5, size[2] * 0.5
+    xf = Matrix.Translation(Vector(center)) @ Euler(rot_euler, "XYZ").to_matrix().to_4x4()
+    local_v = [
+        Vector((-hx, -hy, -hz)),  # 0
+        Vector(( hx, -hy, -hz)),  # 1
+        Vector(( hx,  hy, -hz)),  # 2
+        Vector((-hx,  hy, -hz)),  # 3
+        Vector((-hx, -hy,  hz)),  # 4
+        Vector(( hx, -hy,  hz)),  # 5
+        Vector(( hx,  hy,  hz)),  # 6
+        Vector((-hx,  hy,  hz)),  # 7
+    ]
+    vs = [bm.verts.new(xf @ p) for p in local_v]
+    face_defs = [
+        ("front",  (0, 1, 5, 4)),
+        ("back",   (2, 3, 7, 6)),
+        ("right",  (1, 2, 6, 5)),
+        ("left",   (3, 0, 4, 7)),
+        ("top",    (7, 6, 5, 4)),
+        ("bottom", (3, 2, 1, 0)),
+    ]
+    ft = face_tiles or {}
+    fo = face_opts or {}
+    for fname, idxs in face_defs:
+        f = bm.faces.new([vs[i] for i in idxs])
+        f.smooth = False
+        opts = fo.get(fname, {})
+        set_quad_uv(
+            f, uv_layer, uv_reg, ft.get(fname, tile),
+            flip_u=opts.get("flip_u", False),
+            flip_v=opts.get("flip_v", False),
+            rot90=opts.get("rot90", 0),
+            uv_sub=opts.get("uv_sub", None),
+        )
+
+
+def _frame_from_dir(tang, up_hint=Vector((0, 0, 1))):
+    t = tang.normalized()
+    u = up_hint.normalized()
+    if abs(t.dot(u)) > 0.96:
+        u = Vector((1, 0, 0))
+    right = t.cross(u).normalized()
+    up = right.cross(t).normalized()
+    return right, up, t
+
+
+def add_px_taper(bm, uv_layer, uv_reg, pts, radii, tile="horn_bone", sides=4, cap_ends=True, up_hint=Vector((0, 0, 1))):
+    rings = []
+    n_pts = len(pts)
+    for i, p in enumerate(pts):
+        p = Vector(p)
+        if i == 0:
+            tang = Vector(pts[1]) - p
+        elif i == n_pts - 1:
+            tang = p - Vector(pts[-2])
+        else:
+            tang = Vector(pts[i + 1]) - Vector(pts[i - 1])
+        r, u, _ = _frame_from_dir(tang, up_hint=up_hint)
+        rad = radii[i]
+        rx, rz = (rad[0], rad[1]) if isinstance(rad, (tuple, list)) else (rad, rad)
+        ring = []
+        for s in range(sides):
+            ang = (s + 0.5) * (2.0 * math.pi / sides)
+            ring.append(bm.verts.new(p + r * (math.cos(ang) * rx) + u * (math.sin(ang) * rz)))
+        rings.append(ring)
+
+    for i in range(n_pts - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(sides):
+            sn = (s + 1) % sides
+            f = bm.faces.new([r0[s], r0[sn], r1[sn], r1[s]])
+            f.smooth = False
+            set_quad_uv(f, uv_layer, uv_reg, tile)
+
+    if cap_ends:
+        f0 = bm.faces.new(list(reversed(rings[0])))
+        f0.smooth = False
+        set_quad_uv(f0, uv_layer, uv_reg, tile)
+        f1 = bm.faces.new(rings[-1])
+        f1.smooth = False
+        set_quad_uv(f1, uv_layer, uv_reg, tile)
+
+
+def add_px_limb(bm, uv_layer, uv_reg, p0, p1, w0, d0, w1=None, d1=None, front_hint=Vector((0, -1, 0)),
+                tile="crimson_magma", face_tiles=None, extend_a=0.14, extend_b=0.14):
+    p0, p1 = Vector(p0), Vector(p1)
+    if w1 is None:
+        w1 = w0
+    if d1 is None:
+        d1 = d0
+    axis = (p1 - p0)
+    if axis.length < 1e-5:
+        return
+    t = axis.normalized()
+    a_p = p0 - t * extend_a
+    b_p = p1 + t * extend_b
+    fh = front_hint.normalized()
+    if abs(t.dot(fh)) > 0.96:
+        fh = Vector((1, 0, 0))
+    right = t.cross(fh).normalized()
+    front = right.cross(t).normalized()
+
+    def make_ring(c, w, d):
+        hw, hd = w * 0.5, d * 0.5
+        return [
+            bm.verts.new(c - right * hw + front * hd),
+            bm.verts.new(c + right * hw + front * hd),
+            bm.verts.new(c + right * hw - front * hd),
+            bm.verts.new(c - right * hw - front * hd),
+        ]
+
+    r0 = make_ring(a_p, w0, d0)
+    r1 = make_ring(b_p, w1, d1)
+    ft = face_tiles or {}
+    fdefs = [
+        ("front", (0, 1, 1, 0)),
+        ("right", (1, 2, 2, 1)),
+        ("back",  (2, 3, 3, 2)),
+        ("left",  (3, 0, 0, 3)),
+    ]
+    for fname, (i0, i1, j1, j0) in fdefs:
+        f = bm.faces.new([r0[i0], r0[i1], r1[j1], r1[j0]])
+        f.smooth = False
+        set_quad_uv(f, uv_layer, uv_reg, ft.get(fname, tile))
+    f_bot = bm.faces.new([r0[3], r0[2], r0[1], r0[0]])
+    f_bot.smooth = False
+    set_quad_uv(f_bot, uv_layer, uv_reg, ft.get("bottom", tile))
+    f_top = bm.faces.new([r1[0], r1[1], r1[2], r1[3]])
+    f_top.smooth = False
+    set_quad_uv(f_top, uv_layer, uv_reg, ft.get("top", tile))
+
+
+def add_dorsal_spike(bm, uv_layer, uv_reg, base_pos, dir_vec, width=0.44, depth=0.52, height=0.82, tile="spine_purple"):
+    d = Vector(dir_vec).normalized()
+    base = Vector(base_pos)
+    add_px_taper(
+        bm, uv_layer, uv_reg,
+        [base - d * 0.14, base + d * (height * 0.45), base + d * (height * 0.80), base + d * height],
+        [(width * 0.58, depth * 0.58), (width * 0.42, depth * 0.44), (width * 0.22, depth * 0.24), (0.04, 0.05)],
+        tile=tile, sides=4, cap_ends=True, up_hint=Vector((1, 0, 0)),
+    )
+
+
+def add_stepped_claw(bm, uv_layer, uv_reg, x, y_base, width=0.34, length=0.72, height=0.44, tile="claw_cream"):
+    """Chunky 2-tier Hytale stepped wedge claw seated cleanly on Z=0.0."""
+    # Rear blocky knuckle base seated on Z=0.0
+    add_px_box(
+        bm, uv_layer, uv_reg,
+        center=(x, y_base - length * 0.22, height * 0.50),
+        size=(width, length * 0.52, height),
+        tile=tile,
+    )
+    # Forward tapered wedge tip touching Z=0.0 cleanly (never negative!)
+    add_px_taper(
+        bm, uv_layer, uv_reg,
+        [
+            (x, y_base - length * 0.36, height * 0.46),
+            (x, y_base - length * 0.78, height * 0.34),
+            (x, y_base - length * 1.05, height * 0.18),
+        ],
+        [(width * 0.56, height * 0.46), (width * 0.42, height * 0.34), (width * 0.24, height * 0.18)],
+        tile=tile, sides=4, up_hint=Vector((0, 0, 1)),
+    )
+
+
+def add_solid_tri_panel(bm, uv_layer, uv_reg, p_a, p_b, p_c, thickness=0.07, uv_a=(0.5, 1.0), uv_b=(0.0, 0.0), uv_c=(1.0, 0.0)):
+    pa, pb, pc = Vector(p_a), Vector(p_b), Vector(p_c)
+    nv = (pb - pa).cross(pc - pa)
+    if nv.length < 1e-6:
+        return
+    off = nv.normalized() * (thickness * 0.5)
+    fa = [bm.verts.new(pa + off), bm.verts.new(pb + off), bm.verts.new(pc + off)]
+    ba = [bm.verts.new(pa - off), bm.verts.new(pb - off), bm.verts.new(pc - off)]
+
+    u0, v0, u1, v1 = uv_reg["wing_membrane"]
+    du, dv = u1 - u0, v1 - v0
+    uv_pts = [(u0 + du * u, v0 + dv * v) for (u, v) in (uv_a, uv_b, uv_c)]
+
+    ff = bm.faces.new([fa[0], fa[1], fa[2]])
+    ff.smooth = False
+    for lp, uvc in zip(ff.loops, uv_pts):
+        lp[uv_layer].uv = uvc
+
+    fb = bm.faces.new([ba[0], ba[2], ba[1]])
+    fb.smooth = False
+    for lp, uvc in zip(fb.loops, [uv_pts[0], uv_pts[2], uv_pts[1]]):
+        lp[uv_layer].uv = uvc
+
+    for i in range(3):
+        j = (i + 1) % 3
+        fs = bm.faces.new([fa[i], ba[i], ba[j], fa[j]])
+        fs.smooth = False
+        set_quad_uv(fs, uv_layer, uv_reg, "crimson_plain")
+
+
+def add_scalloped_wing_panel(bm, uv_layer, uv_reg, p_apex, p_tip_a, p_tip_b, thickness=0.07, arch_rise=0.72, steps=6):
+    p_apex = Vector(p_apex)
+    p_a = Vector(p_tip_a)
+    p_b = Vector(p_tip_b)
+    n_vec = (p_a - p_apex).cross(p_b - p_apex)
+    if n_vec.length < 1e-6:
+        return
+    off = n_vec.normalized() * (thickness * 0.5)
+
+    bot_pts = []
+    mid_dir = (p_apex - (p_a + p_b) * 0.5).normalized()
+    for i in range(steps + 1):
+        t = i / float(steps)
+        lin = p_a.lerp(p_b, t)
+        arch = math.sin(math.pi * t) * arch_rise
+        bot_pts.append(lin + mid_dir * arch)
+
+    vf_apex = bm.verts.new(p_apex + off)
+    vb_apex = bm.verts.new(p_apex - off)
+    vf_bot = [bm.verts.new(pt + off) for pt in bot_pts]
+    vb_bot = [bm.verts.new(pt - off) for pt in bot_pts]
+
+    u0, v0, u1, v1 = uv_reg["wing_membrane"]
+    du, dv = u1 - u0, v1 - v0
+
+    def uv_apex():
+        return (u0 + du * 0.5, v1)
+
+    def uv_bot(i):
+        t = i / float(steps)
+        arch_v = math.sin(math.pi * t) * 0.28
+        return (u0 + du * t, v0 + dv * arch_v)
+
+    for i in range(steps):
+        ff = bm.faces.new([vf_apex, vf_bot[i], vf_bot[i + 1]])
+        ff.smooth = False
+        for lp, uv_c in zip(ff.loops, [uv_apex(), uv_bot(i), uv_bot(i + 1)]):
+            lp[uv_layer].uv = uv_c
+
+        fb = bm.faces.new([vb_apex, vb_bot[i + 1], vb_bot[i]])
+        fb.smooth = False
+        for lp, uv_c in zip(fb.loops, [uv_apex(), uv_bot(i + 1), uv_bot(i)]):
+            lp[uv_layer].uv = uv_c
+
+        frim = bm.faces.new([vf_bot[i], vb_bot[i], vb_bot[i + 1], vf_bot[i + 1]])
+        frim.smooth = False
+        set_quad_uv(frim, uv_layer, uv_reg, "crimson_plain")
+
+    f_side_a = bm.faces.new([vf_apex, vb_apex, vb_bot[0], vf_bot[0]])
+    f_side_a.smooth = False
+    set_quad_uv(f_side_a, uv_layer, uv_reg, "crimson_plain")
+    f_side_b = bm.faces.new([vf_apex, vf_bot[-1], vb_bot[-1], vb_apex])
+    f_side_b.smooth = False
+    set_quad_uv(f_side_b, uv_layer, uv_reg, "crimson_plain")

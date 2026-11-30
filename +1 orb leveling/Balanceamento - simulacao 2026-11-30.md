@@ -51,3 +51,17 @@ A primeira versão desta nota (só armas, ovos simples e upgrades, sem auras, se
 - **Aplicado:** fase 1 = Power da fase 18 do World 2 (35.9Sx), curva 0,39 (fase 18 = 3.1Oc), recompensa 3× (fase 1 paga 11.5T, fase 18 paga 9.8Qi). Os 5 dummies de rebirth do World 3: Sand R46 ×150, Cactus R50 ×200, Mummy R54 ×280, Scarab R58 ×380, Nomad R62 ×520. Os 4 de Robux não mudaram.
 - Resultado (4 sementes): termina o World 3 entre 3h17 e 3h36 (meta do dono ~3h30), nenhum rebirth acima de 30 min (os últimos levam 11–18 min).
 - **Refazer quando chegarem as armas, ovos e dummies do oceano**: eles adicionam Power, então a curva poderá voltar a ser mais íngreme (até ~0,5–0,66).
+
+## World 3 com as armas do oceano (2026-11-30)
+- 13 armas do oceano no simulador (preço ×2,6 e +Strength ×2 por arma, de 1Qa/+400M a 95.4Qi/+1.64T). Sozinhas elas aceleravam o World 3 para ~3h01; a curva subiu para 0,69 (3h22–3h31).
+- **Dono: "levemente mais difícil, zerar em 3h30 a 4h".** Curva **0,73** aplicada (`OrbitBattleRules.World3Balance.PowerExponent`, padrão do script). Fase 37 continua 35.9Sx; fase 54 = 61.9No. Recompensas iguais.
+
+| Curva | Zera o W3 (6 sementes, 15 ovos/rebirth) | Rebirth mais longo | Com só 3 ovos/rebirth |
+|---|---|---|---|
+| 0,69 | 3h22–3h31 | 5–6 min | — |
+| 0,72 | 3h31–3h42 | 6–9 min | 4h00–4h20 |
+| **0,73** | **3h38–3h53** | **8–13 min** | **4h13–4h35** |
+| 0,74 | 3h42–4h00 | 8–13 min | 4h20–4h45 |
+| 0,77 | 4h00–4h27 | 12–21 min | — |
+
+- Com 0,73 a última arma (Black Tide) é comprada 15–20 min antes do fim. Ovos/pets do oceano ainda não existem: quando chegarem, refazer (adicionam Power).
