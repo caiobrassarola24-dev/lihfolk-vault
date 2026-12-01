@@ -87,6 +87,7 @@ if os.environ.get("W3W_OFF") != "1":
         WEAPONS.append((_id, sig(_p0 * _ps ** _i) if "sig" in dir() else _p0 * _ps ** _i, _t0 * _ts ** _i, 3))
 
 # ---------------------------------------------------------------- stages: (recommended power, reward, total HP)
+HPM = [float(x) for x in os.environ.get("HPMULT", "2,4,4").split(",")]   # enemy HP multiplier per world = game (OrbitBattleRules 2026-12-01: World1HPMult 2, World 2/3 HP x4)
 def hp(*groups): return sum(n * h for n, h in groups)
 W1 = [(10, 1, hp((6, 80))), (55, 3, hp((8, 360))), (450, 10, hp((1, 11000), (9, 2200))), (2200, 22, hp((11, 18500))),
       (12000, 45, hp((12, 120000))), (65000, 95, hp((1, 2.4e6), (7, 540000), (5, 510000))),
@@ -189,7 +190,7 @@ def train_mult(aura=None, weapon=None, power_upg=None):
     a = AURAS[p.aura if aura is None else aura][2]
     w = WEAPONS[p.weapon if weapon is None else weapon][2]
     u = 1 + (upg_total("P") if power_upg is None else power_upg)
-    return w * rebirth_power(p.r) * a * pet_mult() * u * (1 + STREAK) * crit_scale() * form_mult(p.r)
+    return w * rebirth_power(p.r) * a * pet_mult() * u * (1 + STREAK) * crit_scale() * form_mult(p.r) * (1 + POTION)
 
 def train_to(level_goal):
     level, progress, power = 1, 0.0, p.echo
@@ -204,14 +205,36 @@ def train_to(level_goal):
         level += 1
     return level, power
 
+# Battle model (2026-12-01): how the real OrbitBattleServer spreads a volley over several enemies, plus the E special.
+#   AOE=old  : each target gets full * sqrt(share) (+35% splash) -> the volley total grows ~sqrt(targets) (before 2026-12-01)
+#   AOE=new  : each target gets full * share * targets^0.1 (+15% splash)   (applied 2026-12-01)
+#   AOE=none : single-target model (the old simulator)
+#   SPECIAL=1: the E ability (1.5 volleys every 3 s cooldown) is used on cooldown
+# POTION=u : fraction of the time a free x2 Power potion is running (quests / playtime / daily give them)
+FRONTIER, SEEN, RATIO = {}, set(), {}   # (world, stage) -> seconds the stage took the FIRST time it was cleared
+STAGE_ENEMIES = [6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 28]
+AOE = os.environ.get("AOE", "new")
+SPECIAL = os.environ.get("SPECIAL", "1") == "1"
+POTION = float(os.environ.get("POTION", "0"))
+def aoe_factor(n, enemies):
+    t = max(1.0, min(n, enemies) * 0.5)            # about half the stage is alive and in reach on average
+    if AOE == "old": return t ** 0.5 * (1 + 0.35 * min(1.0, (t - 1) / 3))
+    if AOE == "new": return t ** 0.1 * (1 + 0.15 * min(1.0, (t - 1) / 3))
+    return 1.0
 def battle(power, level, world):
     stages = W1 if world == 1 else (W2 if world == 2 else W3)
+    hpm = HPM[world - 1]
     n = min(level, max_orbits(p.r))
-    dps = power * aura_damage(AURAS[p.aura][2]) * combat_mult(n) / cycle(n)
+    base = power * aura_damage(AURAS[p.aura][2]) * combat_mult(n)
     t, got, cleared = RUN_OVERHEAD, 0.0, 0
     for i, (rec, rew, tot) in enumerate(stages, 1):
-        ct = tot / dps
+        dps = base * aoe_factor(n, STAGE_ENEMIES[i - 1]) / cycle(n) + (base * 1.5 / 3.0 if SPECIAL else 0)
+        ct = tot * hpm / dps
         if ct > STAGE_LIMIT: break
+        if (world, i) not in SEEN:
+            FRONTIER[(world, i)] = ct
+            RATIO[(world, i)] = (power / rec, n, AURAS[p.aura][2], tot / (base * aoe_factor(n, STAGE_ENEMIES[i - 1]) / cycle(n) + (base * 1.5 / 3.0 if SPECIAL else 0)) * power / rec)
+        SEEN.add((world, i))
         t += ct + STAGE_WALK
         got += rew
         cleared = i
@@ -302,3 +325,9 @@ while p.t < MAX_HOURS * 3600:
 
 for t, m in events:
     print(f"{hms(t):>8}  {m}")
+
+if os.environ.get("FRONTIER") == "1":
+    for w in (1, 2, 3):
+        print("W%d first-clear seconds: " % w + " ".join("%d:%.0f" % (i, FRONTIER[(w, i)]) for i in range(1, 19) if (w, i) in FRONTIER))
+        print("W%d power/recommended at first clear: " % w + " ".join("%d:%.1fx" % (i, RATIO[(w, i)][0]) for i in range(1, 19) if (w, i) in RATIO))
+        print("W%d seconds AT the recommended power: " % w + " ".join("%d:%.4g" % (i, RATIO[(w, i)][3]) for i in range(1, 19) if (w, i) in RATIO))
