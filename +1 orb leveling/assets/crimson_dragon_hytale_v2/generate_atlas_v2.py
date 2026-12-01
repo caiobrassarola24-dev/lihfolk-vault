@@ -1,20 +1,21 @@
 """
-CrimsonDragon_Hytale V2 (Round 2 Overhaul) — Calibrated Pixel-Art Texture Atlas Artist
+CrimsonDragon_Hytale V2 (Round 3 Polish) — Calibrated Pixel-Art Texture Atlas Artist
 Produces 512x512 100%-opaque RGB textures matching the turnaround reference:
   - textures/albedo.png
   - textures/emit.png
   - textures/atlas_regions.json
 
-R2 Upgrades:
-  - True Hytale beveled dragon scale plates (#42080E..#E3493B) replacing dark brick mortar grids.
-  - Deep royal dark plum-purple armor & spines (#180F24..#5B3D7D) eliminating washed-out grey-lavender.
-  - Smooth warm metallic hammered gold_trim (#9A5D12..#FFD15C) eliminating wood-plank grooves.
-  - High-res 256x256 wing_membrane with rich blood-crimson leather (#420A12..#912028), crisp ~19%
-    fiery orange-red Voronoi lava veins concentrated in inner-mid panels and fading near rims.
-  - High-res 128x128 chest_lava & belly_lava with razor-straight symmetric V-chevrons and
-    segmented horizontal belly plate seams (zero bottom kink, zero yellow-greenish blowout).
-  - Clean warm ivory-cream claw_cream (#EDE0C8 -> #B59C7E) with zero checkerboard dither.
-  - Clean head_side / head_front with subtle dark recessed nostril slits (no square orange headlights).
+R3 Upgrades:
+  - Deeper blood-crimson cellular dragon scales (#36060B..#C93836) for stronger emissive contrast.
+  - 6 distinct organic cellular magma fissure tiles (crimson_magma..crimson_magma_f) replacing
+    the harsh repeated 'Y' lightning sticks on tail segments & limbs.
+  - 256x256 wing_membrane with stepped crimson cellular plates and softer thickness-varied
+    warm amber-orange magma veins fading near the scalloped edge.
+  - Clean chest_lava V-chevrons (removed unintended 1px vertical upward spikes).
+  - Crisp segmented dark-crimson ventral scutes + golden-orange seams on belly_lava & tail_under.
+  - Vivid glowing orange-yellow ember pixels inside both head_front & head_side nostrils.
+  - Rich burnished metallic gold_trim with dark-bronze bevel borders (zero wood-grain streaks).
+  - Smooth stepped ivory horn_bone (no noisy horizontal stripes) and toasted-ivory claw_cream.
 """
 import os
 import json
@@ -59,53 +60,53 @@ def reg(name: str, x: int, y: int, w: int, h: int, a: np.ndarray, e: np.ndarray 
     ]
 
 
-# --- R2 Calibrated Palettes ---
-CRIM_INK  = hx("#480910")
-CRIM_DK   = hx("#73121A")
-CRIM_MID  = hx("#9E1B24")
-CRIM_HI   = hx("#C62A30")
-CRIM_SPEC = hx("#E0483B")
+# --- R3 Calibrated Palettes ---
+CRIM_INK  = hx("#36060B")
+CRIM_DK   = hx("#5D0C14")
+CRIM_MID  = hx("#84151D")
+CRIM_HI   = hx("#AA2127")
+CRIM_SPEC = hx("#C93836")
 CRIM_PAL  = (CRIM_INK, CRIM_DK, CRIM_MID, CRIM_HI, CRIM_SPEC)
 
-PURP_INK  = hx("#160D22")
-PURP_DK   = hx("#231533")
-PURP_MID  = hx("#311E46")
-PURP_HI   = hx("#422A5C")
-PURP_SPEC = hx("#553875")
+PURP_INK  = hx("#150B20")
+PURP_DK   = hx("#221232")
+PURP_MID  = hx("#311B46")
+PURP_HI   = hx("#42275E")
+PURP_SPEC = hx("#543576")
 PURP_PAL  = (PURP_INK, PURP_DK, PURP_MID, PURP_HI, PURP_SPEC)
 
-GOLD_INK  = hx("#75440B")
-GOLD_DK   = hx("#9C6014")
-GOLD_MID  = hx("#D18B24")
-GOLD_HI   = hx("#EBB036")
-GOLD_SPEC = hx("#FFD35E")
+GOLD_INK  = hx("#6B3508")
+GOLD_DK   = hx("#9D520F")
+GOLD_MID  = hx("#D47E19")
+GOLD_HI   = hx("#F3A82D")
+GOLD_SPEC = hx("#FFD35A")
 GOLD_PAL  = (GOLD_INK, GOLD_DK, GOLD_MID, GOLD_HI, GOLD_SPEC)
 
-BONE_INK  = hx("#5E4332")
-BONE_DK   = hx("#99765C")
-BONE_MID  = hx("#C9A68B")
-BONE_HI   = hx("#E8D1B8")
-BONE_SPEC = hx("#F7EBDA")
+BONE_INK  = hx("#785B46")
+BONE_DK   = hx("#AB8B70")
+BONE_MID  = hx("#CEB094")
+BONE_HI   = hx("#E6CDB2")
+BONE_SPEC = hx("#F2E0CA")
 BONE_PAL  = (BONE_INK, BONE_DK, BONE_MID, BONE_HI, BONE_SPEC)
 
-CLAW_SHAD = hx("#9C8268")
-CLAW_DK   = hx("#B59C7E")
-CLAW_MID  = hx("#D2BCA0")
-CLAW_HI   = hx("#E8D8BE")
-CLAW_SPEC = hx("#F3E8D4")
+CLAW_SHAD = hx("#7F634B")
+CLAW_DK   = hx("#9B795D")
+CLAW_MID  = hx("#B69374")
+CLAW_HI   = hx("#CFAF8E")
+CLAW_SPEC = hx("#DFC2A3")
 
-WIN_INK   = hx("#33060C")
-WIN_DK    = hx("#4A0A14")
-WIN_MID   = hx("#63111C")
-WIN_HI    = hx("#7B1823")
-WIN_SPEC  = hx("#92212B")
+WIN_INK   = hx("#290409")
+WIN_DK    = hx("#410810")
+WIN_MID   = hx("#5B0E18")
+WIN_HI    = hx("#761621")
+WIN_SPEC  = hx("#8F212B")
 WIN_PAL   = (WIN_INK, WIN_DK, WIN_MID, WIN_HI, WIN_SPEC)
 
-LAVA_CHAR = hx("#520B0E")
-LAVA_RIM  = hx("#961D07")
-LAVA_DEEP = hx("#C92E00")
-LAVA_MID  = hx("#EE4F00")
-LAVA_HOT  = hx("#FF830D")
+LAVA_CHAR = hx("#4A090C")
+LAVA_RIM  = hx("#8F1A06")
+LAVA_DEEP = hx("#C42E00")
+LAVA_MID  = hx("#EA5200")
+LAVA_HOT  = hx("#FF860F")
 LAVA_CORE = hx("#FFB224")
 
 MOUTH_DK  = hx("#0A0205")
@@ -125,8 +126,8 @@ def draw_dragon_scales(
     border: bool = False,
 ) -> np.ndarray:
     """
-    Clean beveled Hytale dragon scale plates with soft 2x2/4x4 painterly cluster tone
-    variation and subtle dark-tinted seams (no heavy black brick mortar grid!).
+    Organic overlapping Hytale cellular dragon scale plates with stepped 2-3 value tones
+    and subtle rounded bevels (soft organic scales, no harsh brick grid).
     """
     ink, dk, mid, hi, spec = pal
     tones = [ink, dk, mid, hi, spec]
@@ -142,28 +143,29 @@ def draw_dragon_scales(
 
             bh = hhash(col, row, seed) % 10
             tier = 2
-            if bh <= 1:
+            if bh <= 2:
                 tier = 1
-            elif bh >= 8:
+            elif bh >= 7:
                 tier = 3
 
-            # Subtle organic 2x2 scale texture without dark static noise
-            cl = hhash(x // 2, y // 2, seed + 41) % 13
+            # Organic 4x4 cellular dither inside scale
+            cl = hhash(x // 4, y // 4, seed + 41) % 11
             t = tier
             if cl <= 1:
                 t = max(1, t - 1)
-            elif cl >= 11:
+            elif cl >= 9:
                 t = min(3, t + 1)
 
-            # Overlapping bevel seam (clean tonal Hytale scale shading, zero dark brick mortar!)
+            # Soft rounded scale overlap (no hard brick corners)
+            corner_dist = (1 if cx in (0, scale_w - 1) else 0) + (1 if cy in (0, scale_h - 1) else 0)
             if cy == scale_h - 1 or cx == scale_w - 1:
-                t = max(1, tier - 1) if soft_seam else 0
+                t = max(0 if not soft_seam else 1, tier - 1)
+            elif corner_dist == 2:
+                t = max(1, tier - 1)
             elif cy == 0 and 1 <= cx <= scale_w - 2:
                 t = min(4, max(3, tier + 1)) if tier >= 2 else 2
             elif cx == 0 and 1 <= cy <= scale_h - 2:
                 t = max(t, 3 if tier >= 2 else 2)
-            elif cy == scale_h - 2 or cx == scale_w - 2:
-                t = max(1, min(t, tier))
 
             a[y, x] = tones[t]
 
@@ -193,11 +195,11 @@ def draw_bevel_cluster(
         for x in range(w):
             c4 = (hhash(x // 4, y // 4, seed) % 100) / 100.0
             c2 = (hhash(x // 2, y // 2, seed + 37) % 100) / 100.0
-            val = 2.20 + (0.40 - ty * 0.72 if top_light else 0.0)
+            val = 2.15 + (0.42 - ty * 0.78 if top_light else 0.0)
             if smooth:
-                val += (c4 - 0.5) * 0.55 + (c2 - 0.5) * 0.25
+                val += (c4 - 0.5) * 0.40 + (c2 - 0.5) * 0.14
             else:
-                val += (c2 - 0.5) * 0.70 + (c4 - 0.5) * 0.30
+                val += (c2 - 0.5) * 0.55 + (c4 - 0.5) * 0.25
             idx = int(np.clip(round(val), 1, 3))
             a[y, x] = tones[idx]
     if border and w >= 8 and h >= 8:
@@ -280,19 +282,19 @@ class LavaCanvas:
                     nx, ny = px + dx, py + dy
                     if d <= cr:
                         if straight_core:
-                            col = LAVA_CORE if d <= cr * 0.42 else LAVA_HOT
-                            self._put(nx, ny, 5, col, 0.98 * dim)
+                            col = LAVA_HOT if d <= cr * 0.48 else LAVA_MID
+                            self._put(nx, ny, 5, col, 0.92 * dim)
                         else:
                             is_hot = (hhash(nx, ny, seed + 91) % max(hot_prob, 2)) == 0
                             if is_hot and d <= max(0.50, cr * 0.60):
-                                col = LAVA_CORE if (idx % 9 == 0 and hot_prob <= 2) else LAVA_HOT
-                                self._put(nx, ny, 5, col, 0.96 * dim)
+                                col = LAVA_CORE if (idx % 11 == 0 and hot_prob <= 2) else LAVA_HOT
+                                self._put(nx, ny, 5, col, 0.90 * dim)
                             else:
-                                self._put(nx, ny, 4, LAVA_MID, 0.88 * dim)
+                                self._put(nx, ny, 4, LAVA_MID, 0.80 * dim)
                     elif d <= rr:
-                        self._put(nx, ny, 3, LAVA_DEEP, 0.62 * dim)
+                        self._put(nx, ny, 3, LAVA_DEEP, 0.52 * dim)
                     elif d <= chr_r - 0.4:
-                        self._put(nx, ny, 2, LAVA_RIM, 0.18 * dim)
+                        self._put(nx, ny, 2, LAVA_RIM, 0.15 * dim)
                     elif d <= chr_r:
                         self._put(nx, ny, 1, LAVA_CHAR, 0.0)
 
@@ -301,55 +303,95 @@ def sc_rgb(c: np.ndarray, f: float) -> np.ndarray:
     return np.clip(c.astype(np.float32) * f, 0, 255).astype(np.uint8)
 
 
+def make_cellular_crimson_magma(seed: int, n_cells: int = 4, vein_density: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
+    """
+    64x64 organic Voronoi cellular crimson dragon scales with softer, thickness-varied
+    warm amber-to-orange magma fissures (NO repeated 'Y' lightning sticks!).
+    """
+    w, h = 64, 64
+    a = np.zeros((h, w, 3), dtype=np.uint8)
+    e = np.zeros((h, w, 3), dtype=np.uint8)
+    tones = [CRIM_INK, CRIM_DK, CRIM_MID, CRIM_HI, CRIM_SPEC]
+
+    pts: list[tuple[float, float]] = []
+    for r in range(n_cells):
+        for c in range(n_cells):
+            jx = ((hhash(c, r, seed * 17 + 3) % 64) / 100.0 + 0.18) * (w / n_cells)
+            jy = ((hhash(c, r, seed * 29 + 7) % 64) / 100.0 + 0.18) * (h / n_cells)
+            pts.append((c * (w / n_cells) + jx, r * (h / n_cells) + jy))
+
+    for y in range(h):
+        edge_y = min(y, h - 1 - y) / 6.0
+        for x in range(w):
+            edge_x = min(x, w - 1 - x) / 6.0
+            edge_fade = min(1.0, min(edge_x, edge_y))
+
+            wx = x + 1.8 * math.sin(y * 0.16 + seed) + ((hhash(x // 2, y // 2, seed + 5) % 3) - 1) * 0.55
+            wy = y + 1.8 * math.cos(x * 0.16 - seed) + ((hhash(x // 2, y // 2, seed + 11) % 3) - 1) * 0.55
+            d1, d2, d3 = 1e9, 1e9, 1e9
+            cid = 0
+            for idx_p, (px, py) in enumerate(pts):
+                d = math.hypot(wx - px, wy - py)
+                if d < d1:
+                    d3 = d2; d2 = d1; d1 = d; cid = idx_p
+                elif d < d2:
+                    d3 = d2; d2 = d
+                elif d < d3:
+                    d3 = d
+
+            diff = d2 - d1
+            junc = max(0.0, 3.2 - (d3 - d2)) * 0.36
+            cell_on = (hhash(cid, seed, 901) % 7) >= 2
+            w_mod = (0.75 + 0.35 * math.sin(x * 0.11 + y * 0.09 + seed) + junc * 0.85) * vein_density * edge_fade
+
+            if cell_on and diff < 0.88 * w_mod:
+                if junc > 0.55 and (hhash(x, y, seed + 33) % 3 == 0):
+                    col = LAVA_HOT
+                    em = 0.86
+                else:
+                    col = LAVA_MID
+                    em = 0.72
+                a[y, x] = col
+                e[y, x] = sc_rgb(col, em * edge_fade)
+            elif cell_on and diff < 1.65 * w_mod:
+                a[y, x] = LAVA_DEEP
+                e[y, x] = sc_rgb(LAVA_DEEP, 0.45 * edge_fade)
+            elif cell_on and diff < 2.35 * w_mod:
+                a[y, x] = LAVA_RIM
+                e[y, x] = sc_rgb(LAVA_RIM, 0.14 * edge_fade)
+            else:
+                cb = (hhash(cid, seed, 613) % 3) - 1
+                m4 = hhash(x // 4, y // 4, seed + 733) % 13
+                t = 2 + cb
+                if m4 <= 2:
+                    t -= 1
+                elif m4 >= 11:
+                    t += 1
+                if diff < 4.2:
+                    t = min(t, 1)
+                t = int(np.clip(t, 0, 3))
+                a[y, x] = tones[t]
+    return a, e
+
+
 # ==============================================================================
-# 1. Crimson Dragon Scales (64x64) + Selective Fiery Magma Fissures
+# 1. Crimson Dragon Scales (64x64) + 6 Distinct Cellular Magma Scale Tiles
 # ==============================================================================
 a_crim_plain = draw_dragon_scales(64, 64, CRIM_PAL, seed=101, scale_w=16, scale_h=16, soft_seam=True, border=False)
 
-# crimson_magma: ~84% crimson scales, ~16% fiery orange-amber veins + warm rim
-a_mag1 = draw_dragon_scales(64, 64, CRIM_PAL, seed=202, scale_w=16, scale_h=16, soft_seam=True, border=False)
-lc1 = LavaCanvas(a_mag1, margin=2)
-lc1.paint_crack_path(
-    [(11, 7), (16, 16), (24, 16), (24, 24), (32, 24), (36, 32), (36, 40), (44, 40), (48, 48), (54, 55)],
-    core_r=0.88, rim_r=1.42, char_r=2.00, dim=0.95, seed=21, hot_prob=3,
-    taper_start=True, taper_end=True,
-)
-lc1.paint_crack_path(
-    [(24, 24), (18, 32), (12, 32), (8, 40), (6, 48)],
-    core_r=0.72, rim_r=1.22, char_r=1.75, dim=0.88, seed=22, hot_prob=4,
-    taper_end=True,
-)
-lc1.paint_crack_path(
-    [(32, 24), (40, 16), (48, 16), (55, 11)],
-    core_r=0.72, rim_r=1.20, char_r=1.75, dim=0.88, seed=23, hot_prob=4,
-    taper_end=True,
-)
-lc1.paint_crack_path([(35, 31), (37, 33)], core_r=1.05, rim_r=1.60, char_r=2.10, dim=0.96, seed=24, hot_prob=2)
-
-# crimson_magma_b: distinct asymmetric crack (~84% crimson scales, ~16% fiery veins)
-a_mag2 = draw_dragon_scales(64, 64, CRIM_PAL, seed=303, scale_w=16, scale_h=16, soft_seam=True, border=False)
-lc2 = LavaCanvas(a_mag2, margin=2)
-lc2.paint_crack_path(
-    [(42, 7), (42, 16), (34, 16), (34, 24), (26, 32), (26, 40), (18, 48), (12, 55)],
-    core_r=0.85, rim_r=1.38, char_r=1.95, dim=0.94, seed=31, hot_prob=3,
-    taper_start=True, taper_end=True,
-)
-lc2.paint_crack_path(
-    [(26, 32), (38, 32), (46, 40), (54, 40)],
-    core_r=0.72, rim_r=1.22, char_r=1.75, dim=0.88, seed=32, hot_prob=4,
-    taper_end=True,
-)
-lc2.paint_crack_path(
-    [(11, 13), (18, 13), (18, 22), (11, 28)],
-    core_r=0.68, rim_r=1.15, char_r=1.68, dim=0.84, seed=35, hot_prob=4,
-    taper_start=True, taper_end=True,
-)
-lc2.paint_crack_path([(26, 31), (28, 33)], core_r=1.02, rim_r=1.55, char_r=2.05, dim=0.94, seed=34, hot_prob=2)
-
-for label, lc in [("crimson_magma", lc1), ("crimson_magma_b", lc2)]:
-    crim_frac = float(np.mean(lc.heat == 0))
-    lava_frac = float(np.mean(lc.heat >= 3))
-    print(f"  {label}: crimson={crim_frac*100:.1f}%, lava={lava_frac*100:.1f}%")
+magma_variants = {}
+for idx_m, mname in enumerate([
+    "crimson_magma",
+    "crimson_magma_b",
+    "crimson_magma_c",
+    "crimson_magma_d",
+    "crimson_magma_e",
+    "crimson_magma_f",
+]):
+    ma, me = make_cellular_crimson_magma(seed=210 + idx_m * 37, n_cells=4, vein_density=0.92 if idx_m % 2 == 0 else 0.80)
+    magma_variants[mname] = (ma, me)
+    cov = float(np.mean(me.max(axis=2) > 25))
+    print(f"  {mname}: magma_coverage={cov*100:.1f}%")
 
 
 # ==============================================================================
@@ -357,7 +399,6 @@ for label, lc in [("crimson_magma", lc1), ("crimson_magma_b", lc2)]:
 # ==============================================================================
 a_purp = draw_dragon_scales(64, 64, PURP_PAL, seed=404, scale_w=16, scale_h=16, soft_seam=True, border=False)
 
-# spine_purple (64x64): rich royal dark-purple faceted spine ridge (NO grey-lavender flats!)
 a_spine = draw_bevel_cluster(64, 64, PURP_PAL, seed=505, border=False, top_light=True, smooth=True)
 for y in range(64):
     ty = y / 63.0
@@ -375,22 +416,30 @@ a_spine[:, 0] = PURP_DK; a_spine[:, -1] = PURP_DK
 
 
 # ==============================================================================
-# 3. Smooth Metallic Gold Trim (64x64) for 3D Pauldron Bars (NO wood-plank stripes!)
+# 3. Burnished Metallic Gold Trim (64x64) with Dark-Bronze Bevel Borders
 # ==============================================================================
-a_gold = draw_bevel_cluster(64, 64, GOLD_PAL, seed=606, border=False, top_light=True, smooth=True)
-# Subtle warm metallic bevel highlight near top-left edges, warm bronze bevel at bottom-right
-a_gold[0:2, :] = GOLD_HI
-a_gold[:, 0:2] = GOLD_HI
-a_gold[-2:, :] = GOLD_DK
-a_gold[:, -2:] = GOLD_DK
-a_gold[0, 0] = GOLD_SPEC; a_gold[1, 1] = GOLD_SPEC
+a_gold = np.zeros((64, 64, 3), dtype=np.uint8)
+gold_tones = [GOLD_INK, GOLD_DK, GOLD_MID, GOLD_HI, GOLD_SPEC]
+for y in range(64):
+    edge_d = min(y, 63 - y)
+    for x in range(64):
+        if edge_d <= 3:
+            t = 0
+        elif edge_d <= 7:
+            t = 1
+        elif edge_d <= 12:
+            t = 2
+        elif 24 <= y <= 39:
+            t = 4 if ((x + y) // 8) % 3 == 0 else 3
+        else:
+            t = 3 if ((x // 4 + y // 4) % 4) != 0 else 2
+        a_gold[y, x] = gold_tones[t]
 
 
 # ==============================================================================
-# 4. Recessed Obsidian Pauldron Backplate (128x128) — Clean Deep Royal Purple
+# 4. Recessed Obsidian Pauldron Backplate (128x128) — Deep Stepped Royal Purple
 # ==============================================================================
 a_paul = draw_bevel_cluster(128, 128, PURP_PAL, seed=707, border=False, top_light=True, smooth=True)
-# Subtle stepped armor contour lines (no noisy brick mortar, no orange strip)
 a_paul[0:4, :] = PURP_INK; a_paul[-4:, :] = PURP_INK
 a_paul[:, 0:4] = PURP_INK; a_paul[:, -4:] = PURP_INK
 a_paul[4:7, 4:124] = PURP_HI; a_paul[4:124, 4:7] = PURP_HI
@@ -398,82 +447,74 @@ a_paul[-7:-4, 4:124] = PURP_DK; a_paul[4:124, -7:-4] = PURP_DK
 
 
 # ==============================================================================
-# 5. High-Res Chest V-Chevron Lava Ribs (128x128) — Razor-Straight Symmetric!
+# 5. High-Res Chest V-Chevron Lava Ribs (128x128) — Clean Blood-Crimson + Bold Arms
+#    (Removed unintended 1px vertical upward spikes!)
 # ==============================================================================
-a_chest = draw_dragon_scales(128, 128, CRIM_PAL, seed=808, scale_w=16, scale_h=16, stagger=False, soft_seam=True, border=False)
+a_chest = draw_dragon_scales(128, 128, CRIM_PAL, seed=808, scale_w=16, scale_h=16, stagger=True, soft_seam=True, border=False)
 lc_chest = LavaCanvas(a_chest, margin=3)
-# Razor-straight symmetric central vertical sternum channel (zero kink!)
-lc_chest.paint_crack_path([(63, 6), (63, 121)], core_r=2.1, rim_r=3.3, char_r=4.6, dim=1.0, seed=81, taper_start=True, taper_end=True, straight_core=True)
-lc_chest.paint_crack_path([(64, 6), (64, 121)], core_r=2.1, rim_r=3.3, char_r=4.6, dim=1.0, seed=81, taper_start=True, taper_end=True, straight_core=True)
-# 4 crisp symmetric V-chevron ribs
+# Clean symmetric central vertical sternum channel
+lc_chest.paint_crack_path([(63, 6), (63, 121)], core_r=1.85, rim_r=3.10, char_r=4.3, dim=0.95, seed=81, taper_start=True, taper_end=True, straight_core=True)
+lc_chest.paint_crack_path([(64, 6), (64, 121)], core_r=1.85, rim_r=3.10, char_r=4.3, dim=0.95, seed=81, taper_start=True, taper_end=True, straight_core=True)
+# 4 crisp symmetric V-chevron ribs (zero vertical upward ticks!)
 for idx, y_v in enumerate((28, 56, 84, 112)):
     y_out = max(8, y_v - 22)
     y_mid = (y_v + y_out) // 2
     lc_chest.paint_crack_path(
         [(63, y_v), (36, y_mid), (8, y_out)],
-        core_r=1.75, rim_r=2.85, char_r=4.0, dim=0.98, seed=83 + idx, taper_end=True, straight_core=True,
+        core_r=1.55, rim_r=2.65, char_r=3.8, dim=0.94, seed=83 + idx, taper_end=True, straight_core=True,
     )
     lc_chest.paint_crack_path(
         [(64, y_v), (91, y_mid), (119, y_out)],
-        core_r=1.75, rim_r=2.85, char_r=4.0, dim=0.98, seed=83 + idx, taper_end=True, straight_core=True,
+        core_r=1.55, rim_r=2.65, char_r=3.8, dim=0.94, seed=83 + idx, taper_end=True, straight_core=True,
     )
-    if idx in (1, 2):
-        lc_chest.paint_crack_path(
-            [(32, y_mid), (32, max(8, y_mid - 10))],
-            core_r=1.15, rim_r=2.00, char_r=2.9, dim=0.88, seed=103 + idx, taper_end=True, straight_core=True,
-        )
-        lc_chest.paint_crack_path(
-            [(95, y_mid), (95, max(8, y_mid - 10))],
-            core_r=1.15, rim_r=2.00, char_r=2.9, dim=0.88, seed=103 + idx, taper_end=True, straight_core=True,
-        )
 
 
 # ==============================================================================
 # 6. High-Res Belly Scutes & Segmented Molten Plate Seams (128x128)
 # ==============================================================================
 a_belly = draw_dragon_scales(128, 128, CRIM_PAL, seed=909, scale_w=32, scale_h=20, stagger=False, soft_seam=True, border=False)
+# Darken inner ventral plate shading for crisp contrast with thin golden-orange seams
+for y in range(128):
+    if (y % 20) in (18, 19):
+        a_belly[y, :] = CRIM_INK
 lc_belly = LavaCanvas(a_belly, margin=3)
-# Continuous bold glowing molten centerline
-lc_belly.paint_crack_path([(63, 4), (63, 123)], core_r=2.2, rim_r=3.5, char_r=4.8, dim=1.0, seed=91, taper_start=True, taper_end=True, straight_core=True)
-lc_belly.paint_crack_path([(64, 4), (64, 123)], core_r=2.2, rim_r=3.5, char_r=4.8, dim=1.0, seed=91, taper_start=True, taper_end=True, straight_core=True)
-# 6 clean segmented horizontal chevron plate seams spanning full width
+lc_belly.paint_crack_path([(63, 4), (63, 123)], core_r=1.55, rim_r=2.65, char_r=3.8, dim=0.92, seed=91, taper_start=True, taper_end=True, straight_core=True)
+lc_belly.paint_crack_path([(64, 4), (64, 123)], core_r=1.55, rim_r=2.65, char_r=3.8, dim=0.92, seed=91, taper_start=True, taper_end=True, straight_core=True)
 for idx, y_rib in enumerate((19, 39, 59, 79, 99, 117)):
     lc_belly.paint_crack_path(
         [(63, y_rib), (34, y_rib - 5), (8, max(5, y_rib - 10))],
-        core_r=1.60, rim_r=2.65, char_r=3.8, dim=0.96, seed=120 + idx, taper_end=True, straight_core=True,
+        core_r=1.15, rim_r=2.05, char_r=3.0, dim=0.90, seed=120 + idx, taper_end=True, straight_core=True,
     )
     lc_belly.paint_crack_path(
         [(64, y_rib), (93, y_rib - 5), (119, max(5, y_rib - 10))],
-        core_r=1.60, rim_r=2.65, char_r=3.8, dim=0.96, seed=120 + idx, taper_end=True, straight_core=True,
+        core_r=1.15, rim_r=2.05, char_r=3.0, dim=0.90, seed=120 + idx, taper_end=True, straight_core=True,
     )
 
 
 # ==============================================================================
-# 7. High-Res Wing Membrane (256x256) — Rich Blood-Crimson + Thin Fiery Voronoi Veins
-#    Strongest glow in inner-to-mid panels, fading smoothly toward crimson-indigo rim!
+# 7. High-Res Wing Membrane (256x256) — Stepped Blood-Crimson Cellular Plates +
+#    Softer Thickness-Varied Warm Orange-to-Amber Magma Veins
 # ==============================================================================
 def make_wing_membrane() -> tuple[np.ndarray, np.ndarray]:
     w, h = 256, 256
     a = np.zeros((h, w, 3), dtype=np.uint8)
     e = np.zeros((h, w, 3), dtype=np.uint8)
 
-    cols, rows = 8, 8
+    cols, rows = 9, 9
     pts: list[tuple[float, float]] = []
     for r in range(rows):
         for c in range(cols):
-            jx = ((hhash(c, r, 311) % 70) / 100.0 + 0.15) * (w / cols)
-            jy = ((hhash(c, r, 419) % 70) / 100.0 + 0.15) * (h / rows)
+            jx = ((hhash(c, r, 311) % 68) / 100.0 + 0.16) * (w / cols)
+            jy = ((hhash(c, r, 419) % 68) / 100.0 + 0.16) * (h / rows)
             pts.append((c * (w / cols) + jx, r * (h / rows) + jy))
 
     wing_tones = [WIN_INK, WIN_DK, WIN_MID, WIN_HI, WIN_SPEC]
     for y in range(h):
-        # v in PNG: y=0 is top of wing (v=1), y=255 is bottom scalloped rim (v=0)
-        vy = 1.0 - y / (h - 1)
+        vy = 1.0 - y / (h - 1)  # 1 at top (leading edge), 0 at bottom (scallop rim)
         for x in range(w):
             ux = x / (w - 1)
-            # Subtle organic domain warp for realistic leather fissures
-            wx = x + 3.6 * math.sin(y * 0.075 + x * 0.028) + ((hhash(x // 4, y // 4, 17) % 5) - 2) * 0.75
-            wy = y + 3.6 * math.cos(x * 0.075 - y * 0.028) + ((hhash(x // 4, y // 4, 29) % 5) - 2) * 0.75
+            wx = x + 3.2 * math.sin(y * 0.08 + x * 0.03) + ((hhash(x // 4, y // 4, 17) % 5) - 2) * 0.70
+            wy = y + 3.2 * math.cos(x * 0.08 - y * 0.03) + ((hhash(x // 4, y // 4, 29) % 5) - 2) * 0.70
             d1, d2, d3 = 1e9, 1e9, 1e9
             cid = 0
             for idx_p, (px, py) in enumerate(pts):
@@ -486,32 +527,37 @@ def make_wing_membrane() -> tuple[np.ndarray, np.ndarray]:
                     d3 = d
 
             diff = d2 - d1
-            junc = max(0.0, 4.5 - (d3 - d2)) * 0.30
+            junc = max(0.0, 4.2 - (d3 - d2)) * 0.30
 
-            # Concentrate bright magma veins in inner-mid panel; fade gently near bottom scalloped rim & far outer tip
+            # Smooth darkening & thinning near bone outer edges & bottom scallop rim
             rim_fade = 1.0
-            if vy < 0.22:
-                rim_fade *= max(0.28, vy / 0.22)
-            if ux > 0.86:
-                rim_fade *= max(0.32, (1.0 - ux) / 0.14)
-            w_mod = (0.86 + 0.24 * math.sin(x * 0.06 + y * 0.05) + junc * 0.65) * rim_fade
+            if vy < 0.24:
+                rim_fade *= max(0.25, vy / 0.24)
+            if vy > 0.90:
+                rim_fade *= max(0.45, (1.0 - vy) / 0.10)
+            if ux < 0.08:
+                rim_fade *= max(0.45, ux / 0.08)
+            if ux > 0.90:
+                rim_fade *= max(0.35, (1.0 - ux) / 0.10)
 
-            if diff < 1.15 * w_mod:
-                is_junc_hot = junc > 0.45 and (hhash(x // 2, y // 2, 503) % 4 == 0)
-                if junc > 0.72 and rim_fade > 0.75 and (hhash(x, y, 509) % 3 == 0):
+            w_mod = (0.78 + 0.26 * math.sin(x * 0.055 + y * 0.048) + junc * 0.72) * rim_fade
+
+            if diff < 1.05 * w_mod:
+                is_junc_hot = junc > 0.42 and (hhash(x // 2, y // 2, 503) % 4 == 0)
+                if junc > 0.70 and rim_fade > 0.72 and (hhash(x, y, 509) % 3 == 0):
                     col = LAVA_CORE
-                elif is_junc_hot and rim_fade > 0.65:
+                elif is_junc_hot and rim_fade > 0.62:
                     col = LAVA_HOT
                 else:
                     col = LAVA_MID
                 a[y, x] = col
-                e[y, x] = sc_rgb(col, 0.90 * rim_fade)
-            elif diff < 2.10 * w_mod:
+                e[y, x] = sc_rgb(col, 0.80 * rim_fade)
+            elif diff < 2.05 * w_mod:
                 a[y, x] = LAVA_DEEP
-                e[y, x] = sc_rgb(LAVA_DEEP, 0.62 * rim_fade)
-            elif diff < 3.05 * w_mod:
+                e[y, x] = sc_rgb(LAVA_DEEP, 0.52 * rim_fade)
+            elif diff < 3.10 * w_mod:
                 a[y, x] = LAVA_RIM
-                e[y, x] = sc_rgb(LAVA_RIM, 0.25 * rim_fade)
+                e[y, x] = sc_rgb(LAVA_RIM, 0.20 * rim_fade)
             else:
                 cell_bias = (hhash(cid, 7, 613) % 3) - 1
                 m4 = hhash(x // 4, y // 4, 733) % 13
@@ -520,13 +566,13 @@ def make_wing_membrane() -> tuple[np.ndarray, np.ndarray]:
                     t -= 1
                 elif m4 >= 11:
                     t += 1
-                # Smooth dark crimson-indigo gradient near scalloped rim (no hard horizontal line)
+                # Subtle stepped crimson cellular bevels
                 if vy < 0.24:
                     rim_t = (0.24 - vy) / 0.24
-                    if (hhash(x // 4, y // 4, 811) % 100) / 100.0 < rim_t * 0.85:
+                    if (hhash(x // 4, y // 4, 811) % 100) / 100.0 < rim_t * 0.80:
                         t -= 1
-                if diff < 6.5:
-                    t = min(t, 2)
+                if diff < 6.0:
+                    t = min(t, 1)
                 t = int(np.clip(t, 0, 4))
                 a[y, x] = wing_tones[t]
 
@@ -541,7 +587,7 @@ print(f"  wing_membrane (256x256): magma_vein_coverage={wing_lava_frac*100:.1f}%
 
 
 # ==============================================================================
-# 8. Head Side (64x64) & Head Front (32x32) — Clean Scales + Dark Recessed Nostril Slits
+# 8. Head Side (64x64) & Head Front (32x32) — Deep Crimson + Glowing Ember Nostrils
 # ==============================================================================
 a_hs = draw_dragon_scales(64, 64, CRIM_PAL, seed=1010, scale_w=16, scale_h=16, soft_seam=True, border=False)
 e_hs = np.zeros((64, 64, 3), dtype=np.uint8)
@@ -549,11 +595,15 @@ brow_mason = draw_dragon_scales(64, 12, PURP_PAL, seed=1011, scale_w=16, scale_h
 a_hs[0:10, :] = brow_mason[0:10, :]
 a_hs[0, :] = PURP_HI
 a_hs[10, :] = PURP_INK
-# Subtle recessed dark nostril slot tucked under upper-front brow bevel (NO square dots!)
-a_hs[10:14, 2:7] = PURP_INK
-a_hs[11:13, 3:6] = hx("#2B060B")
-a_hs[12, 4] = hx("#691206")
-e_hs[12, 4] = hx("#330702")
+# Vivid glowing orange-yellow ember pixels inside recessed side nostril (set back cleanly from front edge)
+a_hs[10:16, 4:11] = PURP_INK
+a_hs[11:15, 5:10] = LAVA_CHAR
+a_hs[12:14, 6:9] = LAVA_MID
+a_hs[12:14, 6:8] = LAVA_HOT
+a_hs[13, 7] = LAVA_CORE
+e_hs[12:14, 6:9] = sc_rgb(LAVA_MID, 0.90)
+e_hs[12:14, 6:8] = LAVA_HOT
+e_hs[13, 7] = LAVA_CORE
 
 a_hf = draw_dragon_scales(32, 32, CRIM_PAL, seed=1111, scale_w=10, scale_h=10, soft_seam=True, border=False)
 e_hf = np.zeros((32, 32, 3), dtype=np.uint8)
@@ -561,37 +611,46 @@ nasal_mason = draw_dragon_scales(32, 8, PURP_PAL, seed=1112, scale_w=10, scale_h
 a_hf[0:7, :] = nasal_mason[0:7, :]
 a_hf[0, :] = PURP_HI
 a_hf[7, :] = PURP_INK
-# Subtle recessed dark corner nostril slits tucked directly under nasal ridge
-for nx in (3, 24):
-    a_hf[8:11, nx:nx + 5] = PURP_INK
-    a_hf[9:10, nx + 1:nx + 4] = hx("#2B060B")
-    a_hf[9, nx + 2] = hx("#691206")
-    e_hf[9, nx + 2] = hx("#330702")
+# Vivid glowing orange-yellow ember nostrils tucked symmetrically under nasal ridge
+for nx in (3, 23):
+    a_hf[7:12, nx:nx + 6] = PURP_INK
+    a_hf[8:11, nx + 1:nx + 5] = LAVA_DEEP
+    a_hf[8:10, nx + 2:nx + 4] = LAVA_HOT
+    a_hf[9, nx + 2] = LAVA_CORE
+    e_hf[8:11, nx + 1:nx + 5] = sc_rgb(LAVA_DEEP, 0.85)
+    e_hf[8:10, nx + 2:nx + 4] = LAVA_HOT
+    e_hf[9, nx + 2] = LAVA_CORE
 
 
 # ==============================================================================
-# 9. Horns, Claws & Teeth — Clean Ivory Cream (NO checkerboard dither, NO harsh black rims)
+# 9. Horns, Claws & Teeth — Clean Stepped Ivory (No Noisy Banding, No White Blowout)
 # ==============================================================================
-a_horn = draw_bevel_cluster(32, 32, BONE_PAL, seed=1212, border=False, top_light=True, smooth=True)
-for yr in (8, 16, 24):
-    a_horn[yr, :] = BONE_DK
-    a_horn[yr - 1, :] = BONE_HI
-    for x in range(2, 30, 4):
-        a_horn[yr - 1, x:x + 2] = BONE_SPEC
+a_horn = np.zeros((32, 32, 3), dtype=np.uint8)
+bone_tones = [BONE_INK, BONE_DK, BONE_MID, BONE_HI, BONE_SPEC]
+for y in range(32):
+    ty = y / 31.0
+    for x in range(32):
+        # Clean smooth top-to-bottom voxel cluster shading with subtle ridge bevels
+        c4 = (hhash(x // 4, y // 4, 1212) % 100) / 100.0
+        val = 3.1 - ty * 1.45 + (c4 - 0.5) * 0.24
+        idx = int(np.clip(round(val), 1, 4))
+        a_horn[y, x] = bone_tones[idx]
+a_horn[-1, :] = BONE_DK
+a_horn[0, :] = BONE_SPEC
 
-# Smooth warm ivory-cream claw shading (#EDE0C8 -> #B59C7E), zero checkerboard dither, zero black border
+# Warm toasted-ivory voxel-stepped claw shading (#EAD3BA -> #8F7259, zero pure-white blowout!)
 a_claw = np.zeros((32, 32, 3), dtype=np.uint8)
 for y in range(32):
     ty = y / 31.0
     for x in range(32):
-        grad = 0.78 * (1.0 - ty) + 0.22 * (1.0 - x / 31.0)
-        cl4 = ((hhash(x // 4, y // 4, 1313) % 100) / 100.0 - 0.5) * 0.08
+        grad = 0.72 * (1.0 - ty) + 0.28 * (1.0 - x / 31.0)
+        cl4 = ((hhash(x // 4, y // 4, 1313) % 100) / 100.0 - 0.5) * 0.06
         val = grad + cl4
-        if val >= 0.76:
+        if val >= 0.78:
             a_claw[y, x] = CLAW_SPEC
-        elif val >= 0.52:
+        elif val >= 0.56:
             a_claw[y, x] = CLAW_HI
-        elif val >= 0.28:
+        elif val >= 0.34:
             a_claw[y, x] = CLAW_MID
         else:
             a_claw[y, x] = CLAW_DK
@@ -623,13 +682,17 @@ e_core = a_core.copy()
 # 11. Segmented Tail Underside (64x128) & Scale Dummy (16x16)
 # ==============================================================================
 a_tu = draw_dragon_scales(64, 128, CRIM_PAL, seed=1515, scale_w=16, scale_h=16, stagger=False, soft_seam=True, border=False)
+for y in range(128):
+    if (y % 16) in (14, 15):
+        a_tu[y, :] = CRIM_INK
 lc_tu = LavaCanvas(a_tu, margin=2)
-lc_tu.paint_crack_path([(31, 4), (31, 123)], core_r=1.60, rim_r=2.60, char_r=3.60, dim=0.96, seed=151, taper_start=True, taper_end=True, straight_core=True)
-lc_tu.paint_crack_path([(32, 4), (32, 123)], core_r=1.60, rim_r=2.60, char_r=3.60, dim=0.96, seed=151, taper_start=True, taper_end=True, straight_core=True)
-for idx, yy in enumerate((16, 32, 48, 64, 80, 96, 112)):
-    span = 24 if idx < 4 else 18
-    lc_tu.paint_crack_path([(31, yy), (31 - span, yy + 3)], core_r=1.10, rim_r=1.95, char_r=2.8, dim=0.88, seed=160 + idx, taper_end=True, straight_core=True)
-    lc_tu.paint_crack_path([(32, yy), (32 + span, yy + 3)], core_r=1.10, rim_r=1.95, char_r=2.8, dim=0.88, seed=160 + idx, taper_end=True, straight_core=True)
+# Crisp thin golden-orange center seam + 7 transverse segmented chevron plate seams
+lc_tu.paint_crack_path([(31, 4), (31, 123)], core_r=0.95, rim_r=1.75, char_r=2.55, dim=0.92, seed=151, taper_start=True, taper_end=True, straight_core=True)
+lc_tu.paint_crack_path([(32, 4), (32, 123)], core_r=0.95, rim_r=1.75, char_r=2.55, dim=0.92, seed=151, taper_start=True, taper_end=True, straight_core=True)
+for idx, yy in enumerate((15, 31, 47, 63, 79, 95, 111)):
+    span = 26 if idx < 4 else 20
+    lc_tu.paint_crack_path([(31, yy), (31 - span, yy + 3)], core_r=0.85, rim_r=1.55, char_r=2.3, dim=0.88, seed=160 + idx, taper_end=True, straight_core=True)
+    lc_tu.paint_crack_path([(32, yy), (32 + span, yy + 3)], core_r=0.85, rim_r=1.55, char_r=2.3, dim=0.88, seed=160 + idx, taper_end=True, straight_core=True)
 
 a_dum = np.full((16, 16, 3), hx("#DDE0E8"), dtype=np.uint8)
 a_dum[0, :] = hx("#9FA4B2"); a_dum[-1, :] = hx("#9FA4B2")
@@ -650,8 +713,8 @@ reg("claw_cream",      468, 76,  32,  32,  a_claw)
 reg("lava_core",       468, 112, 32,  32,  a_core, e_core)
 
 reg("crimson_plain",   4,   140, 64,  64,  a_crim_plain)
-reg("crimson_magma",   72,  140, 64,  64,  lc1.a, lc1.e)
-reg("crimson_magma_b", 140, 140, 64,  64,  lc2.a, lc2.e)
+reg("crimson_magma",   72,  140, 64,  64,  *magma_variants["crimson_magma"])
+reg("crimson_magma_b", 140, 140, 64,  64,  *magma_variants["crimson_magma_b"])
 reg("obsidian_purple", 208, 140, 64,  64,  a_purp)
 reg("spine_purple",    276, 140, 64,  64,  a_spine)
 reg("tail_under",      344, 140, 64,  128, lc_tu.a, lc_tu.e)
@@ -660,12 +723,18 @@ reg("mouth_dark",      448, 148, 32,  32,  a_mouth)
 reg("scale_dummy",     412, 184, 16,  16,  a_dum)
 
 reg("wing_membrane",   4,   248, 256, 256, a_wing, e_wing)
+reg("crimson_magma_c", 268, 276, 64,  64,  *magma_variants["crimson_magma_c"])
+reg("crimson_magma_d", 336, 276, 64,  64,  *magma_variants["crimson_magma_d"])
+reg("crimson_magma_e", 268, 344, 64,  64,  *magma_variants["crimson_magma_e"])
+reg("crimson_magma_f", 336, 344, 64,  64,  *magma_variants["crimson_magma_f"])
 
 REQUIRED_TILES = [
-    "crimson_plain", "crimson_magma", "crimson_magma_b", "obsidian_purple",
-    "spine_purple", "gold_trim", "pauldron_rune", "chest_lava", "belly_lava",
-    "wing_membrane", "head_side", "head_front", "horn_bone", "claw_cream",
-    "tooth_white", "mouth_dark", "lava_core", "tail_under", "scale_dummy",
+    "crimson_plain", "crimson_magma", "crimson_magma_b",
+    "crimson_magma_c", "crimson_magma_d", "crimson_magma_e", "crimson_magma_f",
+    "obsidian_purple", "spine_purple", "gold_trim", "pauldron_rune",
+    "chest_lava", "belly_lava", "wing_membrane", "head_side", "head_front",
+    "horn_bone", "claw_cream", "tooth_white", "mouth_dark", "lava_core",
+    "tail_under", "scale_dummy",
 ]
 assert set(REGIONS.keys()) == set(REQUIRED_TILES), f"Tile mismatch: {set(REGIONS.keys()) ^ set(REQUIRED_TILES)}"
 
@@ -679,7 +748,7 @@ Image.fromarray(emi, "RGB").save(emi_path)
 with open(reg_path, "w", encoding="utf-8") as f:
     json.dump(REGIONS, f, indent=2)
 
-print(f"V2 R2 Atlas generated ({W}x{H}, RGB opaque)! Tiles: {len(REGIONS)}")
+print(f"V2 R3 Atlas generated ({W}x{H}, RGB opaque)! Tiles: {len(REGIONS)}")
 print(f"  Albedo: {alb_path}")
 print(f"  Emit:   {emi_path}")
 print(f"  JSON:   {reg_path}")

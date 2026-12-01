@@ -111,7 +111,7 @@ for i, (rec, rew, tot) in enumerate(W1, 1):
     W2.append((w2rec, rew * 4.5e6, tot * scale * mult))
 # World 3 (ocean, 2026-11-30): generated from World 1 like World 2 (OrbitBattleRules.World3Balance)
 W3_BASE = float(os.environ.get("W3_BASE", "1"))      # stage 1 asks W3_BASE x World 2 stage 18's power
-W3_EXP = float(os.environ.get("W3_EXP", "0.76"))     # growth exponent over World 1's curve
+W3_EXP = float(os.environ.get("W3_EXP", "0.80"))     # growth exponent over World 1's curve
 W3_REWARD = float(os.environ.get("W3_REWARD", "3"))  # stage 1 pays W3_REWARD x World 2 stage 18's reward
 W3 = []
 for i, (rec, rew, tot) in enumerate(W1, 1):
@@ -147,6 +147,13 @@ EGGS = [("NormalEgg", 25, 1, [(1.5, 478), (2, 293), (4, 125), (4.5, 63), (7, 31)
         ("ShockEgg", 2500, 1, [(4, 530), (7, 334), (12, 84), (16, 42), (20, 10)]),
         ("SandEgg", 18e6, 2, [(30, 530), (45, 334), (70, 84), (100, 42), (160, 10)]),
         ("PharaohEgg", 6e9, 2, [(150, 530), (250, 334), (400, 84), (650, 42), (1000, 10)])]
+# World 3 ocean eggs (2026-11-30, applied in Studio: Coral 1Qa x600-x3250, Abyss 3Qi x3000-x20000): env CORAL_P / ABYSS_P prices, W3PET_K scales every W3 multiplier
+_k = float(os.environ.get("W3PET_K", "0.5"))
+if os.environ.get("NOW3EGGS") != "1":
+    EGGS += [("CoralEgg", float(os.environ.get("CORAL_P", "1e15")), 3,
+              [(m * _k, w) for m, w in ((1200, 530), (1800, 334), (2800, 84), (4200, 42), (6500, 10))]),
+             ("AbyssEgg", float(os.environ.get("ABYSS_P", "3e18")), 3,
+              [(m * _k, w) for m, w in ((6000, 530), (10000, 334), (16000, 84), (26000, 42), (40000, 10))])]
 
 def fmt(n):
     for s, v in (("T", 1e12), ("B", 1e9), ("M", 1e6), ("K", 1e3)):

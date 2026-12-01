@@ -1048,3 +1048,48 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
   - O dono importa os 2 .glb dos ovos e os 10 pets no Studio.
   - Montar `VoxelEggs` (escala 0.32 + Highlight), `EggModels/{Base,Gold,...}`, `EggIconModels` e o terraço do World 3 (trocar Sand e Pharaoh).
   - Preencher o PetsConfig (preços, odds e multiplicadores) e rodar o `balance_sim.py`: os pets são o maior multiplicador, então o ritmo de 3h40–3h51 vai mudar.
+
+## 2026-11-30 — Pets do World 3 (oceano), formato dos pets do World 2
+- Feitos a partir das 10 folhas de referência do dono, no mesmo formato dos pets do World 2: pets chibi de blocos com contorno preto, um osso por parte e 4 tons por cor.
+- Script: `assets/pipeline/blender-cel-outline/pets_world3.py`.
+  - Funções novas para o detalhe pedido: `rbox` (bloco arredondado), `ball`, `cyl`, `diamond` (losangos concêntricos), `gem` (gema em engaste dourado), `swirl`, `curl` (tentáculo enrolado) e `sea_eyes` (olho ciano).
+  - Para rodar: `pw3.build_all()`.
+- **Coral Egg:**
+  - CoralCrab: carapaça em 3 níveis com losangos, corais, olhos em hastes e estrela-do-mar.
+  - TempleTurtle: casco com ondas, faixa dourada, emblema solar e templo nas costas.
+  - Nautilus: concha redonda com espiral em relevo, faixas e calombos.
+  - CoralAxolotl: brânquias de coral, escamas em losango e cauda de cristal.
+  - RoyalSeahorse: corpo em S, coroa, peitoral com esmeralda e crista rubi. Voa.
+- **Abyss Egg:**
+  - LunarJelly: sino em 3 níveis com lua dourada, saia luminosa e 6 tentáculos. Voa.
+  - AbyssAngler: bola com boca de presas, pontos ciano e isca luminosa.
+  - CelestialManta: asas em degradê com constelação e estrela dourada. Voa.
+  - SpectralSerpent: anel com espinhos de cristal, chevrons, faixas de âncora e leme, e crânio. Voa.
+  - KrakenKing: manto com losangos verdes, coroa com chifres, colar de placas e 8 tentáculos com ventosas.
+- Export em `assets/pets/export_world3/`:
+  - `<Pet>.fbx`, `<Pet>_Rig.luau`, `<Pet>_rig.json` e `textures/<Pet>.png`.
+  - Prévias em `assets/pets/preview/world3/` (`sheet_coral.png`, `sheet_abyss.png`).
+  - .blend em `assets/pets/world3_pets.blend`. O arquivo aberto do dono não foi salvo.
+- Os .glb antigos `assets/pets/*Pet_rig.glb` (outro estilo, de outra sessão) não são usados.
+- **Próximo:**
+  - O dono importa os 10 FBX e os 2 ovos no Studio.
+  - Depois: `_BlenderPetRig` (DATA), `BlenderPets`, roster no `_OrbitPetKit3`, PetsConfig, ovos no terraço do World 3 e `balance_sim.py`.
+
+## 2026-11-30 — Pets do oceano no Studio + balanceamento dos ovos do World 3
+- Os 10 FBX foram importados pelo dono. Fiz o rig com o `_BlenderPetRig` (DATA dos 10; erro de encaixe < 0,001 stud, todos virados para -Z) e guardei em `ServerStorage.BlenderPets`.
+- Roster do `_OrbitPetKit3`: alturas 3,3 a 4,8; Manta 3,0 e Serpente 3,7, porque são largas. Montados com `Kit.buildSome` em `OrbitTraining.PetModels`.
+- `Kit.Eggs` recebeu `CoralEgg` e `AbyssEgg` com `Voxel =` (falta importar os .glb em `VoxelEggs`).
+- **PetsConfig** (odds 53 / 33,4 / 8,4 / 4,2 / 1%):
+  - **Coral Egg**, 1Qa de Wins: Coral Crab ×600, Temple Turtle ×900, Nautilus ×1.400, Coral Axolotl ×2.100, Royal Seahorse ×3.250 (voa).
+  - **Abyss Egg**, 3Qi de Wins: Lunar Jelly ×3K (voa), Abyss Angler ×5K, Celestial Manta ×8K (voa), Spectral Serpent ×13K (voa), Kraken King ×20K (Secret).
+  - `WorldRobuxBoost[3]` 10 → **175**: os pets de Robux ficam um pouco acima dos pets de Wins do oceano (Celestial até ×21K, Chaos ×1,4K–×8,75K), como no World 2.
+- **Curva do World 3:** 0,76 → **0,80**. Placas: fase 37 = 35.9Sx, fase 54 = 476No.
+- **Simulador** (`balance_sim.py`, padrões novos; `NOW3EGGS=1` desliga os ovos):
+  - Coral comprado em ~2h17 e Abyss em ~3h00.
+  - **Zera o World 3 entre 3h38 e 3h55.** O rebirth mais longo leva 6–11 min.
+  - Com os multiplicadores cheios (×2) e Abyss a 15Qa, o World 3 caía para 3h25.
+- Backup: `ServerStorage._Backup_2026-11-30_W3EggsPets`.
+- **Pendente:**
+  - Os 2 ovos .glb ainda não foram importados. Depois: `VoxelEggs` (escala 0,32 + Highlight), `buildSome({}, {"CoralEgg","AbyssEgg"})`, `EggIconModels`, e no terraço do World 3 trocar SandEgg/PharaohEgg (x 4068 e 4080) por CoralEgg/AbyssEgg (EggId + TemplateEgg).
+  - Imagens 2D para `EGG_IMAGES` (sem elas o roll usa o ovo 3D).
+  - Teste de hatch em Play.

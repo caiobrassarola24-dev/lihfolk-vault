@@ -1,6 +1,6 @@
 """
-Sculptor B: Forelegs, Hindlegs, 3D Gold-Spiral Pauldrons & Stubby Claws
-for CrimsonDragon_Hytale V2 (R2).
+Sculptor B: Forelegs, Hindlegs, Stepped 3D Mitered Gold-Spiral Pauldrons &
+2-Tier Stepped Voxel Claws for CrimsonDragon_Hytale V2 (R3).
 
 Coordinate System (Blender):
   Front = -Y, Back = +Y, Left = +X, Right = -X, Up = +Z, Ground = Z=0.0
@@ -90,219 +90,290 @@ def _add_shield_trap(
         )
 
 
-def _add_shield_bar(
+def _add_mitered_ribbon(
     bm, uv_layer, uv_reg, origin, u_ax, v_ax, w_ax,
-    p0_uv, p1_uv, w_center, width, thickness,
-    tile="gold_trim", overhang=0.045, face_tiles=None,
+    pts_uv, width, w0, w1, closed=False, tile="gold_trim",
 ):
-    """Single clean watertight 3D extruded voxel bar (no mid-bar split seams)."""
-    u0, v0 = p0_uv
-    u1, v1 = p1_uv
-    du, dv = u1 - u0, v1 - v0
-    seg_len = math.hypot(du, dv)
-    if seg_len < 1e-5:
-        return
-    tu, tv = du / seg_len, dv / seg_len
-    nu, nv = -tv, tu
-
+    """
+    Build a watertight, cleanly mitered 3D extruded ribbon along a 2D polyline in (u, v).
+    Zero protruding beam ends, zero overlapping corner triangles!
+    """
+    n = len(pts_uv)
+    assert n >= 2
     hw = width * 0.5
-    ht = thickness * 0.5
-    w0, w1 = w_center - ht, w_center + ht
-    su0, sv0 = u0 - tu * overhang, v0 - tv * overhang
-    su1, sv1 = u1 + tu * overhang, v1 + tv * overhang
+    p3 = lambda uu, vv, ww: _shield_pt(origin, u_ax, v_ax, w_ax, uu, vv, ww)
 
-    p = lambda uu, vv, ww: _shield_pt(origin, u_ax, v_ax, w_ax, uu, vv, ww)
-    verts_8 = [
-        p(su0 - nu * hw, sv0 - nv * hw, w0),
-        p(su1 - nu * hw, sv1 - nv * hw, w0),
-        p(su1 + nu * hw, sv1 + nv * hw, w0),
-        p(su0 + nu * hw, sv0 + nv * hw, w0),
-        p(su0 - nu * hw, sv0 - nv * hw, w1),
-        p(su1 - nu * hw, sv1 - nv * hw, w1),
-        p(su1 + nu * hw, sv1 + nv * hw, w1),
-        p(su0 + nu * hw, sv0 + nv * hw, w1),
-    ]
-    _add_prism8(bm, uv_layer, uv_reg, verts_8, tile=tile, face_tiles=face_tiles)
+    def seg_normal(a, b):
+        du, dv = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(du, dv) or 1.0
+        return (-dv / ln, du / ln)
+
+    left_pts = []
+    right_pts = []
+    for i in range(n):
+        cur = pts_uv[i]
+        if closed:
+            prv = pts_uv[(i - 1) % n]
+            nxt = pts_uv[(i + 1) % n]
+            n0 = seg_normal(prv, cur)
+            n1 = seg_normal(cur, nxt)
+        else:
+            if i == 0:
+                n0 = n1 = seg_normal(cur, pts_uv[1])
+            elif i == n - 1:
+                n0 = n1 = seg_normal(pts_uv[-2], cur)
+            else:
+                n0 = seg_normal(pts_uv[i - 1], cur)
+                n1 = seg_normal(cur, pts_uv[i + 1])
+
+        mx, my = n0[0] + n1[0], n0[1] + n1[1]
+        ml = math.hypot(mx, my)
+        if ml < 1e-5:
+            mx, my = n0
+        else:
+            mx, my = mx / ml, my / ml
+        denom = max(0.45, mx * n0[0] + my * n0[1])
+        scale = min(1.85, hw / denom)
+        left_pts.append((cur[0] + mx * scale, cur[1] + my * scale))
+        right_pts.append((cur[0] - mx * scale, cur[1] - my * scale))
+
+    # Create 4 vertices per station: (r_bot, l_bot, l_top, r_top)
+    rings = []
+    for (lu, lv), (ru, rv) in zip(left_pts, right_pts):
+        rings.append([
+            bm.verts.new(p3(ru, rv, w0)),
+            bm.verts.new(p3(lu, lv, w0)),
+            bm.verts.new(p3(lu, lv, w1)),
+            bm.verts.new(p3(ru, rv, w1)),
+        ])
+
+    u0, v0, u1, v1 = uv_reg[tile]
+    du, dv = u1 - u0, v1 - v0
+
+    def set_ribbon_uv(face, v_a=0.0, v_b=1.0):
+        uvs = [
+            (u0 + du * 0.10, v0 + dv * v_a),
+            (u0 + du * 0.90, v0 + dv * v_a),
+            (u0 + du * 0.90, v0 + dv * v_b),
+            (u0 + du * 0.10, v0 + dv * v_b),
+        ]
+        for lp, uvc in zip(face.loops, uvs):
+            lp[uv_layer].uv = uvc
+
+    seg_count = n if closed else (n - 1)
+    for i in range(seg_count):
+        r0 = rings[i]
+        r1 = rings[(i + 1) % n]
+        # Top (outer gold face: bronze edge at v=0 & v=1, bright gold center at v=0.5)
+        ft = bm.faces.new([r0[3], r1[3], r1[2], r0[2]])
+        ft.smooth = False
+        set_ribbon_uv(ft, 0.04, 0.96)
+        # Bottom (inner face)
+        fb = bm.faces.new([r0[1], r1[1], r1[0], r0[0]])
+        fb.smooth = False
+        set_ribbon_uv(fb, 0.04, 0.96)
+        # Outer bevel sides (bronze shaded)
+        fl = bm.faces.new([r0[2], r1[2], r1[1], r0[1]])
+        fl.smooth = False
+        set_ribbon_uv(fl, 0.02, 0.24)
+        fr = bm.faces.new([r0[0], r1[0], r1[3], r0[3]])
+        fr.smooth = False
+        set_ribbon_uv(fr, 0.02, 0.24)
+
+    if not closed:
+        fc0 = bm.faces.new([rings[0][0], rings[0][3], rings[0][2], rings[0][1]])
+        fc0.smooth = False
+        set_ribbon_uv(fc0, 0.02, 0.30)
+        fcn = bm.faces.new([rings[-1][1], rings[-1][2], rings[-1][3], rings[-1][0]])
+        fcn.smooth = False
+        set_ribbon_uv(fcn, 0.02, 0.30)
 
 
 def _add_pauldron(bm, uv, uv_reg, s):
     """
-    Build deep, stepped 3D gold-trimmed royal-purple shoulder pauldron (Close-up 3).
-    Offset cleanly outside the shoulder joint so zero crimson blocks clip its border,
-    with symmetrical clean swirling spirals and zero orange horizontal seam.
+    Build curved 3-tier stepped dark-purple pauldron wrapped snugly against shoulder,
+    with cleanly mitered burnished metallic gold outer frame & curved inner scroll runes.
     """
-    origin = Vector((s * 2.58, -2.74, 3.72))
-    rot = Euler((0.0, s * math.radians(-32.0), s * math.radians(-10.0)), "XYZ").to_matrix()
+    origin = Vector((s * 2.08, -2.68, 3.74))
+    rot = Euler((math.radians(-6.0), s * math.radians(-48.0), s * math.radians(-14.0)), "XYZ").to_matrix()
     u_ax = rot @ Vector((0.0, 1.0, 0.0))   # -u = front (-Y), +u = back (+Y)
     v_ax = rot @ Vector((0.0, 0.0, 1.0))   # +v = up (+Z)
     w_ax = rot @ Vector((s,   0.0, 0.0))   # +w = outward normal
 
-    # 1. Deep stepped dark-purple backing shell & wrap flanges
+    # 1. Tier 1: Curved stepped dark-purple lower backing shell wrapping shoulder
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.42, v1=0.68, u0_a=-0.88, u0_b=0.84, u1_a=-0.42, u1_b=0.38,
-        w0=-0.52, w1=-0.20,
+        v0=-0.42, v1=0.66, u0_a=-0.84, u0_b=0.82, u1_a=-0.38, u1_b=0.36,
+        w0=-0.42, w1=-0.16,
         tile="obsidian_purple",
-        face_tiles={"inner": "crimson_plain", "bottom": "obsidian_purple"},
+        face_tiles={"inner": "crimson_plain"},
     )
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.58, v1=-0.18, u0_a=-0.92, u0_b=-0.20, u1_a=-0.92, u1_b=-0.18,
-        w0=-0.38, w1=-0.16,
+        v0=-0.52, v1=-0.16, u0_a=-0.88, u0_b=-0.18, u1_a=-0.88, u1_b=-0.16,
+        w0=-0.32, w1=-0.14,
         tile="obsidian_purple",
     )
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.54, v1=-0.16, u0_a=0.18, u0_b=0.90, u1_a=0.16, u1_b=0.88,
-        w0=-0.38, w1=-0.16,
+        v0=-0.48, v1=-0.16, u0_a=0.16, u0_b=0.86, u1_a=0.14, u1_b=0.84,
+        w0=-0.32, w1=-0.14,
         tile="obsidian_purple",
     )
 
-    # 2. Main Solid Recessed Royal-Purple Shield Backplate (completely unbroken behind gold!)
+    # 2. Tier 2: Main recessed royal-purple shield plate
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.20, v1=0.77, u0_a=-0.95, u0_b=0.91, u1_a=-0.36, u1_b=0.34,
-        w0=-0.24, w1=0.05,
+        v0=-0.20, v1=0.73, u0_a=-0.90, u0_b=0.88, u1_a=-0.32, u1_b=0.30,
+        w0=-0.18, w1=0.04,
         tile="obsidian_purple",
         face_tiles={"outer": "pauldron_rune", "top": "gold_trim"},
     )
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.38, v1=-0.18, u0_a=-0.92, u0_b=0.88, u1_a=-0.95, u1_b=0.91,
-        w0=-0.24, w1=0.04,
+        v0=-0.46, v1=-0.16, u0_a=-0.86, u0_b=-0.18, u1_a=-0.90, u1_b=-0.16,
+        w0=-0.18, w1=0.04,
         tile="obsidian_purple",
         face_tiles={"outer": "pauldron_rune"},
     )
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.54, v1=-0.16, u0_a=-0.91, u0_b=-0.20, u1_a=-0.94, u1_b=-0.18,
-        w0=-0.24, w1=0.05,
+        v0=-0.44, v1=-0.16, u0_a=0.18, u0_b=0.84, u1_a=0.16, u1_b=0.88,
+        w0=-0.18, w1=0.04,
         tile="obsidian_purple",
         face_tiles={"outer": "pauldron_rune"},
     )
     _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        v0=-0.48, v1=-0.16, u0_a=0.20, u0_b=0.87, u1_a=0.18, u1_b=0.90,
-        w0=-0.24, w1=0.05,
+        v0=-0.28, v1=-0.14, u0_a=-0.24, u0_b=0.24, u1_a=-0.28, u1_b=0.28,
+        w0=-0.18, w1=0.03,
         tile="obsidian_purple",
         face_tiles={"outer": "pauldron_rune"},
     )
 
-    # 3. Clean 3D Extruded Metallic Gold Outer Rim (uniform thickness, clean miters)
-    outer_frame = [
-        ((-0.34,  0.76), ( 0.32,  0.76), 0.140),  # Top crest
-        ((-0.34,  0.76), (-0.91, -0.14), 0.140),  # Front upper slope
-        ((-0.91, -0.14), (-0.88, -0.52), 0.135),  # Front wing end
-        ((-0.88, -0.52), (-0.22, -0.36), 0.130),  # Front bottom rim
-        ((-0.22, -0.36), (-0.18, -0.22), 0.120),  # Center arch front step
-        ((-0.18, -0.22), ( 0.18, -0.22), 0.120),  # Center arch bridge (lowered for clean negative space!)
-        (( 0.18, -0.22), ( 0.22, -0.34), 0.120),  # Center arch rear step
-        (( 0.22, -0.34), ( 0.85, -0.46), 0.130),  # Rear bottom rim
-        (( 0.85, -0.46), ( 0.88, -0.08), 0.135),  # Rear wing end
-        (( 0.88, -0.08), ( 0.32,  0.76), 0.140),  # Rear upper slope
-    ]
-    for p0, p1, bw in outer_frame:
-        _add_shield_bar(
-            bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-            p0, p1, w_center=0.125, width=bw, thickness=0.16,
-            tile="gold_trim", overhang=0.052,
-        )
-
-    # Top gold crown cap
-    _add_shield_bar(
+    # 3. Tier 3: Raised central stepped plum-purple dome inside upper shield bay
+    _add_shield_trap(
         bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-        (-0.35, 0.78), (0.33, 0.78),
-        w_center=0.10, width=0.15, thickness=0.22,
-        tile="gold_trim", overhang=0.048,
+        v0=0.02, v1=0.48, u0_a=-0.42, u0_b=0.40, u1_a=-0.18, u1_b=0.16,
+        w0=0.02, w1=0.09,
+        tile="obsidian_purple",
+        face_tiles={"outer": "pauldron_rune"},
     )
 
-    # 4. Symmetrical, Spacious 3D Gold Inner Spirals (generous dark-purple negative space!)
-    spiral_bars = [
-        # Front wing floating symmetrical C-spiral (cleanly separated from center arch!)
-        ((-0.44, -0.06), (-0.70, -0.10), 0.088),
-        ((-0.70, -0.10), (-0.70, -0.30), 0.088),
-        ((-0.70, -0.30), (-0.48, -0.28), 0.088),
-        ((-0.48, -0.28), (-0.48, -0.18), 0.084),
-        # Rear wing floating symmetrical C-spiral
-        (( 0.44, -0.06), ( 0.68, -0.10), 0.088),
-        (( 0.68, -0.10), ( 0.68, -0.28), 0.088),
-        (( 0.68, -0.28), ( 0.48, -0.26), 0.088),
-        (( 0.48, -0.26), ( 0.48, -0.16), 0.084),
-        # Upper nested symmetrical chevron arch + inward scroll hooks
-        ((-0.38,  0.18), (-0.13,  0.52), 0.095),
-        ((-0.13,  0.52), ( 0.13,  0.52), 0.095),
-        (( 0.13,  0.52), ( 0.38,  0.18), 0.095),
-        ((-0.38,  0.18), (-0.21,  0.18), 0.090),
-        ((-0.21,  0.18), (-0.21,  0.29), 0.085),
-        (( 0.38,  0.18), ( 0.21,  0.18), 0.090),
-        (( 0.21,  0.18), ( 0.21,  0.29), 0.085),
+    # 4. Cleanly Mitered 3D Metallic Gold Outer Frame (ZERO protruding bar ends!)
+    outer_loop = [
+        (-0.28,  0.71),
+        ( 0.26,  0.71),
+        ( 0.58,  0.34),
+        ( 0.84, -0.08),
+        ( 0.81, -0.43),
+        ( 0.24, -0.32),
+        ( 0.16, -0.17),
+        (-0.16, -0.17),
+        (-0.24, -0.34),
+        (-0.84, -0.46),
+        (-0.86, -0.10),
+        (-0.58,  0.34),
     ]
-    for p0, p1, bw in spiral_bars:
-        _add_shield_bar(
-            bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
-            p0, p1, w_center=0.115, width=bw, thickness=0.12,
-            tile="gold_trim", overhang=0.036,
-        )
+    _add_mitered_ribbon(
+        bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
+        outer_loop, width=0.135, w0=0.03, w1=0.185, closed=True, tile="gold_trim",
+    )
+
+    # 5. Curved Upper Scroll Arch + Central Diamond Emblem + Symmetric Open Bottom C-Spirals
+    upper_arch = [
+        (-0.20,  0.24),
+        (-0.20,  0.14),
+        (-0.36,  0.14),
+        (-0.38,  0.26),
+        (-0.22,  0.46),
+        ( 0.00,  0.53),
+        ( 0.22,  0.46),
+        ( 0.38,  0.26),
+        ( 0.36,  0.14),
+        ( 0.20,  0.14),
+        ( 0.20,  0.24),
+    ]
+    _add_mitered_ribbon(
+        bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
+        upper_arch, width=0.092, w0=0.06, w1=0.165, closed=False, tile="gold_trim",
+    )
+    # Central small gold diamond rune stud inside upper arch
+    _add_mitered_ribbon(
+        bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
+        [(0.0, 0.36), (0.09, 0.28), (0.0, 0.20), (-0.09, 0.28)],
+        width=0.055, w0=0.06, w1=0.160, closed=True, tile="gold_trim",
+    )
+    # Front bottom open curled spiral
+    _add_mitered_ribbon(
+        bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
+        [(-0.42, -0.03), (-0.66, -0.08), (-0.66, -0.29), (-0.48, -0.27), (-0.48, -0.17)],
+        width=0.084, w0=0.03, w1=0.155, closed=False, tile="gold_trim",
+    )
+    # Rear bottom open curled spiral
+    _add_mitered_ribbon(
+        bm, uv, uv_reg, origin, u_ax, v_ax, w_ax,
+        [(0.42, -0.03), (0.64, -0.07), (0.64, -0.26), (0.47, -0.24), (0.47, -0.15)],
+        width=0.084, w0=0.03, w1=0.155, closed=False, tile="gold_trim",
+    )
 
 
-def _add_paw_toes(bm, uv, uv_reg, s, paw_x_abs, knuckle_y, toe_specs):
+def _add_paw_toes(bm, uv, uv_reg, s, paw_x_abs, knuckle_y, toe_specs, yaw_deg=-8.0):
     """
-    Build 3 wide crimson-scaled toe caps, compact dark-purple knuckle trim,
-    wide dark separation channels, and 3 stubby blunt cream wedge claws seated at Z=0.0.
+    Build 3 cleanly spaced toes per foot with:
+      - symmetrical stepped dark royal-purple armored knuckle sockets (NO harsh black blocks!)
+      - layered crimson toe scale bridges tucked cleanly inside paw width (NO outer ankle slab!)
+      - 2-tier stepped toasted-ivory claws seated flat at Z=0.0, splayed subtly outward.
     """
-    # Deep clean dark separation channels between toes extending cleanly back to foot pad
-    mid_offsets = [
-        (toe_specs[0][0] + toe_specs[1][0]) * 0.5,
-        (toe_specs[1][0] + toe_specs[2][0]) * 0.5,
-    ]
-    for m_dx in mid_offsets:
-        vk.add_px_box(
-            bm, uv, uv_reg,
-            center=(s * (paw_x_abs + m_dx), knuckle_y + 0.08, 0.24),
-            size=(0.20, 0.62, 0.48),
-            tile="mouth_dark",
-        )
+    yaw = s * math.radians(yaw_deg)
+    c_y, s_y = math.cos(yaw), math.sin(yaw)
 
     for dx, cl_w, cl_len, cl_h, y_off in toe_specs:
-        tx = s * (paw_x_abs + dx)
-        knuckle_front_y = knuckle_y + y_off - 0.12
-        claw_y_base = knuckle_front_y + 0.08
+        # Rotate toe center slightly outward around paw center
+        rx = dx * c_y - y_off * s_y
+        ry = dx * s_y + y_off * c_y
+        tx = s * paw_x_abs + rx
+        ty_kn = knuckle_y + ry
 
-        # Wide, chunky crimson-scaled upper toe cap stepping cleanly forward
+        # Stepped crimson upper toe scale bridge (flush within knuckle collar, zero overhang!)
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(tx, knuckle_y + 0.22 + y_off, 0.44),
-            size=(cl_w + 0.08, 0.58, 0.40),
-            rot_euler=(math.radians(14), 0.0, 0.0),
+            center=(tx, ty_kn + 0.24, 0.44),
+            size=(cl_w - 0.02, 0.48, 0.34),
+            rot_euler=(math.radians(12), 0.0, yaw),
             tile="crimson_magma",
             face_tiles={"left": "crimson_plain", "right": "crimson_plain"},
         )
-        # Compact dark royal-purple knuckle trim collar seated strictly at Z=0.0 (never negative!)
-        kn_h = cl_h + 0.06
+        # Symmetrical stepped dark royal-purple armored knuckle socket collar seated at Z=0.0
+        kn_h = cl_h + 0.07
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(tx, knuckle_y + 0.02 + y_off, kn_h * 0.50),
+            center=(tx, ty_kn + 0.02, kn_h * 0.50),
             size=(cl_w + 0.05, 0.28, kn_h),
+            rot_euler=(0.0, 0.0, yaw),
             tile="obsidian_purple",
             face_tiles={"top": "spine_purple"},
         )
-        # Short, thick, blunt cream wedge claw planted flat at Z=0.0
+        # 2-tier stepped toasted-ivory claw planted flat at Z=0.0
+        claw_base_x = tx + s_y * 0.04
+        claw_base_y = ty_kn - c_y * 0.04
         vk.add_stepped_claw(
             bm, uv, uv_reg,
-            x=tx,
-            y_base=claw_y_base,
+            x=claw_base_x,
+            y_base=claw_base_y,
             width=cl_w,
             length=cl_len,
             height=cl_h,
             tile="claw_cream",
+            yaw_rad=yaw,
         )
 
 
 # ------------------------------------------------------------------
-# 1. FORELEGS (Thick Muscular Limbs + Clean Pauldrons + Wide Toes)
+# 1. FORELEGS (Tucked Shoulders, Muscular Limbs, Splayed Toes)
 # ------------------------------------------------------------------
 def build_foreleg(side, mat, uv_reg):
-    """Build left (+1) or right (-1) muscular foreleg with 3D gold-spiral pauldron."""
+    """Build left (+1) or right (-1) muscular foreleg with wrapped mitered pauldron."""
     bm, uv = vk.make_bm()
     s = float(side)
     spec = vk.SPEC["foreleg"]
@@ -317,151 +388,151 @@ def build_foreleg(side, mat, uv_reg):
     outer_limb = "left" if s > 0 else "right"
     inner_limb = "right" if s > 0 else "left"
 
-    # --- 3D STEPPED GOLD-TRIMMED PAULDRON (cleanly outside shoulder joint!) ---
+    # --- WRAPPED 3-TIER STEPPED GOLD-SPIRAL PAULDRON ---
     _add_pauldron(bm, uv, uv_reg, s)
 
-    # --- SHOULDER SOCKET & BEEFY UPPER ARM (tucked cleanly inside pauldron!) ---
+    # --- SHOULDER SOCKET & TUCKED UPPER ARM (sh -> elb, tucked cleanly inside pauldron) ---
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.72, -2.56, 2.98),
-        size=(0.98, 1.28, 1.32),
+        center=(s * 1.50, -2.66, 3.12),
+        size=(0.76, 1.06, 1.12),
         tile="crimson_magma",
         face_tiles={"top": "obsidian_purple", inner_box: "crimson_plain"},
     )
     vk.add_px_limb(
         bm, uv, uv_reg,
-        p_sh, p_elb, 1.06, 1.14, 1.20, 1.26,
-        tile="crimson_magma",
+        p_sh, p_elb, 0.90, 1.02, 1.04, 1.12,
+        tile="crimson_magma_b",
         face_tiles={"back": "obsidian_purple", inner_limb: "crimson_plain"},
         extend_a=0.02, extend_b=0.14,
     )
-    # Bicep armor kept strictly below pauldron lower edge (Z <= 2.95, X <= 2.48)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.18, -2.66, 2.52),
-        size=(0.82, 0.96, 0.78),
+        center=(s * 1.82, -2.64, 2.66),
+        size=(0.68, 0.84, 0.72),
         rot_euler=(math.radians(14), s * math.radians(-4), 0.0),
-        tile="crimson_magma_b",
+        tile="crimson_magma_c",
         face_opts={outer_box: {"flip_u": (s < 0)}},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.44, -2.58, 2.14),
-        size=(0.98, 1.02, 0.72),
+        center=(s * 1.98, -2.52, 2.26),
+        size=(0.82, 0.92, 0.66),
         rot_euler=(math.radians(14), s * math.radians(-4), 0.0),
         tile="crimson_magma",
     )
 
-    # --- ELBOW SPUR & BEEFY FOREARM GAUNTLET (elb -> wr) ---
+    # --- ELBOW SPUR & FORWARD-ANGLED FOREARM GAUNTLET (elb -> wr) ---
     vk.add_px_limb(
         bm, uv, uv_reg,
-        p_elb, p_wr, 1.16, 1.18, 1.14, 1.12,
-        tile="crimson_magma_b",
+        p_elb, p_wr, 1.04, 1.08, 1.04, 1.06,
+        tile="crimson_magma_d",
         face_tiles={"front": "crimson_magma", "back": "obsidian_purple", outer_limb: "crimson_magma"},
         extend_a=0.14, extend_b=0.06,
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.52, -1.96, 2.04),
-        size=(1.04, 0.72, 0.76),
+        center=(s * 2.08, -1.96, 2.18),
+        size=(0.90, 0.68, 0.70),
         rot_euler=(math.radians(22), 0.0, 0.0),
         tile="obsidian_purple",
         face_tiles={"top": "spine_purple", "back": "spine_purple"},
     )
     vk.add_dorsal_spike(
         bm, uv, uv_reg,
-        base_pos=(s * 2.52, -1.80, 2.20),
+        base_pos=(s * 2.08, -1.82, 2.34),
         dir_vec=(0.0, 0.72, 0.69),
-        width=0.56, depth=0.56, height=0.66,
+        width=0.50, depth=0.50, height=0.62,
         tile="spine_purple",
     )
-    # 3 Shingled dark-purple forearm bracer plates across front & sides
+    # 3 Flush shingled dark-purple forearm bracer plates (tucked neatly inside leg silhouette!)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.52, -2.54, 1.84),
-        size=(1.32, 1.00, 0.60),
+        center=(s * 2.10, -2.56, 1.92),
+        size=(1.08, 0.92, 0.56),
         rot_euler=(math.radians(24), 0.0, 0.0),
         tile="obsidian_purple",
     )
     for dx_f, dz_f, w_f, d_f, h_f, ry_f, rz_f in [
-        (-0.36, 0.00, 0.46, 0.60, 0.88, -8.0, -8.0),
-        ( 0.00, 0.10, 0.52, 0.66, 0.98,  0.0,  0.0),
-        ( 0.38, -0.02, 0.46, 0.62, 0.86, 10.0, 10.0),
+        (-0.28, 0.00, 0.40, 0.54, 0.82, -6.0, -6.0),
+        ( 0.00, 0.08, 0.44, 0.60, 0.90,  0.0,  0.0),
+        ( 0.28, -0.02, 0.40, 0.56, 0.80, 8.0,  8.0),
     ]:
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * (2.52 + dx_f), -2.86, 1.78 + dz_f),
+            center=(s * (2.10 + dx_f), -2.86, 1.86 + dz_f),
             size=(w_f, d_f, h_f),
             rot_euler=(math.radians(24), s * math.radians(ry_f), s * math.radians(rz_f)),
             tile="obsidian_purple",
             face_tiles={"top": "spine_purple", "front": "spine_purple"},
         )
 
-    # --- LOWER FOREARM MAGMA PLATES & WRIST CUFF ---
+    # --- LOWER FOREARM MAGMA PLATES & CLEAN WRIST CUFF (flush, zero poking side edges!) ---
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.52, -2.92, 1.24),
-        size=(1.22, 1.02, 0.78),
-        rot_euler=(math.radians(28), 0.0, 0.0),
-        tile="crimson_magma",
+        center=(s * 2.16, -2.96, 1.28),
+        size=(1.06, 0.90, 0.72),
+        rot_euler=(math.radians(16), 0.0, 0.0),
+        tile="crimson_magma_e",
         face_tiles={"back": "obsidian_purple", outer_box: "crimson_magma_b"},
-        face_opts={"front": {"flip_u": (s < 0)}},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.52, -2.98, 0.88),
-        size=(1.28, 0.94, 0.62),
-        rot_euler=(math.radians(22), 0.0, 0.0),
-        tile="crimson_magma_b",
-        face_tiles={"back": "obsidian_purple", "front": "crimson_magma"},
+        center=(s * 2.22, -3.06, 0.88),
+        size=(1.12, 0.84, 0.54),
+        rot_euler=(math.radians(10), 0.0, 0.0),
+        tile="crimson_magma",
+        face_tiles={"back": "obsidian_purple", "front": "crimson_magma_f"},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.52, -2.56, 0.84),
-        size=(1.24, 0.56, 0.52),
+        center=(s * 2.22, -2.68, 0.82),
+        size=(1.12, 0.52, 0.48),
         tile="obsidian_purple",
     )
 
-    # --- BROAD INTEGRATED FORE PAW & STUBBY BLUNT CLAWS PLANTED AT Z=0.0 ---
+    # --- CLEAN INTEGRATED FORE PAW & SPACED 2-TIER CLAWS AT Z=0.0 ---
+    yaw_fore = s * math.radians(-8.0)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, -3.02, 0.35),
-        size=(1.46, 1.12, 0.70),
+        center=(p_paw.x, -3.16, 0.32),
+        size=(1.44, 1.04, 0.64),
+        rot_euler=(0.0, 0.0, yaw_fore),
         tile="crimson_magma",
         face_tiles={"bottom": "crimson_magma", "back": "obsidian_purple", outer_box: "crimson_magma_b"},
     )
-    # Integrated chunky rear heel / ankle block (NO thin flat side wafers!)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, -2.44, 0.26),
-        size=(1.42, 0.44, 0.52),
+        center=(p_paw.x - math.sin(yaw_fore) * 0.52, -2.62, 0.25),
+        size=(1.38, 0.42, 0.50),
+        rot_euler=(0.0, 0.0, yaw_fore),
         tile="obsidian_purple",
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, -3.20, 0.66),
-        size=(1.38, 0.82, 0.42),
-        rot_euler=(math.radians(16), 0.0, 0.0),
-        tile="crimson_magma_b",
+        center=(p_paw.x + math.sin(yaw_fore) * 0.12, -3.28, 0.56),
+        size=(1.18, 0.64, 0.34),
+        rot_euler=(math.radians(12), 0.0, yaw_fore),
+        tile="crimson_magma_c",
         face_tiles={"front": "crimson_magma"},
     )
 
     fore_toes = [
-        (-0.52, 0.42, 0.66, 0.48,  0.04),
-        ( 0.00, 0.46, 0.74, 0.54, -0.04),
-        ( 0.52, 0.42, 0.66, 0.48,  0.04),
+        (-0.56, 0.38, 0.68, 0.48,  0.04),
+        ( 0.00, 0.42, 0.76, 0.54, -0.04),
+        ( 0.56, 0.38, 0.68, 0.48,  0.04),
     ]
-    _add_paw_toes(bm, uv, uv_reg, s, spec["paw"][0], knuckle_y=-3.68, toe_specs=fore_toes)
+    _add_paw_toes(bm, uv, uv_reg, s, spec["paw"][0], knuckle_y=-3.76, toe_specs=fore_toes, yaw_deg=-8.0)
 
     tag = "foreleg_L" if side > 0 else "foreleg_R"
     return [vk.finish_bm(f"CrimsonDragon_{tag}", bm, mat)]
 
 
 # ------------------------------------------------------------------
-# 2. HINDLEGS (Beefy Thighs/Ankles + Crimson Thigh Tops + Blunt Claws)
+# 2. HINDLEGS (Muscular Back-Angled Thighs, Forward Shins, Splayed Paws)
 # ------------------------------------------------------------------
 def build_hindleg(side, mat, uv_reg):
-    """Build left (+1) or right (-1) chunky digitigrade hindleg cleanly flanking belly."""
+    """Build left (+1) or right (-1) thick muscular digitigrade hindleg."""
     bm, uv = vk.make_bm()
     s = float(side)
     spec = vk.SPEC["hindleg"]
@@ -475,43 +546,43 @@ def build_hindleg(side, mat, uv_reg):
     outer_box = "right" if s > 0 else "left"
     outer_limb = "left" if s > 0 else "right"
 
-    # --- HIP SOCKET & BEEFY CRIMSON-SCALED THIGH (hip -> knee) ---
+    # --- HIP SOCKET & MUSCULAR BACK-ANGLED THIGH HAUNCH (hip -> knee) ---
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.46, 1.25, 2.48),
-        size=(1.08, 1.56, 1.36),
+        center=(s * 1.44, 1.20, 2.66),
+        size=(1.10, 1.48, 1.28),
         tile="crimson_magma",
-        face_tiles={"top": "crimson_plain", "back": "crimson_magma"},
+        face_tiles={"top": "crimson_plain", "back": "crimson_magma_d"},
     )
-    # Muscular crimson-scaled upper thigh crest (restores crimson thigh tops in Top & Back views!)
+    # Sculpted muscular upper thigh mass sweeping outward/backward
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.88, 1.24, 3.00),
-        size=(1.04, 1.38, 0.56),
-        rot_euler=(math.radians(-6), s * math.radians(-8), 0.0),
+        center=(s * 1.88, 1.26, 2.98),
+        size=(1.04, 1.46, 0.74),
+        rot_euler=(math.radians(-12), s * math.radians(-10), 0.0),
         tile="crimson_magma_b",
         face_tiles={"top": "crimson_plain"},
     )
     vk.add_px_limb(
         bm, uv, uv_reg,
-        p_hip, p_knee, 1.28, 1.48, 1.16, 1.28,
+        p_hip, p_knee, 1.22, 1.54, 1.12, 1.32,
         tile="crimson_magma",
-        face_tiles={"back": "crimson_plain", outer_limb: "crimson_magma_b"},
-        extend_a=0.12, extend_b=0.12,
+        face_tiles={"back": "crimson_plain", outer_limb: "crimson_magma_e"},
+        extend_a=0.14, extend_b=0.14,
     )
+    # Rounded muscular outer thigh haunch (replaces flat vertical rectangular thigh board!)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 2.02, 0.96, 2.34),
-        size=(0.78, 1.32, 1.16),
-        rot_euler=(math.radians(-24), s * math.radians(-6), 0.0),
-        tile="crimson_magma",
+        center=(s * 2.04, 0.96, 2.40),
+        size=(0.96, 1.38, 1.08),
+        rot_euler=(math.radians(-26), s * math.radians(-8), s * math.radians(-6)),
+        tile="crimson_magma_c",
         face_tiles={"top": "crimson_plain", outer_box: "crimson_magma"},
-        face_opts={outer_box: {"flip_u": (s < 0)}},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.98, 0.78, 1.94),
-        size=(0.84, 0.94, 0.66),
+        center=(s * 2.04, 0.72, 1.96),
+        size=(0.94, 1.02, 0.70),
         rot_euler=(math.radians(-20), 0.0, 0.0),
         tile="crimson_magma_b",
     )
@@ -519,95 +590,99 @@ def build_hindleg(side, mat, uv_reg):
     # --- DARK ROYAL-PURPLE KNEE GUARD ---
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.92, 0.36, 1.68),
-        size=(1.22, 0.82, 0.84),
+        center=(s * 2.00, 0.28, 1.82),
+        size=(1.16, 0.80, 0.80),
         rot_euler=(math.radians(-16), 0.0, 0.0),
         tile="obsidian_purple",
         face_tiles={"top": "spine_purple", "front": "spine_purple"},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.92, 0.20, 1.90),
-        size=(0.82, 0.48, 0.46),
+        center=(s * 2.00, 0.14, 2.02),
+        size=(0.78, 0.48, 0.44),
         rot_euler=(math.radians(-28), 0.0, 0.0),
         tile="spine_purple",
     )
 
-    # --- BEEFY DIGITIGRADE SHIN (knee -> hock) & HOCK SPUR ---
+    # --- THICK FORWARD-ANGLED SHIN (knee -> hock) & HOCK SPUR ---
     vk.add_px_limb(
         bm, uv, uv_reg,
-        p_knee, p_hock, 1.10, 1.18, 1.02, 1.08,
-        tile="crimson_magma_b",
+        p_knee, p_hock, 1.12, 1.24, 1.06, 1.14,
+        tile="crimson_magma_f",
         face_tiles={"front": "crimson_magma", "back": "obsidian_purple"},
-        extend_a=0.08, extend_b=0.10,
+        extend_a=0.10, extend_b=0.12,
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.90, 1.24, 1.34),
-        size=(0.94, 0.92, 0.68),
-        rot_euler=(math.radians(26), 0.0, 0.0),
+        center=(s * 2.04, 1.22, 1.40),
+        size=(0.98, 0.96, 0.72),
+        rot_euler=(math.radians(28), 0.0, 0.0),
         tile="crimson_magma",
         face_tiles={"back": "obsidian_purple"},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.88, 2.00, 1.02),
-        size=(1.12, 0.72, 0.68),
+        center=(s * 2.08, 1.96, 1.06),
+        size=(1.08, 0.74, 0.68),
         rot_euler=(math.radians(12), 0.0, 0.0),
         tile="obsidian_purple",
         face_tiles={"top": "spine_purple", "back": "spine_purple"},
     )
     vk.add_dorsal_spike(
         bm, uv, uv_reg,
-        base_pos=(s * 1.88, 2.22, 1.10),
+        base_pos=(s * 2.08, 2.18, 1.14),
         dir_vec=(0.0, 0.82, 0.57),
-        width=0.52, depth=0.54, height=0.62,
+        width=0.50, depth=0.52, height=0.60,
         tile="spine_purple",
     )
 
-    # --- THICK ANKLE CUFF (hock -> ank) & BROAD INTEGRATED HIND PAW AT Z=0.0 ---
+    # --- THICK ANKLE CUFF (hock -> ank) & SPLAYED HIND PAW AT Z=0.0 ---
     vk.add_px_limb(
         bm, uv, uv_reg,
-        p_hock, p_ank, 1.06, 1.06, 1.14, 1.10,
-        tile="crimson_magma",
+        p_hock, p_ank, 1.04, 1.08, 1.12, 1.10,
+        tile="crimson_magma_d",
         face_tiles={"back": "obsidian_purple"},
         extend_a=0.10, extend_b=0.10,
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(s * 1.86, 1.66, 0.66),
-        size=(1.22, 0.74, 0.48),
+        center=(s * 2.08, 1.62, 0.66),
+        size=(1.16, 0.70, 0.46),
         rot_euler=(math.radians(-12), 0.0, 0.0),
         tile="obsidian_purple",
     )
+
+    yaw_hind = s * math.radians(-10.0)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, 1.44, 0.33),
-        size=(1.36, 1.06, 0.66),
+        center=(p_paw.x, 1.38, 0.31),
+        size=(1.36, 1.00, 0.62),
+        rot_euler=(0.0, 0.0, yaw_hind),
         tile="crimson_magma",
         face_tiles={"bottom": "crimson_magma", "back": "obsidian_purple", outer_box: "crimson_magma_b"},
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, 1.94, 0.25),
-        size=(1.32, 0.44, 0.50),
+        center=(p_paw.x - math.sin(yaw_hind) * 0.50, 1.88, 0.24),
+        size=(1.30, 0.42, 0.48),
+        rot_euler=(0.0, 0.0, yaw_hind),
         tile="obsidian_purple",
     )
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(p_paw.x, 1.24, 0.64),
-        size=(1.28, 0.78, 0.38),
-        rot_euler=(math.radians(16), 0.0, 0.0),
-        tile="crimson_magma_b",
+        center=(p_paw.x + math.sin(yaw_hind) * 0.14, 1.22, 0.60),
+        size=(1.24, 0.70, 0.36),
+        rot_euler=(math.radians(16), 0.0, yaw_hind),
+        tile="crimson_magma_e",
         face_tiles={"front": "crimson_magma"},
     )
 
     hind_toes = [
-        (-0.48, 0.40, 0.60, 0.46,  0.04),
-        ( 0.00, 0.44, 0.68, 0.50, -0.04),
-        ( 0.48, 0.40, 0.60, 0.46,  0.04),
+        (-0.50, 0.36, 0.62, 0.45,  0.04),
+        ( 0.00, 0.40, 0.70, 0.50, -0.04),
+        ( 0.50, 0.36, 0.62, 0.45,  0.04),
     ]
-    _add_paw_toes(bm, uv, uv_reg, s, spec["paw"][0], knuckle_y=0.78, toe_specs=hind_toes)
+    _add_paw_toes(bm, uv, uv_reg, s, spec["paw"][0], knuckle_y=0.78, toe_specs=hind_toes, yaw_deg=-10.0)
 
     tag = "hindleg_L" if side > 0 else "hindleg_R"
     return [vk.finish_bm(f"CrimsonDragon_{tag}", bm, mat)]

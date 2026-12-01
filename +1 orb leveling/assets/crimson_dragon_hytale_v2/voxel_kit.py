@@ -1,6 +1,6 @@
 """
 Shared Coordinate Specification (SPEC) & Watertight Blockbench Voxel Geometry Kit
-for CrimsonDragon_Hytale V2 (R2 Calibrated Match to Reference Turnaround Sheet).
+for CrimsonDragon_Hytale V2 (R3 Calibrated Polish to Reference Turnaround Sheet).
 
 Coordinate System (Blender):
   Front = -Y, Back = +Y, Left = +X, Right = -X, Up = +Z, Ground = Z=0.0
@@ -21,75 +21,75 @@ REF_DIR  = os.path.join(V2_DIR, "ref_crops")
 BOSSES_DIR = r"C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\LihFolk Vault V2\+1 orb leveling\assets\bosses"
 REF_IMG  = r"C:\Users\caiom\.gemini\antigravity\brain\b2bb9719-2570-48fa-8c2d-27be959501ca\.user_uploaded\media_1796075686762_aa3f488b.jpg"
 
-# Calibrated R2 reference proportions (ground Z=0.0, height ~8.2 studs)
+# Calibrated R3 proportions (ground Z=0.0, elevated S-neck, broad bat-wings, low S-tail)
 SPEC = {
     "bones": {
         "root":      (None,     (0.0,  0.00, 0.00), (0.0,  0.00, 1.40)),
-        "torso":     ("root",   (0.0, -0.70, 2.55), (0.0, -3.30, 2.85)),
-        "neck":      ("torso",  (0.0, -2.80, 3.45), (0.0, -4.55, 4.95)),
-        "head":      ("neck",   (0.0, -4.55, 4.95), (0.0, -6.95, 5.15)),
-        "jaw":       ("head",   (0.0, -4.75, 4.44), (0.0, -6.75, 4.02)),
-        "wing_L":    ("torso",  ( 1.10, -1.05, 4.15), ( 3.65, -1.25, 7.95)),
-        "wing_R":    ("torso",  (-1.10, -1.05, 4.15), (-3.65, -1.25, 7.95)),
-        "foreleg_L": ("torso",  ( 2.15, -2.75, 3.40), ( 2.52, -3.05, 0.10)),
-        "foreleg_R": ("torso",  (-2.15, -2.75, 3.40), (-2.52, -3.05, 0.10)),
-        "hindleg_L": ("torso",  ( 1.85,  1.25, 2.75), ( 1.85,  1.40, 0.10)),
-        "hindleg_R": ("torso",  (-1.85,  1.25, 2.75), (-1.85,  1.40, 0.10)),
-        "tail_1":    ("torso",  (0.0,  1.85, 2.35), (0.0,  4.45, 1.38)),
-        "tail_2":    ("tail_1", (0.0,  4.45, 1.38), (0.0,  7.05, 1.28)),
-        "tail_3":    ("tail_2", (0.0,  7.05, 1.28), (0.0,  9.25, 1.78)),
+        "torso":     ("root",   (0.0, -0.70, 2.75), (0.0, -3.20, 3.15)),
+        "neck":      ("torso",  (0.0, -2.45, 3.40), (0.0, -4.30, 4.98)),
+        "head":      ("neck",   (0.0, -4.30, 4.98), (0.0, -6.95, 5.08)),
+        "jaw":       ("head",   (0.0, -4.55, 4.45), (0.0, -6.82, 4.05)),
+        "wing_L":    ("torso",  ( 1.00, -0.80, 3.80), ( 3.75, -0.55, 6.78)),
+        "wing_R":    ("torso",  (-1.00, -0.80, 3.80), (-3.75, -0.55, 6.78)),
+        "foreleg_L": ("torso",  ( 1.82, -2.70, 3.55), ( 2.26, -3.22, 0.10)),
+        "foreleg_R": ("torso",  (-1.82, -2.70, 3.55), (-2.26, -3.22, 0.10)),
+        "hindleg_L": ("torso",  ( 1.65,  1.15, 2.95), ( 2.05,  1.32, 0.10)),
+        "hindleg_R": ("torso",  (-1.65,  1.15, 2.95), (-2.05,  1.32, 0.10)),
+        "tail_1":    ("torso",  (0.0,  1.75, 1.98), (0.0,  4.45, 1.14)),
+        "tail_2":    ("tail_1", (0.0,  4.45, 1.14), (0.0,  7.05, 1.12)),
+        "tail_3":    ("tail_2", (0.0,  7.05, 1.12), (0.0,  9.35, 1.38)),
     },
     "torso": {
-        "chest_c":  (0.0, -2.55, 2.55),
-        "chest_sz": (3.85, 2.75, 2.85),
-        "waist_c":  (0.0, -0.50, 2.35),
-        "waist_sz": (3.25, 2.40, 2.35),
-        "hip_c":    (0.0,  1.30, 2.40),
-        "hip_sz":   (2.95, 2.15, 2.10),
+        "chest_c":  (0.0, -2.55, 2.82),
+        "chest_sz": (3.25, 2.50, 2.45),
+        "waist_c":  (0.0, -0.50, 2.60),
+        "waist_sz": (2.70, 2.15, 2.00),
+        "hip_c":    (0.0,  1.25, 2.45),
+        "hip_sz":   (2.35, 1.90, 1.80),
     },
     "neck": {
-        "p0": (0.0, -2.80, 3.45),
-        "p1": (0.0, -3.75, 4.25),
-        "p2": (0.0, -4.55, 4.95),
+        "p0": (0.0, -2.45, 3.40),
+        "p1": (0.0, -3.40, 4.22),
+        "p2": (0.0, -4.30, 4.98),
     },
     "head": {
-        "cranium_c": (0.0, -5.05, 5.20),
-        "snout_c":   (0.0, -6.20, 5.06),
-        "snout_tip_y": -6.98,
-        "jaw_hinge": (0.0, -4.75, 4.44),
+        "cranium_c": (0.0, -4.82, 5.18),
+        "snout_c":   (0.0, -6.05, 5.04),
+        "snout_tip_y": -6.95,
+        "jaw_hinge": (0.0, -4.55, 4.45),
     },
     "foreleg": {
-        "sh":  (2.15, -2.75, 3.40),
-        "elb": (2.52, -2.35, 1.85),
-        "wr":  (2.52, -3.05, 0.85),
-        "paw": (2.52, -3.12, 0.40),
+        "sh":  (1.82, -2.70, 3.55),
+        "elb": (2.05, -2.35, 2.05),
+        "wr":  (2.18, -3.08, 0.95),
+        "paw": (2.26, -3.22, 0.38),
     },
     "hindleg": {
-        "hip":  (1.85, 1.25, 2.75),
-        "knee": (1.92, 0.55, 1.65),
-        "hock": (1.88, 1.90, 1.00),
-        "ank":  (1.85, 1.50, 0.52),
-        "paw":  (1.85, 1.40, 0.38),
+        "hip":  (1.65, 1.15, 2.95),
+        "knee": (2.00, 0.35, 1.85),
+        "hock": (2.08, 1.85, 1.05),
+        "ank":  (2.06, 1.45, 0.55),
+        "paw":  (2.08, 1.32, 0.38),
     },
     "wing": {
-        "sh":    (1.10, -1.05, 4.15),
-        "elb":   (2.25, -0.75, 5.70),
-        "wr":    (3.65, -1.25, 7.95),
-        "o1":    (5.20,  2.65, 7.65),
-        "o2":    (6.48,  5.15, 5.45),
-        "otip":  (7.10,  6.55, 1.72),
-        "f1m":   (5.05,  2.75, 5.20),
-        "f1t":   (5.50,  6.20, 1.85),
-        "f2m":   (3.80,  2.55, 5.50),
-        "f2t":   (4.00,  5.60, 2.35),
-        "f3m":   (2.60,  2.05, 5.65),
-        "f3t":   (2.60,  4.65, 2.85),
-        "flank": (1.25,  2.15, 2.70),
+        "sh":    (1.00, -0.80, 3.80),
+        "elb":   (2.50, -0.90, 5.30),
+        "wr":    (3.75, -0.55, 6.78),
+        "o1":    (6.25,  2.15, 6.38),
+        "o2":    (7.75,  5.55, 4.95),
+        "otip":  (8.40,  7.25, 1.25),
+        "f1m":   (5.90,  2.95, 4.35),
+        "f1t":   (6.35,  6.30, 1.68),
+        "f2m":   (4.35,  2.40, 4.70),
+        "f2t":   (4.50,  5.25, 2.20),
+        "f3m":   (2.85,  1.65, 5.00),
+        "f3t":   (2.75,  4.00, 2.80),
+        "flank": (1.06,  1.85, 3.28),
     },
     "tail": [
-        ("tail_1", (0.0, 1.85, 2.35), (0.0, 4.45, 1.38), 2.15, 1.85, 1.62, 1.44, 5, False),
-        ("tail_2", (0.0, 4.45, 1.38), (0.0, 7.05, 1.28), 1.62, 1.44, 1.28, 1.18, 5, False),
-        ("tail_3", (0.0, 7.05, 1.28), (0.0, 9.25, 1.78), 1.28, 1.18, 1.02, 0.96, 4, True),
+        ("tail_1", (0.0, 1.75, 1.98), (0.0, 4.45, 1.14), 1.56, 1.44, 1.24, 1.16, 5, False),
+        ("tail_2", (0.0, 4.45, 1.14), (0.0, 7.05, 1.12), 1.24, 1.16, 0.98, 0.94, 5, False),
+        ("tail_3", (0.0, 7.05, 1.12), (0.0, 9.35, 1.38), 0.98, 0.94, 0.72, 0.72, 4, True),
     ],
 }
 
@@ -113,10 +113,10 @@ def make_pixel_art_material():
     nodes = nt.nodes
     links = nt.links
     bsdf = nodes.get("Principled BSDF")
-    bsdf.inputs["Roughness"].default_value = 0.56
-    bsdf.inputs["Metallic"].default_value = 0.10
+    bsdf.inputs["Roughness"].default_value = 0.74
+    bsdf.inputs["Metallic"].default_value = 0.08
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+        bsdf.inputs["Specular IOR Level"].default_value = 0.12
 
     tex_alb = nodes.new("ShaderNodeTexImage")
     img_alb = bpy.data.images.load(os.path.join(TEX_DIR, "albedo.png"))
@@ -134,7 +134,7 @@ def make_pixel_art_material():
     tex_emi.extension = "CLIP"
     if "Emission Color" in bsdf.inputs:
         links.new(tex_emi.outputs["Color"], bsdf.inputs["Emission Color"])
-        bsdf.inputs["Emission Strength"].default_value = 1.15
+        bsdf.inputs["Emission Strength"].default_value = 1.05
 
     return mat
 
@@ -359,23 +359,32 @@ def add_dorsal_spike(bm, uv_layer, uv_reg, base_pos, dir_vec, width=0.44, depth=
     )
 
 
-def add_stepped_claw(bm, uv_layer, uv_reg, x, y_base, width=0.42, length=0.66, height=0.50, tile="claw_cream"):
-    """Chunky, blunt 2-tier Hytale wedge claw seated flat at Z=0.0 (never negative)."""
-    # Station list: (y_offset, half_width, z_bottom, z_top)
+def add_stepped_claw(bm, uv_layer, uv_reg, x, y_base, width=0.40, length=0.68, height=0.50,
+                     tile="claw_cream", yaw_rad=0.0):
+    """
+    2-tier stepped Hytale voxel claw seated flat at Z=0.0 (never negative).
+    Distinct upper proximal block tier + crisp lower front claw tip tier.
+    """
+    # Station list: (dy, half_width, z_bottom, z_top)
     stations = [
-        (y_base + length * 0.15, width * 0.50, 0.0, height),
-        (y_base - length * 0.34, width * 0.46, 0.0, height * 0.94),
-        (y_base - length * 0.78, width * 0.36, 0.0, height * 0.52),
-        (y_base - length * 1.00, width * 0.26, 0.0, height * 0.22),
+        ( length * 0.14, width * 0.50, 0.00, height),
+        (-length * 0.40, width * 0.46, 0.00, height * 0.82),
+        (-length * 0.44, width * 0.40, 0.04, height * 0.58),
+        (-length * 0.84, width * 0.32, 0.00, height * 0.44),
+        (-length * 1.00, width * 0.22, 0.00, height * 0.18),
     ]
+    c_rot = math.cos(yaw_rad)
+    s_rot = math.sin(yaw_rad)
     rings = []
-    for yy, hw, zb, zt in stations:
-        rings.append([
-            bm.verts.new(Vector((x - hw, yy, zb))),
-            bm.verts.new(Vector((x + hw, yy, zb))),
-            bm.verts.new(Vector((x + hw, yy, zt))),
-            bm.verts.new(Vector((x - hw, yy, zt))),
-        ])
+    for dy, hw, zb, zt in stations:
+        pts_local = [(-hw, dy, zb), (hw, dy, zb), (hw, dy, zt), (-hw, dy, zt)]
+        ring = []
+        for lx, ly, lz in pts_local:
+            wx = x + lx * c_rot - ly * s_rot
+            wy = y_base + lx * s_rot + ly * c_rot
+            ring.append(bm.verts.new(Vector((wx, wy, lz))))
+        rings.append(ring)
+
     for i in range(len(rings) - 1):
         r0, r1 = rings[i], rings[i + 1]
         for s in range(4):
