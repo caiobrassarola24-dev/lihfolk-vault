@@ -1093,3 +1093,38 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
   - Os 2 ovos .glb ainda não foram importados. Depois: `VoxelEggs` (escala 0,32 + Highlight), `buildSome({}, {"CoralEgg","AbyssEgg"})`, `EggIconModels`, e no terraço do World 3 trocar SandEgg/PharaohEgg (x 4068 e 4080) por CoralEgg/AbyssEgg (EggId + TemplateEgg).
   - Imagens 2D para `EGG_IMAGES` (sem elas o roll usa o ovo 3D).
   - Teste de hatch em Play.
+- **Coral Egg montado (2026-11-30):**
+  - `VoxelEggs.CoralEgg` + Highlight.
+  - Terraço do World 3: o slot `SandEgg` (x 4068) virou `CoralEgg`, com EggId, TemplateEgg na escala 0,264, placa "CORAL EGG" e preço 1Qa vindo do config.
+  - `EggIconModels.CoralEgg` e `EggModels.CoralEgg` (Base + 4 mutações).
+  - Testado em Play: hatch ×3 com a revelação 3D, pets seguindo o jogador e console sem erros.
+- **Abyss Egg:** o dono importou o `OceanEgg` antigo (deixado em `workspace.EggBuild_OceanEgg`) no lugar de `out_AbyssEgg/AbyssEgg_rig.glb`. O slot `PharaohEgg` (x 4080) continua até a importação certa.
+- **Abyss Egg montado (2026-11-30):**
+  - `VoxelEggs.AbyssEgg` + Highlight.
+  - O slot `PharaohEgg` (x 4080) do terraço do World 3 virou `AbyssEgg`, com placa "ABYSS EGG" e preço 3Qi.
+  - `EggIconModels` e `EggModels` (Base + 4 mutações) prontos.
+  - Em Play o hatch ×3 deu certo no servidor, e o painel do ovo mostra 53/33,4/8,4/4,2/1% com ×3K a ×20K.
+  - A revelação não foi conferida porque o 3D do Studio ficou preto (também no modo Edit, problema de renderização do Studio).
+- Terraço do World 3 agora: Chaos (Robux), Coral, Abyss, Celestial (Robux). Sand e Pharaoh saíram do World 3 e continuam no World 2.
+- **Imagens 2D dos ovos do World 3** (arte do dono, cópias em `assets/eggs/voxel/art/CoralEgg_art.png` e `AbyssEgg_art.png`): Coral `89135103580705`, Abyss `135363714900049`, ambas imagens (tipo 1) do grupo. Entraram em `EGG_IMAGES` do `OrbitPetsClient`. O nome da imagem do Abyss aparece filtrado ("########"), mas a imagem é válida.
+
+## 2026-12-01 — Pets do oceano do dono + World Bosses novos
+- O dono importou 10 pets skinned (.glb de `Downloads`, uma MeshPart + Bones + clip "Idle" no `RBX_ANIMSAVES`) e 2 bosses. Eles **substituem** os 10 pets de bloco de 2026-11-30, que foram para `ServerStorage._Backup_2026-12-01_OceanPetsSwap.BlockOceanPets` e saíram do PetsConfig e do roster.
+- **Animação sem upload:** o Idle de cada modelo virou um ModuleScript `BoneClip` (97 quadros, 24 fps, 7 números por osso). O cliente põe `Bone.Transform` a cada frame.
+  - `OrbitPetsClient` ganhou `buildBoneRig` e `animateBones` (pets que seguem o jogador e vitrines).
+  - O kit (`_OrbitPetKit3`) marca `BoneRig` em vez de `BlockRig` quando o modelo tem `BoneClip`.
+- **Coral Egg** (×600 → ×3.250): Pebble Hermit (Common), Coral Clownfish (Rare, voa), Ember Sea Star (Epic), Twilight Sea Snail (Legendary), Coral Lobster (Mythic).
+- **Abyss Egg** (×3K → ×20K): Polar Penguin (Rare), Prism Nudibranch (Epic), Ink Drop Octopus (Legendary), Moon Tide Seal (Mythic), Reef Hammerhead (Secret, voa).
+- Multiplicadores, preços e chances iguais aos de ontem, então o balanceamento continua: World 3 zerado em 3h38–3h55.
+- **World Bosses:** os ids `Ignis` e `Umbra` ficaram (votos, dados salvos, loja), mas os modelos e nomes mudaram.
+  - **Ignis = ABYSSAL LEVIATHAN** ("Tyrant of the Deep Trench"), azul profundo e ciano. Escala guardada 1,91 (27 studs × 1,8 na arena); `ClipScale` 1,849 é a escala do import.
+  - **Umbra = DROWNED ABYSSAL KING** ("Sunken Lord of the Abyss"), verde-mar e teal. Escala 2,6 (31 studs × 1,8).
+  - `OrbitWorldBossModels` têm `BoneRig` + `BoneClip`, RootPart no pé e partes auxiliares `head`/`handL`/`handR` (`FollowBone`) para os efeitos.
+  - `OrbitWorldBossClient`: `animateClipRig` = Idle importado + poses de ataque por boss. O Leviathan empina, dá bote, abre a mandíbula, varre o pescoço, bate as garras e balança a cauda. O King usa o braço da âncora para golpes, a garra de caranguejo para conjurar, gira o tronco e anda.
+  - Cores dos efeitos trocadas para oceano, botões de voto LEVIATHAN / DROWNED, e avisos novos (TIDAL CHARGE, RIPTIDE BLINK, TSUNAMI STORM, DROWNED BARRAGE, TRIDENT CROSS BEAMS, ABYSSAL BREATH, ANCHOR SLASH).
+- Testado em Play:
+  - Pets seguem o jogador com os ossos animando.
+  - Os dois raids sobem com o boss novo, nome no HUD e Idle animando, sem erros no console.
+  - Não testado: ataques vistos de perto lutando (precisa clicar FIGHT).
+- Backup: `ServerStorage._Backup_2026-12-01_WorldBosses` (modelos Ignis/Umbra antigos e os 3 scripts).
+- **Pendente:** a Boss Shop ainda vende itens com o tema antigo (aura Ignis Sovereign, Umbra Eclipse, títulos WYRM SLAYER / LICH BANE, Pyroclast Blade…).

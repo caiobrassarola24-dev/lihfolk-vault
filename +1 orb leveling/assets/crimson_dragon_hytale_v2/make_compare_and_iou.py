@@ -158,7 +158,8 @@ def compute_and_draw_iou(round_tag: str) -> tuple[float, float]:
 
     canvas = Image.new("RGB", (total_w, total_h), (18, 17, 23))
     draw = ImageDraw.Draw(canvas)
-    draw.text((pad, 14), f"CrimsonDragon V2 Silhouette IoU ({round_tag})   [Normalized Bounding Boxes]", fill=(240, 232, 220))
+    ver_label = "V3" if round_tag.startswith("v3_") else "V2"
+    draw.text((pad, 14), f"CrimsonDragon {ver_label} Silhouette IoU ({round_tag})   [Normalized Bounding Boxes]", fill=(240, 232, 220))
 
     cx = pad
     for title, iou, pimg in panels:
@@ -266,7 +267,8 @@ def build_sheet_and_compare(round_tag: str) -> str:
         w4 = (W - x4) if i == len(r4) - 1 else cw
         paste_fit(os.path.join(REN_DIR, fn), x4, y4, w4, r4_h, lb)
 
-    sheet_path = os.path.join(V2_DIR, f"sheet_v2_{round_tag}.png")
+    sheet_name = f"sheet_{round_tag}.png" if round_tag.startswith("v3_") else f"sheet_v2_{round_tag}.png"
+    sheet_path = os.path.join(V2_DIR, sheet_name)
     canvas.save(sheet_path)
     print("Saved:", sheet_path)
 
@@ -282,7 +284,8 @@ def build_sheet_and_compare(round_tag: str) -> str:
     d2.rectangle([0, rh, W, rh + div_h], fill=(230, 98, 20))
     comp.paste(canvas, (0, rh + div_h))
 
-    comp_path = os.path.join(V2_DIR, f"compare_v2_{round_tag}.png")
+    comp_name = f"compare_{round_tag}.png" if round_tag.startswith("v3_") else f"compare_v2_{round_tag}.png"
+    comp_path = os.path.join(V2_DIR, comp_name)
     comp.save(comp_path)
     print("Saved:", comp_path)
     return comp_path

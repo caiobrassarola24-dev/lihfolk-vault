@@ -166,17 +166,17 @@ def animate_boss_idle(arm_obj, n_frames=60):
                 rz_deg=sgn * math.sin(ph - 0.50) * 2.5,
             )
 
-        # Tail: progressive 3-segment sinuous sway
+        # Tail: progressive 3-segment sinuous sway (gentle upward bias keeps tail_2 safely above Z=0)
         tail_params = (
-            ("tail_1", 0.30, 5.5, 1.4),
-            ("tail_2", 0.85, 8.5, 2.0),
-            ("tail_3", 1.40, 11.5, 2.5),
+            ("tail_1", 0.30, 5.5, 0.6),
+            ("tail_2", 0.85, 8.5, 0.8),
+            ("tail_3", 1.40, 11.5, 1.2),
         )
         for tname, lag, amp_z, amp_x in tail_params:
             par = parents[tname]
             deltas[tname] = deltas[par] @ rot_around(
                 rest_heads[tname],
-                rx_deg=math.sin(ph - lag) * amp_x,
+                rx_deg=0.7 + math.sin(ph - lag) * amp_x,
                 rz_deg=math.sin(ph - lag) * amp_z,
             )
 
@@ -204,13 +204,27 @@ def setup_studio():
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
-    scene.view_settings.exposure = 0.34
+    scene.view_settings.exposure = 0.24
 
     world = bpy.data.worlds.new("World")
     scene.world = world
-    bg = world.node_tree.nodes.get("Background")
-    bg.inputs[0].default_value = vk.srgb("#15141A")
-    bg.inputs[1].default_value = 1.00
+    nt = world.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    nodes.clear()
+    out_w = nodes.new("ShaderNodeOutputWorld")
+    mix_s = nodes.new("ShaderNodeMixShader")
+    lp = nodes.new("ShaderNodeLightPath")
+    bg_cam = nodes.new("ShaderNodeBackground")
+    bg_cam.inputs[0].default_value = vk.srgb("#15141A")
+    bg_cam.inputs[1].default_value = 1.00
+    bg_env = nodes.new("ShaderNodeBackground")
+    bg_env.inputs[0].default_value = vk.srgb("#382A33")
+    bg_env.inputs[1].default_value = 1.25
+    links.new(lp.outputs["Is Camera Ray"], mix_s.inputs["Fac"])
+    links.new(bg_env.outputs["Background"], mix_s.inputs[1])
+    links.new(bg_cam.outputs["Background"], mix_s.inputs[2])
+    links.new(mix_s.outputs["Shader"], out_w.inputs["Surface"])
 
     def add_sun(name, energy, rot_deg, color, angle_deg=20.0):
         ld = bpy.data.lights.new(name=name, type="SUN")
@@ -222,11 +236,13 @@ def setup_studio():
         lo.rotation_euler = tuple(math.radians(a) for a in rot_deg)
         return lo
 
-    add_sun("KeySun",    2.80, (42, -18,  36), (1.00, 0.97, 0.94), angle_deg=20.0)
-    add_sun("FrontFill", 2.00, (64,   8, -18), (0.98, 0.96, 0.98), angle_deg=26.0)
+    add_sun("KeySun",    2.65, (42, -18,  36), (1.00, 0.97, 0.94), angle_deg=20.0)
+    add_sun("FrontFill", 1.90, (64,   8, -18), (0.98, 0.96, 0.98), angle_deg=26.0)
     add_sun("BackRim",   1.85, (48,  14, 162), (1.00, 0.90, 0.80), angle_deg=22.0)
-    add_sun("SideFill",  1.70, (50,  24, -95), (0.96, 0.97, 1.00), angle_deg=28.0)
-    bot_sun = add_sun("BottomFill", 1.40, (175, 0, 0), (1.00, 0.92, 0.85), angle_deg=42.0)
+    add_sun("SideFill",  1.80, (52,  24, -95), (0.97, 0.97, 1.00), angle_deg=28.0)
+    # Gentle lower-front bounce so shadowed wing arm & lower trident facets never crush pitch-black
+    add_sun("SoftBounce", 0.55, (118, 0, -40), (1.00, 0.88, 0.84), angle_deg=55.0)
+    bot_sun = add_sun("BottomFill", 1.15, (175, 0, 0), (1.00, 0.92, 0.85), angle_deg=42.0)
     bot_sun.hide_render = True
 
     cam_data = bpy.data.cameras.new("Cam")
@@ -315,17 +331,18 @@ def main():
     scene.frame_set(0)
 
     # 10 Turnaround Views: (name, pos, target, lens, res_x, res_y, show_dummy, roll_deg, use_bot_fill)
+    # Calibrated to exact H=9.0 (Z=0..9.0), wings X=+-8.2 Y=-0.5..+6.85, tail Y=+11.6..+12.5
     views = [
-        ("view_front",      (  0.0, -40.0,  4.20), (0.0,  1.00, 4.20), 70.0, 960, 520, False,  0.0, False),
-        ("view_left_side",  ( 44.0,  2.20,  4.20), (0.0,  2.20, 4.20), 70.0, 960, 520, False,  0.0, False),
-        ("view_back",       (  0.0,  44.0,  4.20), (0.0,  1.50, 4.20), 70.0, 960, 520, False,  0.0, False),
-        ("view_right_side", (-44.0,  2.20,  4.20), (0.0,  2.20, 4.20), 70.0, 960, 520, False,  0.0, False),
-        ("view_q_fl",       ( 24.5, -24.5,  9.20), (0.2,  1.20, 4.00), 58.0, 960, 520, False,  0.0, False),
-        ("view_q_fr",       (-24.5, -24.5,  9.20), (-0.2, 1.20, 4.00), 58.0, 960, 520, False,  0.0, False),
-        ("view_q_bl",       ( 24.5,  26.5,  9.50), (0.2,  1.40, 4.00), 58.0, 960, 520, False,  0.0, False),
-        ("view_q_br",       (-24.5,  26.5,  9.50), (-0.2, 1.40, 4.00), 58.0, 960, 520, False,  0.0, False),
-        ("view_top",        (  0.0,  2.20, 78.00), (0.0,  2.20, 3.00), 60.0, 960, 440, False, 90.0, False),
-        ("view_bottom",     (  0.0,  2.20,-74.00), (0.0,  2.20, 3.00), 60.0, 960, 440, False, 90.0, True),
+        ("view_front",      (  0.0, -45.5,  4.45), (0.0,  1.20, 4.45), 68.0, 960, 520, False,  0.0, False),
+        ("view_left_side",  ( 50.0,  2.55,  4.45), (0.0,  2.55, 4.45), 68.0, 960, 520, False,  0.0, False),
+        ("view_back",       (  0.0,  47.5,  4.45), (0.0,  1.50, 4.45), 68.0, 960, 520, False,  0.0, False),
+        ("view_right_side", (-50.0,  2.55,  4.45), (0.0,  2.55, 4.45), 68.0, 960, 520, False,  0.0, False),
+        ("view_q_fl",       ( 28.5, -27.5, 10.20), (0.0,  2.20, 4.10), 54.0, 960, 520, False,  0.0, False),
+        ("view_q_fr",       (-28.5, -27.5, 10.20), (0.0,  2.20, 4.10), 54.0, 960, 520, False,  0.0, False),
+        ("view_q_bl",       ( 28.5,  29.5, 10.60), (0.0,  2.40, 4.10), 54.0, 960, 520, False,  0.0, False),
+        ("view_q_br",       (-28.5,  29.5, 10.60), (0.0,  2.40, 4.10), 54.0, 960, 520, False,  0.0, False),
+        ("view_top",        (  0.0,  2.55, 84.00), (0.0,  2.55, 4.00), 60.0, 960, 440, False, 90.0, False),
+        ("view_bottom",     (  0.0,  2.55,-76.00), (0.0,  2.55, 4.00), 60.0, 960, 440, False, 90.0, True),
     ]
     for vname, cpos, ctgt, lens, rx, ry, show_d, roll, use_bot in views:
         scene.render.resolution_x = rx
@@ -341,13 +358,13 @@ def main():
 
     # 7 Closeups: (name, pos, target, lens, res_x, res_y)
     closeups = [
-        ("c_head",       ( 7.6, -11.6, 6.25), (-0.15, -4.95, 5.65), 48.0, 640, 480),
-        ("c_horns_back", ( 0.0,   3.8, 7.25), ( 0.00, -3.90, 6.45), 42.0, 600, 480),
-        ("c_pauldron",   ( 7.0,  -5.2, 4.80), ( 2.52, -2.74, 3.72), 68.0, 600, 480),
-        ("c_chest",      ( 0.8,  -8.8, 2.75), ( 0.00, -3.35, 2.40), 60.0, 600, 480),
-        ("c_wing",       ( 9.4, -12.0, 6.40), ( 4.60,  1.80, 4.90), 46.0, 600, 480),
-        ("c_foot",       ( 5.5,  -7.2, 1.75), ( 2.52, -3.50, 0.50), 65.0, 600, 480),
-        ("c_tail",       ( 8.6,  11.4, 3.80), ( 0.00,  9.60, 1.70), 46.0, 640, 480),
+        ("c_head",       ( 8.6, -12.8, 7.25), (-0.15, -5.45, 6.45), 48.0, 640, 480),
+        ("c_horns_back", ( 0.0,   3.4, 8.45), ( 0.00, -4.60, 7.15), 50.0, 600, 480),
+        ("c_pauldron",   ( 7.4,  -5.6, 5.75), ( 2.55, -3.10, 4.55), 64.0, 600, 480),
+        ("c_chest",      ( 0.9, -10.4, 3.55), ( 0.00, -3.60, 3.25), 54.0, 600, 480),
+        ("c_wing",       (14.4,  -8.0, 9.20), ( 4.75,  1.60, 5.20), 42.0, 600, 480),
+        ("c_foot",       ( 5.8,  -7.6, 1.85), ( 2.78, -3.95, 0.52), 64.0, 600, 480),
+        ("c_tail",       ( 7.2,  12.6, 4.40), ( 0.00,  9.55, 1.95), 45.0, 640, 480),
     ]
     for cname, cpos, ctgt, lens, rx, ry in closeups:
         scene.render.resolution_x = rx
@@ -361,8 +378,8 @@ def main():
         dummy_obj.hide_render = False
         scene.render.resolution_x = 1024
         scene.render.resolution_y = 1024
-        point_camera(cam, (22.5, -22.5, 8.60), (0.3, 0.80, 4.00), lens=50.0)
-        scene.render.filepath = os.path.join(vk.V2_DIR, "CrimsonDragon_V2_Hero_HD.png")
+        point_camera(cam, (24.5, -24.5, 9.60), (0.3, 1.80, 4.10), lens=52.0)
+        scene.render.filepath = os.path.join(vk.V2_DIR, "CrimsonDragon_V3_Hero_HD.png")
         bpy.ops.render.render(write_still=True)
 
         # 60-frame Idle animation renders (560x560, POSE mode, R6 dummy hidden)
@@ -370,7 +387,7 @@ def main():
         arm_obj.data.pose_position = "POSE"
         scene.render.resolution_x = 560
         scene.render.resolution_y = 560
-        point_camera(cam, (22.5, -22.5, 8.60), (0.2, 1.00, 4.00), lens=50.0)
+        point_camera(cam, (24.5, -24.5, 9.60), (0.3, 1.80, 4.10), lens=52.0)
         for f in range(1, 61):
             scene.frame_set(f)
             scene.render.filepath = os.path.join(vk.ANIM_DIR, f"idle_{f:03d}.png")

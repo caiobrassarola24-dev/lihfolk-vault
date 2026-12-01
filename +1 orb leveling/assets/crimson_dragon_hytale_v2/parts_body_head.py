@@ -1,10 +1,11 @@
 """
-Sculptor A: Torso, Elevated S-Neck, Head, Tapered Snout & Jaw
-(with 4 Backward-Swept Stepped Flared Horns) for CrimsonDragon_Hytale V2 (R3).
+Sculptor A: Broad V-Tapered Torso (with Tucked Rear Underbelly), Elevated S-Neck,
+Wide-Snouted Head & Thickened Lower Jaw (with 4 Smoothly Curved Lyre Horns & Dark Dorsal Spines)
+for CrimsonDragon_Hytale V3 Round 3.
 
 Coordinate System (Blender):
   Front = -Y, Back = +Y, Left = +X, Right = -X, Up = +Z, Ground = Z=0.0
-All geometry uses closed watertight quad primitives (nm=0, ngons=0, A15=0).
+All geometry uses closed watertight quad primitives (nm=0, ngons=0, uv_oob=0, A15=0).
 """
 import math
 import bmesh
@@ -19,7 +20,7 @@ def _add_uv_prism(
     uv_reg,
     stations,
     front_tile,
-    side_tile="crimson_magma",
+    side_tile="crimson_plain",
     back_tile="crimson_plain",
     cap_tile="crimson_plain",
     v_stops=None,
@@ -58,45 +59,54 @@ def _add_uv_prism(
 
         f_left = bm.faces.new([fl0, bl0, bl1, fl1])
         f_left.smooth = False
-        vk.set_quad_uv(f_left, uv_layer, uv_reg, side_tile)
+        vk.set_quad_uv(f_left, uv_layer, uv_reg, side_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
         f_back_l = bm.faces.new([bl0, bc0, bc1, bl1])
         f_back_l.smooth = False
-        vk.set_quad_uv(f_back_l, uv_layer, uv_reg, back_tile)
+        vk.set_quad_uv(f_back_l, uv_layer, uv_reg, back_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
         f_back_r = bm.faces.new([bc0, br0, br1, bc1])
         f_back_r.smooth = False
-        vk.set_quad_uv(f_back_r, uv_layer, uv_reg, back_tile)
+        vk.set_quad_uv(f_back_r, uv_layer, uv_reg, back_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
         f_right = bm.faces.new([br0, fr0, fr1, br1])
         f_right.smooth = False
-        vk.set_quad_uv(f_right, uv_layer, uv_reg, side_tile)
+        vk.set_quad_uv(f_right, uv_layer, uv_reg, side_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
     fr0, fc0, fl0, bl0, bc0, br0 = rings[0]
     for q in ([br0, bc0, fc0, fr0], [bc0, bl0, fl0, fc0]):
         fc0_f = bm.faces.new(q)
         fc0_f.smooth = False
-        vk.set_quad_uv(fc0_f, uv_layer, uv_reg, cap_tile)
+        vk.set_quad_uv(fc0_f, uv_layer, uv_reg, cap_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
     frn, fcn, fln, bln, bcn, brn = rings[-1]
     for q in ([frn, fcn, bcn, brn], [fcn, fln, bln, bcn]):
         fcn_f = bm.faces.new(q)
         fcn_f.smooth = False
-        vk.set_quad_uv(fcn_f, uv_layer, uv_reg, cap_tile)
+        vk.set_quad_uv(fcn_f, uv_layer, uv_reg, cap_tile, uv_sub=(0.0, 0.0, 0.75, 0.75))
 
 
 def build_torso(mat, uv_reg):
-    """Build muscular lifted CrimsonDragon_torso with tapered V-chest & tucked belly."""
+    """
+    Build broad V-tapered CrimsonDragon_torso aligned to vk.SPEC['torso']:
+      - Deep broadened ribcage/chest dropping sternum keel low between forelegs (Z=1.18)
+      - Tucked rear underbelly behind ribcage (Z=1.50..1.90) for crisp Side ground clearance
+      - Sculpted pectoral/rib relief framing recessed chest_lava V-chevrons (zero corner stretching)
+      - Shorter, thicker dark-purple swept-back dorsal plates hugging the arched spine.
+    """
     bm, uv = vk.make_bm()
     sp = vk.SPEC["torso"]
-    chest_c = sp["chest_c"]
-    waist_c = sp["waist_c"]
+    chest_c = sp["chest_c"]    # (0.0, -2.55, 3.35)
+    chest_sz = sp["chest_sz"]  # (3.85, 2.60, 2.85)
+    waist_c = sp["waist_c"]    # (0.0, -0.45, 3.22)
+    waist_sz = sp["waist_sz"]  # (2.75, 2.35, 2.05)
+    hip_c = sp["hip_c"]        # (0.0,  1.45, 3.05)
 
-    # 1. Core torso masses (raised cleanly for belly ground clearance, narrow sleek pelvis)
+    # 1. Core torso masses aligned to vk.SPEC["torso"]
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(0.0, chest_c[1] + 0.35, chest_c[2] + 0.04),
-        size=(2.82, 2.15, 2.12),
+        center=(0.0, chest_c[1] + 0.30, chest_c[2]),
+        size=(chest_sz[0] - 0.35, 2.00, chest_sz[2]),
         face_tiles={
             "front":  "crimson_plain",
             "back":   "crimson_plain",
@@ -106,10 +116,19 @@ def build_torso(mat, uv_reg):
             "bottom": "crimson_plain",
         },
     )
+    # Upper thoracic cowl bridging high back (Z=4.78) cleanly into neck base & wing shoulders (Z=5.20)
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(0.0, waist_c[1], waist_c[2] + 0.06),
-        size=(2.46, 2.15, 1.88),
+        center=(0.0, -1.78, 4.42),
+        size=(2.68, 1.88, 1.24),
+        rot_euler=(-0.10, 0.0, 0.0),
+        tile="crimson_plain",
+        face_tiles={"top": "obsidian_purple"},
+    )
+    vk.add_px_box(
+        bm, uv, uv_reg,
+        center=waist_c,
+        size=waist_sz,
         face_tiles={
             "front":  "crimson_plain",
             "back":   "crimson_plain",
@@ -119,18 +138,32 @@ def build_torso(mat, uv_reg):
             "bottom": "crimson_plain",
         },
     )
-    # Tapered crimson pelvis core narrowing cleanly into tail_1 socket
+    # Tucked rear abdomen core (bottom at Z=1.80 -> clean ground clearance in Side!)
+    vk.add_px_box(
+        bm, uv, uv_reg,
+        center=(0.0, -0.48, 2.60),
+        size=(2.42, 2.86, 1.56),
+        face_tiles={
+            "front":  "crimson_plain",
+            "back":   "crimson_plain",
+            "left":   "crimson_magma_b",
+            "right":  "crimson_magma_b",
+            "top":    "crimson_plain",
+            "bottom": "crimson_plain",
+        },
+    )
+    # Muscular crimson pelvis core aligned to hip_c & tapering into tail_1 socket (0,2.00,2.55)
     vk.add_px_taper(
         bm, uv, uv_reg,
         pts=[
-            (0.0, 0.25, 2.52),
-            (0.0, 1.25, 2.28),
-            (0.0, 1.98, 2.04),
+            (0.0, 0.35, 3.05),
+            hip_c,
+            (0.0, 2.08, 2.62),
         ],
         radii=[
-            (1.48, 1.16),
-            (1.26, 1.00),
-            (0.92, 0.84),
+            (1.82, 1.42),
+            (1.66, 1.32),
+            (1.28, 1.12),
         ],
         tile="crimson_plain",
         sides=4,
@@ -138,49 +171,63 @@ def build_torso(mat, uv_reg):
         up_hint=Vector((0, 0, 1)),
     )
 
-    # 2. Multi-faceted rounded V-chevron chest_lava plastron (smooth multi-station lower curve!)
+    # 2. Broad, deeply grounded V-tapered chest_lava breastplate (Z = 0.86 .. 4.78)
     _add_uv_prism(
         bm, uv, uv_reg,
         stations=[
-            (0.38, -2.32, 1.24, 0.50, -1.66, 1.56),  # Tapered lower V-sternum curving cleanly up behind forelegs
-            (0.66, -2.84, 1.48, 0.68, -2.06, 1.76),  # Smooth transitional lower curve
-            (0.92, -3.32, 1.84, 0.86, -2.48, 2.02),  # Lower angled rib tier
-            (1.16, -3.72, 2.42, 1.00, -2.80, 2.48),  # Proud forward mid brisket
-            (1.12, -3.58, 3.16, 0.96, -2.70, 3.10),  # Upper chest tier
-            (0.92, -3.10, 3.68, 0.80, -2.38, 3.56),  # Upper sternum joining throat cleanly
+            (0.84, -2.40, 0.86, 1.02, -1.62, 1.56),  # Deep V-sternum keel dropping low between forelegs
+            (1.14, -3.50, 1.66, 1.16, -2.26, 2.15),  # Heavy lower brisket
+            (1.36, -4.18, 2.58, 1.24, -2.72, 2.82),  # Broadening mid-lower chest prow
+            (1.42, -4.44, 3.40, 1.24, -2.92, 3.44),  # Full broad mid-chest prow
+            (1.24, -4.08, 4.16, 1.12, -2.78, 4.04),  # Upper pectoral flare
+            (0.96, -3.50, 4.78, 0.88, -2.40, 4.56),  # Upper chest collar joining S-neck flush
         ],
         front_tile="chest_lava",
-        side_tile="crimson_magma",
+        side_tile="crimson_plain",
         back_tile="crimson_plain",
         cap_tile="crimson_plain",
-        v_stops=[0.0, 0.14, 0.30, 0.54, 0.78, 1.0],
+        v_stops=[0.02, 0.22, 0.44, 0.66, 0.84, 0.98],
     )
 
-    # 3. Clean flush pectoral side shields tucked neatly behind chest edges (ZERO corner slivers!)
+    # 3. Sculpted V-tapered pectoral side shields & beveled chest framing ribs
     for s in (-1, 1):
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * 1.14, -2.76, 2.84),
-            size=(0.64, 0.92, 1.12),
-            rot_euler=(0.06, s * -0.08, s * 0.12),
-            tile="crimson_magma_b",
+            center=(s * 1.24, -3.38, 3.84),
+            size=(0.72, 1.10, 1.14),
+            rot_euler=(-0.10, s * -0.10, s * 0.26),
+            tile="crimson_plain",
         )
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * 0.96, -2.46, 2.04),
-            size=(0.56, 0.84, 0.64),
-            rot_euler=(0.12, s * -0.08, s * 0.10),
+            center=(s * 1.44, -3.44, 2.92),
+            size=(0.74, 1.12, 1.08),
+            rot_euler=(0.08, s * -0.12, s * 0.22),
+            tile="crimson_plain",
+        )
+        vk.add_px_box(
+            bm, uv, uv_reg,
+            center=(s * 1.20, -2.96, 1.98),
+            size=(0.72, 1.06, 0.96),
+            rot_euler=(0.14, s * -0.10, s * 0.18),
+            tile="crimson_plain",
+        )
+        vk.add_px_box(
+            bm, uv, uv_reg,
+            center=(s * 0.98, -2.40, 1.32),
+            size=(0.64, 0.94, 0.72),
+            rot_euler=(0.10, s * -0.06, s * 0.12),
             tile="crimson_plain",
         )
 
-    # 4. Segmented belly_lava underside curving cleanly UPWARD from sternum to pelvis (Z >= 1.38!)
+    # 4. Tucked segmented belly_lava underbelly (rises cleanly behind chest keel to Z=1.55..1.88!)
     _add_uv_prism(
         bm, uv, uv_reg,
         stations=[
-            (0.56,  1.58, 1.66, 0.74,  1.58, 2.24),  # Rear pelvis tuck
-            (0.88,  0.40, 1.48, 1.04,  0.40, 2.18),  # Rear-mid belly
-            (0.90, -0.96, 1.40, 1.04, -0.96, 2.12),  # Front-mid belly
-            (0.42, -2.12, 1.38, 0.74, -1.72, 1.98),  # Seamless join tucked behind tapered chest V
+            (0.92,  2.02, 1.88, 1.04,  2.02, 2.68),  # Rear pelvis flowing cleanly into tail_1 underside
+            (1.14,  0.76, 1.66, 1.24,  0.76, 2.55),  # Tucked rear underbelly (clean ground clearance!)
+            (1.22, -0.78, 1.54, 1.32, -0.78, 2.48),  # Clean tucked mid-belly behind ribcage
+            (0.84, -2.36, 0.86, 1.02, -1.66, 2.05),  # Seamless join into chest_lava sternum keel (Z=0.86)
         ],
         front_tile="belly_lava",
         side_tile="crimson_plain",
@@ -189,22 +236,24 @@ def build_torso(mat, uv_reg):
         v_stops=[0.0, 0.34, 0.70, 1.0],
     )
 
-    # 5. Muscular crimson back flanks & 2-tier rib armor (visible cleanly in Back & Top!)
+    # 5. Muscular crimson back flanks & 3-tier rib/barrel armor (bottom tucked cleanly above Z=1.72!)
     rib_plates = [
-        (1.06, -1.90, 3.36, (0.58, 1.02, 0.62), ( 0.06,  0.24, -0.06), "crimson_magma"),
-        (1.02, -0.78, 3.24, (0.56, 1.06, 0.60), (-0.04,  0.26, -0.08), "crimson_plain"),
-        (0.96,  0.34, 3.04, (0.52, 1.02, 0.56), (-0.08,  0.26, -0.10), "crimson_magma_d"),
-        (0.84,  1.32, 2.82, (0.46, 0.88, 0.52), (-0.12,  0.24, -0.12), "crimson_plain"),
+        # Upper back rib tier
+        (1.22, -1.96, 4.26, (0.64, 1.06, 0.66), ( 0.04,  0.26, -0.06), "crimson_plain"),
+        (1.16, -0.84, 4.02, (0.60, 1.10, 0.64), (-0.08,  0.28, -0.08), "crimson_magma"),
+        (1.08,  0.30, 3.74, (0.56, 1.06, 0.60), (-0.12,  0.28, -0.10), "crimson_plain"),
+        (0.98,  1.34, 3.44, (0.52, 0.94, 0.56), (-0.14,  0.24, -0.12), "crimson_magma_d"),
         # Mid rib tier
-        (1.32, -1.80, 2.66, (0.38, 0.74, 0.78), ( 0.16,  0.14, -0.06), "crimson_magma_b"),
-        (1.26, -1.04, 2.58, (0.36, 0.74, 0.74), ( 0.14,  0.14, -0.08), "crimson_plain"),
-        (1.18, -0.28, 2.48, (0.34, 0.72, 0.70), ( 0.10,  0.14, -0.08), "crimson_magma_e"),
-        (1.08,  0.48, 2.38, (0.32, 0.70, 0.66), ( 0.08,  0.12, -0.10), "crimson_plain"),
-        # Lower flank scale tier
-        (1.18, -1.68, 1.90, (0.36, 0.72, 0.68), ( 0.14,  0.18, -0.06), "crimson_plain"),
-        (1.14, -0.92, 1.86, (0.34, 0.72, 0.64), ( 0.12,  0.18, -0.08), "crimson_magma_c"),
-        (1.08, -0.16, 1.86, (0.32, 0.70, 0.60), ( 0.10,  0.18, -0.08), "crimson_magma_f"),
-        (0.98,  0.58, 1.90, (0.28, 0.68, 0.56), ( 0.08,  0.16, -0.10), "crimson_plain"),
+        (1.38, -1.78, 3.30, (0.46, 0.84, 0.88), ( 0.12,  0.14, -0.06), "crimson_magma_b"),
+        (1.32, -0.96, 3.18, (0.44, 0.82, 0.84), ( 0.10,  0.14, -0.08), "crimson_plain"),
+        (1.24, -0.14, 3.04, (0.42, 0.80, 0.80), ( 0.08,  0.14, -0.08), "crimson_plain"),
+        (1.16,  0.66, 2.90, (0.40, 0.76, 0.76), ( 0.06,  0.12, -0.10), "crimson_magma_e"),
+        # Tucked lower barrel rib tier (sits cleanly at Z~2.18..2.42 so Side underbelly shows clean gap)
+        (1.20, -1.60, 2.24, (0.48, 0.84, 0.82), ( 0.12,  0.16, -0.06), "crimson_plain"),
+        (1.18, -0.82, 2.22, (0.48, 0.84, 0.78), ( 0.08,  0.16, -0.08), "crimson_plain"),
+        (1.14, -0.04, 2.26, (0.46, 0.82, 0.76), ( 0.06,  0.16, -0.08), "crimson_magma_c"),
+        (1.06,  0.72, 2.34, (0.44, 0.78, 0.74), ( 0.04,  0.14, -0.10), "crimson_plain"),
+        (0.96,  1.42, 2.42, (0.42, 0.76, 0.72), ( 0.04,  0.12, -0.08), "crimson_magma_b"),
     ]
     for s in (-1, 1):
         for px, py, pz, sz, (rx, ry, rz), tile in rib_plates:
@@ -216,21 +265,21 @@ def build_torso(mat, uv_reg):
                 tile=tile,
             )
 
-    # 6. Narrow beveled royal dark-purple dorsal spine ridge (zero wide flat shelves in Back!)
+    # 6. Narrow beveled dark obsidian-purple dorsal spine ridge along arched high back -> tail_1
     dorsal_caps = [
-        ((0.0, -2.26, 3.92), (0.78, 1.12, 0.42), ( 0.08, 0.0, 0.0)),
-        ((0.0, -1.10, 3.80), (0.74, 1.16, 0.40), (-0.06, 0.0, 0.0)),
-        ((0.0,  0.08, 3.54), (0.68, 1.16, 0.38), (-0.10, 0.0, 0.0)),
-        ((0.0,  1.20, 3.16), (0.60, 1.10, 0.36), (-0.16, 0.0, 0.0)),
+        ((0.0, -2.06, 4.72), (0.82, 1.12, 0.44), ( 0.04, 0.0, 0.0)),
+        ((0.0, -0.92, 4.46), (0.76, 1.18, 0.42), (-0.18, 0.0, 0.0)),
+        ((0.0,  0.24, 4.10), (0.70, 1.18, 0.40), (-0.24, 0.0, 0.0)),
+        ((0.0,  1.34, 3.68), (0.62, 1.12, 0.38), (-0.28, 0.0, 0.0)),
     ]
     for c, sz, rot in dorsal_caps:
         vk.add_px_box(bm, uv, uv_reg, center=c, size=sz, rot_euler=rot, tile="obsidian_purple")
 
     flank_dorsal = [
-        (0.44, -2.18, 3.74, (0.38, 0.94, 0.32), ( 0.08, 0.38, -0.08)),
-        (0.42, -1.04, 3.62, (0.38, 0.96, 0.32), (-0.06, 0.40, -0.08)),
-        (0.38,  0.12, 3.38, (0.34, 0.92, 0.30), (-0.10, 0.40, -0.08)),
-        (0.34,  1.16, 3.02, (0.30, 0.84, 0.28), (-0.14, 0.38, -0.10)),
+        (0.46, -2.00, 4.54, (0.42, 0.96, 0.34), ( 0.04, 0.38, -0.08)),
+        (0.44, -0.88, 4.28, (0.40, 0.98, 0.32), (-0.16, 0.40, -0.08)),
+        (0.40,  0.28, 3.94, (0.38, 0.94, 0.30), (-0.22, 0.40, -0.08)),
+        (0.36,  1.30, 3.54, (0.34, 0.86, 0.28), (-0.26, 0.38, -0.10)),
     ]
     for s in (-1, 1):
         for px, py, pz, sz, (rx, ry, rz) in flank_dorsal:
@@ -242,44 +291,44 @@ def build_torso(mat, uv_reg):
                 tile="obsidian_purple",
             )
 
-    # 7. Recessed scapula wing-mount sockets & shoulder/hip sockets (zero mid-back clutter!)
+    # 7. Recessed scapula wing-mount sockets & shoulder/hip sockets
     w_sh = vk.SPEC["wing"]["sh"]
     f_sh = vk.SPEC["foreleg"]["sh"]
     h_hip = vk.SPEC["hindleg"]["hip"]
     for s in (-1, 1):
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * (w_sh[0] - 0.06), w_sh[1], w_sh[2] - 0.14),
-            size=(0.56, 0.72, 0.44),
-            rot_euler=(-0.08, s * 0.26, s * 0.14),
+            center=(s * (w_sh[0] - 0.06), w_sh[1], w_sh[2] - 0.22),
+            size=(0.68, 0.88, 0.70),
+            rot_euler=(-0.10, s * 0.24, s * 0.12),
             tile="crimson_plain",
+            face_tiles={"top": "obsidian_purple"},
         )
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * (f_sh[0] - 0.32), f_sh[1], f_sh[2] - 0.06),
-            size=(0.74, 0.88, 0.84),
+            center=(s * (f_sh[0] - 0.42), f_sh[1] + 0.18, 3.84),
+            size=(0.94, 1.08, 1.04),
             rot_euler=(0.0, s * 0.08, 0.0),
             tile="crimson_plain",
         )
         vk.add_px_box(
             bm, uv, uv_reg,
-            center=(s * (h_hip[0] - 0.32), h_hip[1] + 0.02, h_hip[2] - 0.08),
-            size=(0.74, 0.94, 0.86),
+            center=(s * (h_hip[0] - 0.32), h_hip[1] + 0.02, 3.04),
+            size=(0.88, 1.12, 1.02),
             rot_euler=(0.0, s * 0.06, 0.0),
-            tile="crimson_magma_b",
+            tile="crimson_plain",
         )
 
-    # 8. 9 Tall, chunky, overlapping dark-purple dorsal fin plates along the arched back
+    # 8. 8 Shorter, thicker dark obsidian-purple swept-back dorsal spine plates hugging the back
     torso_spikes = [
-        (-2.36, 4.00, 0.80, 0.66, 1.38, (0.0, 0.56, 0.83)),
-        (-1.82, 3.96, 0.82, 0.68, 1.44, (0.0, 0.58, 0.81)),
-        (-1.26, 3.88, 0.82, 0.68, 1.40, (0.0, 0.60, 0.80)),
-        (-0.70, 3.76, 0.78, 0.64, 1.32, (0.0, 0.62, 0.78)),
-        (-0.14, 3.62, 0.74, 0.62, 1.24, (0.0, 0.64, 0.77)),
-        ( 0.40, 3.44, 0.70, 0.60, 1.18, (0.0, 0.66, 0.75)),
-        ( 0.92, 3.24, 0.66, 0.56, 1.12, (0.0, 0.68, 0.73)),
-        ( 1.42, 3.00, 0.62, 0.54, 1.06, (0.0, 0.70, 0.71)),
-        ( 1.88, 2.74, 0.58, 0.52, 1.00, (0.0, 0.72, 0.69)),
+        (-2.06, 4.78, 0.84, 0.78, 1.02, (0.0, 0.70, 0.71)),
+        (-1.52, 4.64, 0.82, 0.76, 1.00, (0.0, 0.71, 0.70)),
+        (-0.98, 4.46, 0.78, 0.74, 0.98, (0.0, 0.72, 0.69)),
+        (-0.44, 4.28, 0.74, 0.72, 0.96, (0.0, 0.73, 0.68)),
+        ( 0.10, 4.10, 0.70, 0.70, 0.94, (0.0, 0.74, 0.67)),
+        ( 0.64, 3.90, 0.66, 0.66, 0.90, (0.0, 0.75, 0.66)),
+        ( 1.18, 3.70, 0.62, 0.62, 0.88, (0.0, 0.76, 0.65)),
+        ( 1.70, 3.48, 0.58, 0.58, 0.84, (0.0, 0.77, 0.64)),
     ]
     for sy, sz, w, d, h, dv in torso_spikes:
         vk.add_dorsal_spike(
@@ -294,29 +343,33 @@ def build_torso(mat, uv_reg):
 
 
 def build_neck(mat, uv_reg):
-    """Build extended S-curved muscular CrimsonDragon_neck lifting head clear of chest."""
+    """
+    Build elongated forward-down-then-up S-curved CrimsonDragon_neck aligned to vk.SPEC['neck']
+    (opening a clean valley between head crest and wing knuckle), with shorter darker swept-back spines.
+    """
     bm, uv = vk.make_bm()
     nsp = vk.SPEC["neck"]
-    p0 = Vector(nsp["p0"])  # (0, -2.55, 3.60)
-    p1 = Vector(nsp["p1"])  # (0, -3.55, 4.65)
-    p2 = Vector(nsp["p2"])  # (0, -4.45, 5.65)
+    p0 = Vector(nsp["p0"])  # (0.0, -2.35, 4.10)
+    p1 = Vector(nsp["p1"])  # (0.0, -3.45, 4.45)
+    p2 = Vector(nsp["p2"])  # (0.0, -4.45, 5.40)
+    p3 = Vector(nsp["p3"])  # (0.0, -4.95, 6.08)
 
-    # 1. Muscular S-curved crimson neck core bridging smoothly to elevated head
+    # 1. Explicit forward-down-then-up S-curved muscular crimson neck core
     vk.add_px_taper(
         bm, uv, uv_reg,
         pts=[
             p0 + Vector((0.0,  0.34,  0.04)),
-            p0 + Vector((0.0,  0.02,  0.14)),
-            p1 + Vector((0.0,  0.04,  0.14)),
-            p2 + Vector((0.0,  0.02,  0.12)),
-            p2 + Vector((0.0, -0.34,  0.16)),
+            p0 + Vector((0.0, -0.10,  0.04)),
+            p1 + Vector((0.0,  0.00,  0.00)),
+            p2 + Vector((0.0,  0.00,  0.02)),
+            p3 + Vector((0.0, -0.35,  0.08)),
         ],
         radii=[
-            (1.08, 0.88),
-            (1.02, 0.82),
-            (0.92, 0.74),
-            (0.84, 0.68),
-            (0.78, 0.64),
+            (1.26, 1.06),
+            (1.16, 0.96),
+            (1.04, 0.88),
+            (0.94, 0.80),
+            (0.86, 0.74),
         ],
         tile="crimson_plain",
         sides=4,
@@ -324,26 +377,27 @@ def build_neck(mat, uv_reg):
         up_hint=Vector((0, 0, 1)),
     )
 
-    # 2. Segmented throat continuation rising cleanly from chest_lava up under jaw hinge
+    # 2. Segmented throat continuation sweeping flush along S-curve from upper chest collar into jaw underside
     _add_uv_prism(
         bm, uv, uv_reg,
         stations=[
-            (0.80, -3.02, 3.44, 0.64, -2.38, 3.66),
-            (0.66, -3.76, 3.94, 0.54, -3.18, 4.22),
-            (0.48, -4.46, 4.46, 0.42, -3.98, 4.70),
+            (0.88, -3.50, 4.44, 0.76, -2.42, 4.54),
+            (0.76, -4.24, 4.62, 0.66, -3.28, 4.82),
+            (0.64, -4.96, 5.14, 0.56, -4.16, 5.42),
+            (0.54, -5.36, 5.56, 0.48, -4.76, 5.88),
         ],
         front_tile="belly_lava",
-        side_tile="crimson_magma",
+        side_tile="crimson_plain",
         back_tile="crimson_plain",
         cap_tile="crimson_plain",
-        v_stops=[0.0, 0.48, 0.96],
+        v_stops=[0.0, 0.34, 0.68, 1.0],
     )
 
-    # 3. Layered crimson side neck armor plates (3 shingled bands per side)
+    # 3. Clean crimson_plain scale-brick side neck armor plates following the S-curve
     neck_side_plates = [
-        (0.82, -2.74, 3.74, (0.44, 0.78, 1.02), (-0.64, 0.14, -0.10), "crimson_magma"),
-        (0.74, -3.38, 4.26, (0.42, 0.76, 0.96), (-0.64, 0.14, -0.10), "crimson_magma_d"),
-        (0.68, -4.02, 4.78, (0.38, 0.72, 0.88), (-0.60, 0.12, -0.10), "crimson_plain"),
+        (0.92, -2.86, 4.26, (0.48, 0.96, 1.04), (-0.28, 0.14, -0.10), "crimson_plain"),
+        (0.86, -3.86, 4.78, (0.46, 0.94, 1.02), (-0.64, 0.14, -0.10), "crimson_plain"),
+        (0.80, -4.60, 5.62, (0.42, 0.86, 0.96), (-0.72, 0.12, -0.10), "crimson_plain"),
     ]
     for s in (-1, 1):
         for px, py, pz, sz, (rx, ry, rz), tile in neck_side_plates:
@@ -355,30 +409,35 @@ def build_neck(mat, uv_reg):
                 tile=tile,
             )
 
-    # 4. Compact beveled royal-purple dorsal neck armor bridge
+    # 4. Compact dark-purple dorsal neck armor bridge following the low S-curve valley
     vk.add_px_box(
         bm, uv, uv_reg,
-        center=(0.0, -2.92, 4.16),
-        size=(0.74, 1.16, 0.38),
+        center=(0.0, -2.92, 4.68),
+        size=(0.68, 1.18, 0.38),
+        rot_euler=(-0.30, 0.0, 0.0),
+        tile="obsidian_purple",
+    )
+    vk.add_px_box(
+        bm, uv, uv_reg,
+        center=(0.0, -3.92, 5.18),
+        size=(0.64, 1.22, 0.38),
+        rot_euler=(-0.66, 0.0, 0.0),
+        tile="obsidian_purple",
+    )
+    vk.add_px_box(
+        bm, uv, uv_reg,
+        center=(0.0, -4.64, 6.02),
+        size=(0.60, 1.06, 0.36),
         rot_euler=(-0.64, 0.0, 0.0),
         tile="obsidian_purple",
     )
-    vk.add_px_box(
-        bm, uv, uv_reg,
-        center=(0.0, -3.76, 4.86),
-        size=(0.72, 1.16, 0.38),
-        rot_euler=(-0.58, 0.0, 0.0),
-        tile="obsidian_purple",
-    )
 
-    # 5. 6 overlapping royal-purple dorsal neck crest spikes matching reference silhouette
+    # 5. 4 Shorter, thicker swept-back dark-purple dorsal neck spines hugging the S-neck valley
     neck_spikes = [
-        (-2.62, 4.02, 0.68, 0.58, 0.84, (0.0, 0.56, 0.83)),
-        (-3.00, 4.30, 0.66, 0.56, 0.84, (0.0, 0.54, 0.84)),
-        (-3.38, 4.58, 0.64, 0.54, 0.84, (0.0, 0.52, 0.85)),
-        (-3.76, 4.88, 0.62, 0.52, 0.82, (0.0, 0.50, 0.87)),
-        (-4.12, 5.16, 0.60, 0.50, 0.80, (0.0, 0.48, 0.88)),
-        (-4.46, 5.42, 0.56, 0.46, 0.76, (0.0, 0.46, 0.89)),
+        (-2.68, 4.74, 0.84, 0.78, 0.94, (0.0, 0.72, 0.69)),
+        (-3.28, 4.86, 0.82, 0.76, 0.96, (0.0, 0.72, 0.69)),
+        (-3.90, 5.26, 0.80, 0.74, 0.98, (0.0, 0.70, 0.71)),
+        (-4.46, 5.88, 0.76, 0.72, 1.00, (0.0, 0.68, 0.73)),
     ]
     for sy, sz, w, d, h, dv in neck_spikes:
         vk.add_dorsal_spike(
@@ -392,197 +451,215 @@ def build_neck(mat, uv_reg):
     return [vk.finish_bm("CrimsonDragon_neck", bm, mat)]
 
 
+def _add_voxel_tooth(bm, uv_layer, uv_reg, base_pos, dir_vec, width, depth, height, tile="tooth_white"):
+    """
+    Single-piece tapered square-pyramid warm-cream voxel fang (zero mid-seam).
+    """
+    d = Vector(dir_vec).normalized()
+    base = Vector(base_pos)
+    rx0 = width * 0.7071
+    rz0 = depth * 0.7071
+    rx_tip = max(0.014, width * 0.08)
+    rz_tip = max(0.014, depth * 0.08)
+    vk.add_px_taper(
+        bm, uv_layer, uv_reg,
+        pts=[
+            base - d * 0.04,
+            base + d * height,
+        ],
+        radii=[
+            (rx0, rz0),
+            (rx_tip, rz_tip),
+        ],
+        tile=tile,
+        sides=4,
+        cap_ends=True,
+        up_hint=Vector((0, -1, 0)),
+        continuous_v=True,
+    )
+
+
 def build_head_and_jaw(mat, uv_reg):
-    """Build fierce CrimsonDragon_head (tapered snout, 4 stepped flared horns) and CrimsonDragon_jaw."""
+    """
+    Build CrimsonDragon_head & CrimsonDragon_jaw aligned to vk.SPEC['head']:
+      - Wider boxy snout with heavy aggressive brow ridges over inset fiery eyes
+      - Shorter, thicker dark-purple swept-back dorsal skull spines hugging skull (Z<=7.58)
+      - 4 smoothly curved stepped lyre/U cream horns (continuous_v=True, ZERO 90-deg pipe kinks,
+        ZERO dark joint seams or blotches, upper Z=8.12 <= wing peak, clear 4-horn separation)
+      - Thickened lower jaw & jaw hinge closing dark throat cavity, with balanced interlocking fangs.
+    """
     hsp = vk.SPEC["head"]
-    hinge = Vector(hsp["jaw_hinge"])  # (0.0, -4.70, 5.10)
+    cranium_c = Vector(hsp["cranium_c"])    # (0.0, -5.35, 6.22)
+    snout_c = Vector(hsp["snout_c"])        # (0.0, -6.58, 5.95)
+    hinge = Vector(hsp["jaw_hinge"])        # (0.0, -5.12, 5.38)
+    snout_tip_y = float(hsp["snout_tip_y"]) # -7.45
 
     # ==========================================================================
     # A. HEAD
     # ==========================================================================
     bm_h, uv_h = vk.make_bm()
 
-    # 1. Elevated rear cranium & upper occiput cap (cranium_c = (0, -4.82, 5.18))
+    # 1. Broad rear cranium & tapered occiput base
     vk.add_px_box(
         bm_h, uv_h, uv_reg,
-        center=(0.0, -4.82, 5.19),
-        size=(1.60, 1.28, 1.10),
-        rot_euler=(0.06, 0.0, 0.0),
+        center=cranium_c,
+        size=(1.76, 1.44, 1.18),
+        rot_euler=(0.05, 0.0, 0.0),
         face_tiles={
             "front":  "crimson_plain",
             "back":   "obsidian_purple",
-            "left":   "crimson_magma",
-            "right":  "crimson_magma",
-            "top":    "obsidian_purple",
-            "bottom": "mouth_dark",
-        },
-    )
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -4.74, 5.74),
-        size=(1.28, 1.12, 0.46),
-        rot_euler=(0.10, 0.0, 0.0),
-        tile="obsidian_purple",
-    )
-
-    # 2. Tapered, angular snout (narrowed ~22% in Front, tip_y = -6.95)
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -5.70, 5.09),
-        size=(1.16, 0.92, 0.78),
-        rot_euler=(0.06, 0.0, 0.0),
-        face_tiles={
-            "front":  "crimson_plain",
-            "back":   "crimson_plain",
-            "left":   "crimson_magma_b",
-            "right":  "crimson_magma_b",
-            "top":    "obsidian_purple",
-            "bottom": "mouth_dark",
-        },
-    )
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -6.44, 5.02),
-        size=(0.98, 0.84, 0.56),
-        rot_euler=(0.04, 0.0, 0.0),
-        face_tiles={
-            "front":  "head_front",
-            "back":   "crimson_plain",
-            "right":  "head_side",
-            "left":   "head_side",
+            "left":   "crimson_plain",
+            "right":  "crimson_plain",
             "top":    "crimson_plain",
             "bottom": "mouth_dark",
         },
-        face_opts={"left": {"flip_u": True}},
     )
     vk.add_px_box(
         bm_h, uv_h, uv_reg,
-        center=(0.0, -6.64, 4.86),
-        size=(0.92, 0.64, 0.25),
+        center=(0.0, cranium_c.y + 0.56, cranium_c.z),
+        size=(1.44, 0.78, 1.00),
+        rot_euler=(0.12, 0.0, 0.0),
+        tile="crimson_plain",
+        face_tiles={"back": "obsidian_purple", "top": "obsidian_purple"},
+    )
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, cranium_c.y + 0.06, cranium_c.z + 0.52),
+        size=(0.82, 1.32, 0.34),
+        rot_euler=(0.10, 0.0, 0.0),
+        tile="obsidian_purple",
+        face_tiles={"left": "crimson_plain", "right": "crimson_plain"},
+    )
+
+    # 2. Wider, heavier armored snout (snout_tip_y = -7.45)
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -6.14, snout_c.z + 0.13),
+        size=(1.50, 1.10, 0.84),
         rot_euler=(0.04, 0.0, 0.0),
         tile="crimson_plain",
         face_tiles={"bottom": "mouth_dark"},
     )
     vk.add_px_box(
         bm_h, uv_h, uv_reg,
-        center=(0.0, -6.36, 5.33),
-        size=(0.74, 0.68, 0.20),
-        rot_euler=(0.06, 0.0, 0.0),
-        tile="obsidian_purple",
+        center=(0.0, snout_c.y - 0.12, snout_c.z + 0.05),
+        size=(1.34, 0.90, 0.72),
+        rot_euler=(0.04, 0.0, 0.0),
+        tile="crimson_plain",
+        face_tiles={"bottom": "mouth_dark"},
     )
-
-    # 3. Tapered upper lip rails, dark mouth roof & throat back-wall
     vk.add_px_box(
         bm_h, uv_h, uv_reg,
-        center=(0.0, -6.80, 4.74),
-        size=(0.84, 0.28, 0.15),
+        center=(0.0, snout_tip_y + 0.28, snout_c.z - 0.01),
+        size=(1.18, 0.58, 0.60),
+        rot_euler=(0.04, 0.0, 0.0),
+        tile="crimson_plain",
+        face_tiles={"bottom": "mouth_dark"},
+    )
+    # Flush crimson upper-lip rail anchoring upper fangs cleanly
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, snout_tip_y + 0.24, 5.65),
+        size=(1.14, 0.48, 0.18),
         rot_euler=(0.04, 0.0, 0.0),
         tile="crimson_plain",
     )
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -5.90, 4.72),
-        size=(0.84, 1.88, 0.17),
-        rot_euler=(0.04, 0.0, 0.0),
-        tile="mouth_dark",
-    )
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -4.84, 4.58),
-        size=(1.08, 0.86, 0.76),
-        tile="mouth_dark",
-    )
+
+    # 3. Sculpted 3D recessed dark voxel nostrils under heavy nostril hoods
     for s in (-1, 1):
         vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=(s * 0.43, -5.98, 4.74),
-            size=(0.19, 1.72, 0.17),
-            rot_euler=(0.04, 0.0, s * 0.06),
-            tile="crimson_plain",
-        )
-
-    # 4. Stepped royal-purple nasal ridge + crisp nasal crest bumps
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -6.22, 5.44),
-        size=(0.56, 0.58, 0.19),
-        rot_euler=(-0.06, 0.0, 0.0),
-        tile="obsidian_purple",
-    )
-    vk.add_px_box(
-        bm_h, uv_h, uv_reg,
-        center=(0.0, -5.74, 5.56),
-        size=(0.64, 0.68, 0.22),
-        rot_euler=(-0.10, 0.0, 0.0),
-        tile="obsidian_purple",
-    )
-    vk.add_dorsal_spike(
-        bm_h, uv_h, uv_reg,
-        base_pos=(0.0, -6.26, 5.48),
-        dir_vec=(0.0, 0.42, 0.91),
-        width=0.36, depth=0.34, height=0.40,
-        tile="spine_purple",
-    )
-
-    # 5. Sleek angled fiery eye slits tightly framed by heavy stepped dark-purple brow ridges
-    for s in (-1, 1):
-        vk.add_px_box(
-            bm_h, uv_h, uv_reg,
-            center=(s * 0.54, -5.74, 5.23),
-            size=(0.34, 0.52, 0.22),
-            rot_euler=(math.radians(24), s * math.radians(-16), s * math.radians(-22)),
+            center=(s * 0.40, snout_tip_y + 0.015, 6.13),
+            size=(0.17, 0.08, 0.11),
+            rot_euler=(0.04, 0.0, 0.0),
             tile="mouth_dark",
         )
         vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=(s * 0.60, -5.76, 5.23),
-            size=(0.24, 0.38, 0.12),
-            rot_euler=(math.radians(24), s * math.radians(-18), s * math.radians(-22)),
-            tile="lava_core",
-        )
-        vk.add_px_box(
-            bm_h, uv_h, uv_reg,
-            center=(s * 0.60, -5.68, 4.99),
-            size=(0.25, 0.64, 0.26),
-            rot_euler=(math.radians(8), s * math.radians(-6), s * math.radians(-10)),
-            tile="crimson_magma",
-        )
-        vk.add_px_box(
-            bm_h, uv_h, uv_reg,
-            center=(s * 0.50, -5.70, 5.37),
-            size=(0.46, 0.84, 0.17),
-            rot_euler=(math.radians(26), s * math.radians(-20), s * math.radians(-18)),
-            face_tiles={
-                "front":  "crimson_plain",
-                "back":   "crimson_plain",
-                "left":   "crimson_plain",
-                "right":  "crimson_plain",
-                "top":    "obsidian_purple",
-                "bottom": "mouth_dark",
-            },
-        )
-        vk.add_px_box(
-            bm_h, uv_h, uv_reg,
-            center=(s * 0.48, -5.32, 5.58),
-            size=(0.52, 0.88, 0.22),
-            rot_euler=(math.radians(20), s * math.radians(-16), s * math.radians(-12)),
-            tile="obsidian_purple",
-        )
-        vk.add_px_box(
-            bm_h, uv_h, uv_reg,
-            center=(s * 0.76, -4.86, 5.38),
-            size=(0.35, 0.76, 0.40),
-            rot_euler=(0.06, s * -0.10, s * -0.12),
+            center=(s * 0.42, snout_tip_y + 0.18, 6.22),
+            size=(0.24, 0.30, 0.10),
+            rot_euler=(-0.06, s * -0.10, 0.0),
             tile="crimson_plain",
+            face_tiles={"top": "obsidian_purple"},
         )
 
-    # 6. Bold broad dark-purple crown crest plates nestled evenly between the upper horns
-    crown_center_spikes = [
-        (-5.60, 5.64, 0.58, 0.46, 0.72, (0.0, 0.34, 0.94)),
-        (-5.14, 5.82, 0.66, 0.52, 0.88, (0.0, 0.40, 0.92)),
-        (-4.66, 5.90, 0.70, 0.54, 0.92, (0.0, 0.44, 0.90)),
+    # 4. Thick sealed dark mouth cavity & cheek hinge walls (zero hollow throat leaks!)
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -6.34, 5.66),
+        size=(1.04, 2.06, 0.28),
+        rot_euler=(0.04, 0.0, 0.0),
+        tile="mouth_dark",
+    )
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -5.18, 5.50),
+        size=(1.16, 1.18, 1.02),
+        tile="mouth_dark",
+    )
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -5.92, 5.58),
+        size=(0.94, 1.02, 0.60),
+        rot_euler=(0.04, 0.0, 0.0),
+        tile="mouth_dark",
+    )
+    for s in (-1, 1):
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.52, -6.34, 5.66),
+            size=(0.20, 1.98, 0.22),
+            rot_euler=(0.04, 0.0, s * 0.06),
+            tile="crimson_plain",
+        )
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.42, -5.76, 5.46),
+            size=(0.26, 1.18, 0.58),
+            rot_euler=(0.04, 0.0, s * 0.04),
+            tile="mouth_dark",
+        )
+
+    # 5. Stepped dark obsidian-purple nose bridge & compact nasal horn
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, snout_tip_y + 0.36, 6.26),
+        size=(0.56, 0.60, 0.18),
+        rot_euler=(-0.08, 0.0, 0.0),
+        tile="obsidian_purple",
+        face_tiles={"left": "crimson_plain", "right": "crimson_plain"},
+    )
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -6.58, 6.38),
+        size=(0.62, 0.72, 0.22),
+        rot_euler=(-0.10, 0.0, 0.0),
+        tile="obsidian_purple",
+        face_tiles={"left": "crimson_plain", "right": "crimson_plain"},
+    )
+    vk.add_px_box(
+        bm_h, uv_h, uv_reg,
+        center=(0.0, -6.02, 6.52),
+        size=(0.70, 0.76, 0.24),
+        rot_euler=(-0.12, 0.0, 0.0),
+        tile="obsidian_purple",
+    )
+    vk.add_dorsal_spike(
+        bm_h, uv_h, uv_reg,
+        base_pos=(0.0, -6.90, 6.32),
+        dir_vec=(0.0, 0.70, 0.71),
+        width=0.38, depth=0.44, height=0.40,
+        tile="spine_purple",
+    )
+
+    # 6. Dark obsidian-purple swept-back dorsal skull crest (compact jagged crown, NOT tall bright Mohawk!)
+    crown_ridges = [
+        (-6.20, 6.58, 0.60, 0.60, 0.72, (0.0, 0.62, 0.78)),
+        (-5.74, 6.72, 0.68, 0.68, 0.96, (0.0, 0.60, 0.80)),
+        (-5.26, 6.78, 0.74, 0.74, 1.14, (0.0, 0.60, 0.80)),
+        (-4.78, 6.66, 0.74, 0.74, 1.12, (0.0, 0.64, 0.77)),
     ]
-    for sy, sz, w, d, h, dv in crown_center_spikes:
+    for sy, sz, w, d, h, dv in crown_ridges:
         vk.add_dorsal_spike(
             bm_h, uv_h, uv_reg,
             base_pos=(0.0, sy, sz),
@@ -593,228 +670,310 @@ def build_head_and_jaw(mat, uv_reg):
     for s in (-1, 1):
         vk.add_dorsal_spike(
             bm_h, uv_h, uv_reg,
-            base_pos=(s * 0.42, -5.10, 5.78),
-            dir_vec=(s * 0.24, 0.40, 0.88),
-            width=0.50, depth=0.42, height=0.84,
+            base_pos=(s * 0.38, -5.62, 6.66),
+            dir_vec=(s * 0.22, 0.62, 0.75),
+            width=0.48, depth=0.50, height=0.82,
             tile="spine_purple",
         )
         vk.add_dorsal_spike(
             bm_h, uv_h, uv_reg,
-            base_pos=(s * 0.48, -4.62, 5.82),
-            dir_vec=(s * 0.26, 0.44, 0.86),
-            width=0.52, depth=0.44, height=0.88,
+            base_pos=(s * 0.46, -5.10, 6.64),
+            dir_vec=(s * 0.24, 0.64, 0.73),
+            width=0.52, depth=0.54, height=0.96,
             tile="spine_purple",
         )
 
-    # 7. Compact sculpted crimson cheek armor behind jaw hinge
+    # 7. Sleek inset fiery eyes, heavy fierce flaring brow plates & merged temple/cheek mounts
     for s in (-1, 1):
         vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=(s * 0.74, -4.98, 4.86),
-            size=(0.38, 0.76, 0.46),
-            rot_euler=(0.05, s * 0.10, s * 0.16),
-            tile="crimson_magma",
+            center=(s * 0.64, -6.18, 6.24),
+            size=(0.34, 0.56, 0.24),
+            rot_euler=(math.radians(22), s * math.radians(-16), s * math.radians(-20)),
+            tile="mouth_dark",
         )
         vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=(s * 0.78, -4.82, 4.64),
-            size=(0.35, 0.64, 0.38),
-            rot_euler=(-0.04, 0.0, s * 0.18),
+            center=(s * 0.69, -6.20, 6.24),
+            size=(0.24, 0.42, 0.14),
+            rot_euler=(math.radians(22), s * math.radians(-18), s * math.radians(-20)),
+            tile="lava_core",
+        )
+        # Heavy sub-orbital crimson cheek shelf
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.68, -6.10, 5.98),
+            size=(0.32, 0.84, 0.28),
+            rot_euler=(math.radians(8), s * math.radians(-8), s * math.radians(-10)),
             tile="crimson_plain",
         )
-
-    # 8. 4 STEPPED BACKWARD-SWEPT & OUTWARD-FLARED IVORY HORNS (~30 deg elevation)
-    for s in (-1, 1):
-        u_pts = [
-            Vector((s * 0.76, -4.82, 5.56)),
-            Vector((s * 1.42, -4.22, 5.70)),
-            Vector((s * 1.92, -3.50, 6.02)),
-            Vector((s * 1.92, -2.80, 6.50)),
-            Vector((s * 1.66, -2.44, 7.04)),
-        ]
-        u_tang0 = (u_pts[1] - u_pts[0]).normalized()
-        vk.add_px_box_along(
+        # Heavy flared crimson/purple brow ridge overhanging eye fiercely
+        vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=u_pts[0] + u_tang0 * 0.10,
-            fwd_vec=u_tang0,
-            size_w_l_h=(0.60, 0.44, 0.60),
+            center=(s * 0.62, -6.10, 6.44),
+            size=(0.56, 0.98, 0.24),
+            rot_euler=(math.radians(24), s * math.radians(-24), s * math.radians(-18)),
+            face_tiles={
+                "front":  "crimson_plain",
+                "back":   "crimson_plain",
+                "left":   "crimson_plain",
+                "right":  "crimson_plain",
+                "top":    "obsidian_purple",
+                "bottom": "mouth_dark",
+            },
+        )
+        # Upper stepped brow plate fanning cleanly into temple
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.54, -5.62, 6.64),
+            size=(0.54, 0.96, 0.26),
+            rot_euler=(math.radians(18), s * math.radians(-18), s * math.radians(-12)),
+            face_tiles={
+                "front":  "crimson_plain",
+                "back":   "obsidian_purple",
+                "left":   "crimson_plain",
+                "right":  "crimson_plain",
+                "top":    "obsidian_purple",
+                "bottom": "crimson_plain",
+            },
+        )
+        # Thick merged temple & cheek horn mounts wrapping seamlessly around horn sockets & closing jaw hinge
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.76, -5.28, 6.42),
+            size=(0.48, 0.96, 0.54),
+            rot_euler=(0.06, s * -0.08, s * -0.22),
             tile="crimson_plain",
             face_tiles={"top": "obsidian_purple", "back": "obsidian_purple"},
         )
-        vk.add_px_box_along(
+        vk.add_px_box(
             bm_h, uv_h, uv_reg,
-            center=u_pts[0] + u_tang0 * 0.32,
-            fwd_vec=u_tang0,
-            size_w_l_h=(0.54, 0.32, 0.54),
-            tile="obsidian_purple",
-            face_tiles={"top": "spine_purple"},
+            center=(s * 0.76, -5.36, 5.84),
+            size=(0.46, 1.04, 0.54),
+            rot_euler=(0.04, s * 0.04, s * -0.18),
+            tile="crimson_plain",
         )
+        vk.add_px_box(
+            bm_h, uv_h, uv_reg,
+            center=(s * 0.68, -4.96, 5.56),
+            size=(0.42, 0.86, 0.62),
+            rot_euler=(-0.06, s * 0.04, s * 0.10),
+            tile="crimson_plain",
+            face_tiles={"back": "obsidian_purple"},
+        )
+
+    # 8. 4 SMOOTHLY CURVED STEPPED LYRE/U CREAM HORNS (ZERO 90-deg pipe bends, ZERO dark seams!)
+    #    - Upper horns curve smoothly outward, backward, upward, then slightly inward to Z=8.12
+    #      (level with/below wing arches Z=8.55..8.65).
+    #    - Lower horns project clearly outward/backward beneath brow/ear to Z=6.68 for crisp 4-horn separation!
+    for s in (-1, 1):
+        # Upper horn temple collar socket
+        vk.add_px_taper(
+            bm_h, uv_h, uv_reg,
+            pts=[
+                Vector((s * 0.72, -5.28, 6.42)),
+                Vector((s * 0.94, -5.06, 6.46)),
+            ],
+            radii=[(0.38, 0.36), (0.37, 0.35)],
+            tile="obsidian_purple",
+            sides=4,
+            cap_ends=True,
+            up_hint=Vector((0, 0, 1)),
+        )
+        u_pts = [
+            Vector((s * 0.88, -5.12, 6.45)),
+            Vector((s * 1.24, -4.84, 6.52)),
+            Vector((s * 1.62, -4.46, 6.72)),
+            Vector((s * 1.90, -4.02, 7.06)),
+            Vector((s * 1.94, -3.66, 7.50)),
+            Vector((s * 1.80, -3.40, 7.96)),
+            Vector((s * 1.56, -3.26, 8.34)),
+            Vector((s * 1.34, -3.22, 8.54)),
+        ]
         vk.add_px_taper(
             bm_h, uv_h, uv_reg,
             pts=u_pts,
             radii=[
-                (0.35, 0.35),
-                (0.31, 0.31),
-                (0.26, 0.26),
-                (0.19, 0.19),
-                (0.058, 0.058),
+                (0.39, 0.37),
+                (0.36, 0.34),
+                (0.32, 0.30),
+                (0.28, 0.27),
+                (0.23, 0.22),
+                (0.18, 0.17),
+                (0.11, 0.11),
+                (0.045, 0.045),
             ],
             tile="horn_bone",
             sides=4,
             cap_ends=True,
             up_hint=Vector((0, 0, 1)),
+            continuous_v=True,
         )
 
-        l_pts = [
-            Vector((s * 0.78, -4.80, 4.88)),
-            Vector((s * 1.36, -4.24, 4.86)),
-            Vector((s * 1.76, -3.58, 5.04)),
-            Vector((s * 1.80, -2.98, 5.42)),
-            Vector((s * 1.60, -2.60, 5.84)),
-        ]
-        l_tang0 = (l_pts[1] - l_pts[0]).normalized()
-        vk.add_px_box_along(
+        # Lower cheek horn socket
+        vk.add_px_taper(
             bm_h, uv_h, uv_reg,
-            center=l_pts[0] + l_tang0 * 0.08,
-            fwd_vec=l_tang0,
-            size_w_l_h=(0.46, 0.38, 0.46),
-            tile="crimson_plain",
-            face_tiles={"top": "obsidian_purple"},
-        )
-        vk.add_px_box_along(
-            bm_h, uv_h, uv_reg,
-            center=l_pts[0] + l_tang0 * 0.26,
-            fwd_vec=l_tang0,
-            size_w_l_h=(0.42, 0.26, 0.42),
+            pts=[
+                Vector((s * 0.72, -5.24, 5.76)),
+                Vector((s * 0.94, -5.04, 5.74)),
+            ],
+            radii=[(0.30, 0.28), (0.29, 0.27)],
             tile="obsidian_purple",
-            face_tiles={"top": "spine_purple"},
+            sides=4,
+            cap_ends=True,
+            up_hint=Vector((0, 0, 1)),
         )
+        # Lower horn sweeps smoothly outward & backward beneath the ear/brow (distinct from upper!)
+        l_pts = [
+            Vector((s * 0.88, -5.10, 5.74)),
+            Vector((s * 1.24, -4.84, 5.72)),
+            Vector((s * 1.56, -4.52, 5.78)),
+            Vector((s * 1.76, -4.16, 5.94)),
+            Vector((s * 1.80, -3.78, 6.18)),
+            Vector((s * 1.72, -3.48, 6.46)),
+            Vector((s * 1.58, -3.32, 6.68)),
+        ]
         vk.add_px_taper(
             bm_h, uv_h, uv_reg,
             pts=l_pts,
             radii=[
-                (0.25, 0.25),
-                (0.23, 0.23),
-                (0.19, 0.19),
-                (0.135, 0.135),
-                (0.046, 0.046),
+                (0.30, 0.28),
+                (0.28, 0.26),
+                (0.24, 0.23),
+                (0.20, 0.19),
+                (0.16, 0.15),
+                (0.11, 0.11),
+                (0.042, 0.042),
             ],
             tile="horn_bone",
             sides=4,
             cap_ends=True,
             up_hint=Vector((0, 0, 1)),
+            continuous_v=True,
         )
 
-    # 9. Bold staggered triangular upper dragon fangs
+    # 9. Balanced interlocking upper fangs
     upper_teeth = [
-        (0.15, -6.84, 0.30, 0.105, 0.04),
-        (0.36, -6.68, 0.54, 0.150, 0.06),
-        (0.41, -6.32, 0.34, 0.115, 0.08),
-        (0.44, -5.98, 0.38, 0.120, 0.10),
-        (0.46, -5.66, 0.32, 0.108, 0.10),
-        (0.48, -5.34, 0.34, 0.112, 0.12),
-        (0.50, -5.04, 0.26, 0.098, 0.14),
+        (0.16, -7.32, 0.14, 0.14, 0.25, -0.04),
+        (0.44, -7.16, 0.22, 0.22, 0.48,  0.02),
+        (0.49, -6.78, 0.17, 0.18, 0.34,  0.04),
+        (0.51, -6.40, 0.18, 0.18, 0.36,  0.06),
+        (0.52, -6.02, 0.16, 0.17, 0.30,  0.06),
+        (0.52, -5.66, 0.15, 0.16, 0.25,  0.08),
     ]
     for s in (-1, 1):
-        for tx, ty, th, tr, tdy in upper_teeth:
-            base = Vector((s * tx, ty, 4.70))
-            d = Vector((0.0, tdy, -1.0)).normalized()
-            vk.add_px_taper(
+        for tx, ty, tw, td, th, tdy in upper_teeth:
+            _add_voxel_tooth(
                 bm_h, uv_h, uv_reg,
-                pts=[
-                    base - d * 0.05,
-                    base + d * (th * 0.42),
-                    base + d * th,
-                ],
-                radii=[(tr, tr), (tr * 0.54, tr * 0.54), (0.018, 0.018)],
+                base_pos=(s * tx, ty, 5.58),
+                dir_vec=(0.0, tdy, -1.0),
+                width=tw, depth=td, height=th,
                 tile="tooth_white",
-                sides=4,
-                cap_ends=True,
-                up_hint=Vector((0, -1, 0)),
             )
 
     head_obj = vk.finish_bm("CrimsonDragon_head", bm_h, mat)
 
     # ==========================================================================
-    # B. ARTICULATED LOWER JAW (tapered, ~15.5 deg open snarl around hinge)
+    # B. THICKENED STURDY LOWER JAW & CLOSED HINGE CHEEKS
     # ==========================================================================
     bm_j, uv_j = vk.make_bm()
 
+    # Thickened hinge & cheek plates bridging seamlessly into cranium/neck (no hollow throat cavity!)
     vk.add_px_box(
         bm_j, uv_j, uv_reg,
         center=(0.0, -0.22, -0.06),
-        size=(1.08, 0.68, 0.36),
+        size=(1.32, 0.96, 0.68),
         tile="crimson_plain",
     )
     for s in (-1, 1):
         vk.add_px_box(
             bm_j, uv_j, uv_reg,
-            center=(s * 0.36, -1.20, -0.10),
-            size=(0.28, 1.88, 0.30),
+            center=(s * 0.44, -1.22, -0.14),
+            size=(0.38, 2.12, 0.54),
             rot_euler=(0.0, 0.0, s * 0.08),
-            tile="crimson_magma",
+            tile="crimson_plain",
         )
-    # Tapered shorter chin (local Y = -2.26 -> world Y ~ -6.96)
+        # Armored jaw-hinge cheek wings sealing sides of throat hinge cleanly
+        vk.add_px_box(
+            bm_j, uv_j, uv_reg,
+            center=(s * 0.56, -0.26, 0.06),
+            size=(0.32, 0.84, 0.66),
+            rot_euler=(-0.08, 0.0, s * 0.06),
+            tile="crimson_plain",
+            face_tiles={"back": "obsidian_purple"},
+        )
+    # Sturdy armored lower chin & deep ventral throat gusset bridging seamlessly to neck
     vk.add_px_box(
         bm_j, uv_j, uv_reg,
-        center=(0.0, -2.14, -0.10),
-        size=(0.82, 0.48, 0.28),
-        tile="crimson_magma_b",
+        center=(0.0, -2.18, -0.14),
+        size=(1.08, 0.62, 0.52),
+        tile="crimson_plain",
     )
     vk.add_px_box(
         bm_j, uv_j, uv_reg,
-        center=(0.0, -1.96, -0.24),
-        size=(0.64, 0.56, 0.16),
-        rot_euler=(-0.12, 0.0, 0.0),
+        center=(0.0, -2.00, -0.38),
+        size=(0.86, 0.68, 0.26),
+        rot_euler=(-0.10, 0.0, 0.0),
         tile="obsidian_purple",
     )
-
-    # Dark inner jaw floor & stepped tongue
     vk.add_px_box(
         bm_j, uv_j, uv_reg,
-        center=(0.0, -1.16, -0.12),
-        size=(0.68, 1.78, 0.18),
+        center=(0.0, -1.08, -0.36),
+        size=(0.98, 1.56, 0.34),
+        rot_euler=(-0.06, 0.0, 0.0),
+        tile="crimson_plain",
+    )
+    vk.add_px_box(
+        bm_j, uv_j, uv_reg,
+        center=(0.0, -0.32, -0.32),
+        size=(1.10, 0.88, 0.42),
+        rot_euler=(-0.08, 0.0, 0.0),
+        tile="crimson_plain",
+    )
+
+    # Thick sealed dark inner jaw floor & deep pharynx wall closing throat cavity completely
+    vk.add_px_box(
+        bm_j, uv_j, uv_reg,
+        center=(0.0, -1.16, -0.04),
+        size=(0.90, 2.02, 0.38),
         tile="mouth_dark",
     )
     vk.add_px_box(
         bm_j, uv_j, uv_reg,
-        center=(0.0, -1.06, -0.02),
-        size=(0.42, 1.24, 0.14),
-        rot_euler=(-0.05, 0.0, 0.0),
+        center=(0.0, -1.04, 0.10),
+        size=(0.72, 1.62, 0.28),
+        rot_euler=(-0.04, 0.0, 0.0),
+        tile="mouth_dark",
+    )
+    vk.add_px_box(
+        bm_j, uv_j, uv_reg,
+        center=(0.0, -0.38, 0.22),
+        size=(0.96, 0.96, 0.56),
         tile="mouth_dark",
     )
 
-    # Staggered lower triangular dragon fangs interlocking cleanly between upper fangs
+    # Balanced interlocking lower fangs staggered cleanly inside upper arcade
     lower_teeth = [
-        (0.12, -2.22, 0.28, 0.095, -0.06),
-        (0.30, -2.02, 0.48, 0.138, -0.08),
-        (0.35, -1.70, 0.32, 0.105, -0.04),
-        (0.38, -1.38, 0.36, 0.112, -0.02),
-        (0.40, -1.06, 0.30, 0.100,  0.00),
-        (0.42, -0.74, 0.32, 0.102,  0.04),
-        (0.44, -0.44, 0.24, 0.088,  0.06),
+        (0.14, -2.26, 0.13, 0.13, 0.26, -0.06),
+        (0.35, -2.02, 0.20, 0.20, 0.44, -0.05),
+        (0.39, -1.62, 0.16, 0.16, 0.32, -0.02),
+        (0.41, -1.24, 0.17, 0.17, 0.34,  0.00),
+        (0.42, -0.86, 0.16, 0.16, 0.30,  0.02),
+        (0.43, -0.50, 0.15, 0.15, 0.26,  0.04),
     ]
     for s in (-1, 1):
-        for tx, ty, th, tr, tdy in lower_teeth:
-            base = Vector((s * tx, ty, 0.02))
-            d = Vector((0.0, tdy, 1.0)).normalized()
-            vk.add_px_taper(
+        for tx, ty, tw, td, th, tdy in lower_teeth:
+            _add_voxel_tooth(
                 bm_j, uv_j, uv_reg,
-                pts=[
-                    base - d * 0.05,
-                    base + d * (th * 0.42),
-                    base + d * th,
-                ],
-                radii=[(tr, tr), (tr * 0.54, tr * 0.54), (0.018, 0.018)],
+                base_pos=(s * tx, ty, 0.12),
+                dir_vec=(0.0, tdy, 1.0),
+                width=tw, depth=td, height=th,
                 tile="tooth_white",
-                sides=4,
-                cap_ends=True,
-                up_hint=Vector((0, -1, 0)),
             )
 
     xf_jaw = (
         Matrix.Translation(hinge)
-        @ Euler((math.radians(15.5), 0.0, 0.0), "XYZ").to_matrix().to_4x4()
+        @ Euler((math.radians(12.0), 0.0, 0.0), "XYZ").to_matrix().to_4x4()
     )
     bmesh.ops.transform(bm_j, matrix=xf_jaw, verts=bm_j.verts)
     jaw_obj = vk.finish_bm("CrimsonDragon_jaw", bm_j, mat)
