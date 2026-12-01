@@ -1128,3 +1128,58 @@ Fonte: `Referencias/Balanceamente` (placas dos estágios, pads de Wins, terraço
   - Não testado: ataques vistos de perto lutando (precisa clicar FIGHT).
 - Backup: `ServerStorage._Backup_2026-12-01_WorldBosses` (modelos Ignis/Umbra antigos e os 3 scripts).
 - **Pendente:** a Boss Shop ainda vende itens com o tema antigo (aura Ignis Sovereign, Umbra Eclipse, títulos WYRM SLAYER / LICH BANE, Pyroclast Blade…).
+
+## 2026-12-01 — Boss Shop no tema do oceano + ataques e animações novos dos bosses
+- **Loja.** Ids, TargetIds e atributos de posse ficaram iguais (quem comprou continua dono); mudaram nomes, textos, cores e efeitos.
+  - Auras: IgnisSovereign virou **Leviathan Tide** (azul abissal) e UmbraEclipse virou **Drowned Crown** (verde-mar). Partículas, beams e luzes das `AuraEffects` foram recoloridas por matiz.
+  - Títulos: WyrmSlayer virou **LEVIATHAN SLAYER** e LichBane virou **ABYSS BANE**. RAID CHAMPION e INFINITY BREAKER não mudaram.
+  - Armas:
+    - PyroclastBlade virou **Tidefang Greatsword**, com o especial **TSUNAMI CATACLYSM**.
+    - AstralScythe virou **Drowned King's Trident**, com o especial **ABYSSAL REQUIEM**.
+    - Mudaram as cores de PremiumSpecialFX, SlashPackFX e PremiumWeaponFX.
+    - Modelos novos em `assets/pipeline/blender-cel-outline/weapons_boss_ocean.py`, no estilo voxel das armas do World 3. Export em `assets/weapons/export_boss_ocean/` (TidefangGreatsword.fbx, DrownedTrident.fbx), .blend em `assets/weapons/boss_ocean_weapons.blend` e prévia em `boss_ocean_preview.png`.
+  - Backup: `ServerStorage._Backup_2026-12-01_BossShopOcean`.
+  - **Pendente:**
+    - O dono importa os 2 FBX. Depois eles substituem `OrbitTraining.PyroclastBlade` e `OrbitTraining.AstralScythe`, levando as partículas.
+    - Ícones novos das 2 auras (os `Icon` ainda são a arte de fogo e vazio).
+- **Ataques (`ReplicatedStorage.OrbitTraining.BossOceanFX`).** Feito como os especiais das armas do World 3:
+  - Base: um relógio de efeito por ataque, flipbooks de água do `W3FX.Water`, criaturas do `W3FX.Creatures`, flash + corpo + cauda, ink escuro e tamanhos tirados do raio de dano do servidor.
+  - Slam: água se junta nas mãos ou na boca, ondulações e bolhas no círculo, splash do tamanho do raio, 6 gêiseres e crista de espuma na onda pulável.
+  - ChargeLane: um megalodonte-esqueleto de água puxa a investida, com splashes, gêiseres e rastro molhado.
+  - VoidBlink (King): redemoinho na saída, gêiser na chegada, runa girando e 8 lanças de água.
+  - CleaveCone: 3 garras de água (Leviathan) ou o arco dourado da âncora (King), com gêiseres.
+  - Barrage e NormalStrike: bolha de água caindo do céu (Leviathan) ou barracuda ou peixe-espada arremessados (King).
+  - Sweep: feixe em 3 camadas (ink, corpo, núcleo) com névoa na fonte e spray no chão; o King usa 4 feixes e uma runa.
+  - Nova: esfera de mar acima do boss, tsunami de splashes e gêiseres até a borda.
+  - Enrage: anel de gêiseres e a criatura do boss (Aqua Dragon ou Kraken) emergindo atrás.
+  - Ambiente no boss: bolhas, névoa, gotas e uma luz na garra.
+- `OrbitWorldBossClient` chama `OceanFX.cast` e mantém os telegraphs vermelhos, SFX, callouts e shake. Os efeitos neon antigos só rodam se o módulo falhar.
+- Animação (`animateClipRig`): tremor no fim da preparação, recuo amortecido depois do impacto e cabeça seguindo o jogador local (até ±0,55 rad) quando não está atacando.
+- Testado em Play: os dois raids, os ataques chegando (Slam, Charge, Strike, Sweep, Nova, Blink, Cleave), capturas congeladas e console sem erros.
+
+## 2026-12-01 — Armas da loja de volta, auras de água, mira automática, admin UIverse
+- **Armas da Boss Shop:** por pedido do dono, voltaram ao original (Pyroclast Blade / Astral Scythe: nomes, modelos, partículas, especiais VOLCANIC CATACLYSM / ASTRAL REQUIEM, cores do SlashPack), restauradas de `_Backup_2026-12-01_BossShopOcean`. O `weapons_boss_ocean.py` e o export ficam no vault, sem uso.
+- **Auras** (ids iguais):
+  - **Leviathan Tide** (IgnisSovereign) e **Drowned Crown** (UmbraEclipse) refeitas com emissores de água do `W3FX.Water`. Saíram as partículas de fogo e de raio; ficaram os beams em espiral, recoloridos.
+  - Leviathan Tide: bolhas, redemoinhos de água azul, água subindo, névoa, anel pulsando, gotas nas mãos e splash nos pés.
+  - Drowned Crown: peixes nadando em volta, bolhas, névoa verde-mar, cacos de água e uma coroa de brilhos dourados na cabeça.
+  - **Pendente:** os ícones das 2 auras (Icon em Auras/WorldBossConfig) ainda são a arte antiga.
+- **Mira automática do E:**
+  - `OrbitBattleServer.findSpecialTargets` agora pega todos os inimigos vivos dentro de `Specials.AimRange`, do mais próximo para o mais longe (antes preferia quem estava no alcance básico e em linha de visão).
+  - `OrbitSpecialsClient` mira o mais próximo e vira o personagem para ele, mesmo se estiver atrás (antes pegava o primeiro "à frente").
+  - No raid do World Boss (arena) o E agora mira o boss (WorldBossRoot) e pontua via `OrbitWorldBossBurst`; antes não fazia nada lá.
+- **Admin, um botão só (coroa do UIverse Admin Kit):**
+  - Kit instalado conforme o README: `Workspace.HD Admin`, `StarterGui.AdminPanel`, `ServerStorage.UIverseJail`, `MaterialService.Studs`.
+  - Auditado: o único código remoto é o loader oficial do HD Admin (MainModule 3239236979, modelo 857927023).
+  - Cargo Dev do HD Admin = UserId 246721515 + grupo 570130698 rank 254/255. O Owner é o criador (preset).
+  - Páginas novas na barra lateral, visíveis só com `IsDev`:
+    - **+1 Orbit**: as ferramentas de dev pelo `OrbitDevCommand` (Wins, Power, Boss Coins, Levels, Rebirths, Pets, Pack, Skip Rebirth, Area, Stage #, Clear, Heal, Reset, Play Tutorial, e os novos **Boss: Leviathan / Drowned**, comando `WorldBoss` que dispara um raid).
+    - **Events**: clima e sorte do antigo admin-abuse, pelas mesmas remotes.
+    - **Tags**: abre a janela de Roles/tags sobre a cabeça.
+  - Removidos: o quadrado ADMIN (`OrbitAdminButton` não é mais dado), o painel admin-abuse (o `attachPanel` retorna, mas as remotes e eventos continuam no servidor) e o tile H do Roles (escondido).
+  - Correção: `SoundService.SFX` é uma Folder neste jogo e quebrava o AdminController na linha 63 (sem coroa e sem abas). Agora só usa se for um SoundGroup (também no ControlCards e no ToastController).
+  - O backup do kit rodava um segundo HD Admin: a cópia foi apagada e os scripts do backup desativados.
+  - Testado em Play: coroa visível, painel abre, OWNER, +Wins pelo Orbit (0 → 1000), Events e Tags funcionando.
+  - **Celular não testado:** a ferramenta não emula celular. O painel e a janela de Roles se ajustam à tela (FitScale / doFit) e os botões usam Activated.
+- Backups: `_Backup_2026-12-01_AdminMerge` (botão, Roles, painel abuse, OrbitDevPanel), `_Backup_2026-12-01_BossShopOcean`.
+- Para salvar bans/cargos no Studio: Game Settings > Security > Studio Access to API Services. O HD Admin também pede Allow HTTP Requests (opcional).
