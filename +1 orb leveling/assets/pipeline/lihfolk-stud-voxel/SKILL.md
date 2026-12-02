@@ -90,6 +90,18 @@ Every brick model ends with `scripts/brick_rig.py` (examples: war_rhino = quadru
 - Colours = vertex colours (COLOR_0) x base texture `stud_mul.png` (2 x stud overlay, world UVs); glow pieces = emissive, untextured (set them to Neon in Studio).
 - Roblox: Avatar/3D Importer -> the `.glb`, Rig type: keep bones (custom rig), scale unit = Stud; it lands as one Model with a MeshPart per piece and Bones. Add `AnimationController` + `Animator`, animate in the Animation Editor. Front ends up as LookVector (the importer turns GLBs 180 about Y).
 
+## In Studio: one stud look for parts and meshes (Deep Fishing standard, 2026-12-02)
+When the model goes into a stud world (islands, fishing, adventure), read `references/deep-fishing-creatures.md`.
+- Creatures, fish, bosses, chests, eggs: rigid meshes split by colour (or on one shared palette texture), Neon only on
+  eyes/gems/stripes, and a **proportional 6-face stud overlay**: 6 `Texture`s (one per face, Transparency 0.6) with
+  `StudsPerTile = clamp(max bounding-box side x 0.16, 0.25, 50)`, so a 1.5-stud fish and a 400-stud boss show the
+  same stud density. The command-bar script is in the reference. Pets skip the overlay so they stand out.
+- Props (palms, crates, flowers, lighthouse): untextured low-poly split by colour, no UVs; in Studio give them the
+  map's `Studs_1` (nature) or `Studs_2` (wood) MaterialVariant.
+- Mutations: keep a white/grey `Mutated` copy of each model next to `Default`; the game recolours it at runtime.
+- Place imports from the world-axis AABB with a Y-only rotation (the `GetBoundingBox()` CFrame turns palms and boats
+  sideways). Map side: `lihfolk-worldbuilding` (`references/stud-island-deep-fishing.md`).
+
 ## Rejected (don't repeat)
 Round or modelled studs · overlay on white models · stacked-box or smooth-mesh bosses · hunched golem proportions · chibi enemies · small bosses · covered or protruding eyes · per-part strokes · heavy bloom on normal models · square armour tiles on creatures.
 
