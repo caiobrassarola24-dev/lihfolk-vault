@@ -32,6 +32,8 @@ Modern viral Roblox games don't build raw 2008 maps — they combine **classic s
 
 **Recommended Default for New LihFolk Games:** Use **Flavor A's PBR `MaterialVariant` + 3-Layer Overhanging Cliffs + 1-Part Checkerboard Floors** as your core architecture, and borrow **Flavor B's Surface Contrast** (`Weld` foliage, `Universal` stone/roads, `Inlet` trim, distant skyline landmarks, and 2–3 tone color variation) for extra polish!
 
+> **Flavor C — Hybrid Tropical Voxel-Stud (*Deep Fishing* Standard):** For high-craft island/fishing/adventure games that mix **Studio voxel cliffs + hanging `1×1` grass `Drips` + flat caustic ocean/Beam waterfalls + warm `Soft` `GlobalShadows = true` + Blender voxel props/creatures unified by `Studs_1`/`Studs_2` and proportional 6-face stud overlays (`0.16 × maxDim`)**, read [[Deep Fishing - Hybrid Stud Island, Cliff Drips, Stylized Water and Proportional Voxel Creatures]].
+
 ---
 
 ## 2. Step 1 — Install the PBR Stud `MaterialVariant` Kit
