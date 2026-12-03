@@ -333,4 +333,11 @@ end
 - `_assets/stud_map_reference/kick_lucky_block_closeup.jpg`
 - `_assets/stud_map_reference/mine_brainrots_overview.jpg`
 - `_assets/stud_map_reference/mine_brainrots_closeup.jpg`
+- `_assets/stud_map_reference/stud_ref_archipelago_hub_islands.jpg` — Ocean archipelago hub islands, rope bridges, radial plaza, wooden portals
+- `_assets/stud_map_reference/stud_ref_twilight_purple_forest.jpg` — Twilight/corrupted purple forest, crooked dark fences, pink-slate ruins
+- `_assets/stud_map_reference/stud_ref_autumn_savanna_forest.jpg` — Autumn ochre forest, stepped mud paths, radial ferns, striped market stall
+- `_assets/stud_map_reference/stud_ref_birch_autumn_meadow.jpg` — Emerald meadow with white notched birch trunks & layered orange canopies
+- `_assets/stud_map_reference/stud_ref_meadow_hub_courtyard_cliffs.jpg` — Enclosed starter meadow courtyard, 3-strata drip cliffs, stepped stone plaza & NPC booth
+- `_assets/stud_map_reference/stud_ref_frost_glacier_pond_forest.jpg` — Winter frost forest, sunken cyan ice pond with jagged rock curb & footbridge
+- Full breakdown & embedded gallery: [[Stud Map Visual Reference Pack - Multi-Biome Stud Worlds]]
 - See also: `46 Resource Library/Custom Roblox Templates Pack.md` (`Stud_Environment_Pack.rbxm` + UI templates) and `06 World Building and Art/Voxel Art - Studs Outlines and Style Kits.md`.
