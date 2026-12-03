@@ -3,6 +3,22 @@
 > Formato: vault `16 MCP and Agents/Agent Handoff Notes - Project State and Resume Templates`.
 > Fonte de verdade do design: [[Game rules]]. Detalhe regra-a-regra: `handoffs/2026-11-09-auditoria-inicial.md`.
 
+## Boss final do World 1: Arcane Tyrant (2026-12-03 — NÃO SALVO, Ctrl+S) — testado em Play
+- Novo boss da fase 18 (W1) no lugar do Umbra Lich, feito com a skill lihfolk-stud-voxel (box rig). Fonte: `assets/bosses/arcane_tyrant/arcane_tyrant.py`, saída em `out/ArcaneTyrant/` (sheet, loop.gif, Data/Clips luau, `ArcaneTyrant_parts.luau`). Mago tirano índigo com coroa/chapéu, capa carmesim, cajado com cristal ciano (mão direita) e orbe (mão esquerda).
+- Studio: `ReplicatedStorage.OrbitTraining.MiniBossModels.ArcaneTyrant` (149 Parts, Neon nos cristais, 2 PointLights).
+- `OrbitBattleRules`: S[18] original (Umbra Lich) continua como fonte dos W2/W3; depois de `Rules.Worlds` o S[18] do W1 vira **só o boss, sem mini inimigos**: Arcane Tyrant HP 35,64e15 (= HP antigo do boss + dos adds; ×2 do World1HPMult = 71,3Qa no jogo), mesmas Wins (850K) e regras.
+- Ataques especiais (só ele, `Finale` na config): Starfall (6 orbes, 9 enfurecido, círculos de aviso no chão), Arcane Blink (some, reaparece atrás do jogador e explode), Enrage abaixo de 50% HP (chamas + "THE TYRANT IS ENRAGED!", ataques mais rápidos). Dano limitado a 50% da vida máx. por golpe. Servidor: `updateFinale`/`finaleDamage`/`clampToArena` em `OrbitBattleServer`; poses em `OrbitMobClient` (StarCharge/StarCast/Blink*); VFX em `StarterPlayerScripts.OrbitFinalBossFX` (novo).
+- Testado: nasce sozinho, anda, anima, especiais revezam, Blink teleporta o modelo junto, enrage dispara, morre → "You beat World 1!". Console limpo.
+- Backup: `ServerStorage._Backup_2026-12-03_W1FinalBoss`. `balance_sim.py` NÃO atualizado (boss único em vez de boss + adds).
+
+## Todas as auras compráveis com Robux + menu de Auras (2026-12-03 — NÃO SALVO, Ctrl+S) — testado em Play
+- Dono: "arrume a UI de aura, deixe todas as auras compraveis por robux". Substitui a regra de 2026-11-19 (Robux só até Sun God).
+- `Auras` agora lê preço e produto de `Products.Dev.Aura<Id>` (campos `Robux` + `ProductKey`). Todas as 24 auras pagas têm Robux; as exclusivas continuam também pelo caminho grátis (Daily dia 5, Boss Shop).
+- 6 produtos novos em `Products` com **Id 0** (aparecem, mas o clique responde COMING SOON): Blue Storm 25, Gold Volt 49, Static Surge 79, Daily Star 129, Leviathan Tide 1299, Drowned Crown 1899. **Falta criar no Roblox** (Open Cloud POST `/developer-products/v2/universes/10775223439/developer-products`, ícones em `Icons/Auras_Kawaii`) e colar os Ids.
+- Menu: botão de Wins (troféu, verde quando dá para pagar) + botão de Robux (dourado) em cada aura; exclusivas mostram "Daily Day 5 or Robux" / "Boss Shop or Robux"; cores próprias para Leviathan Tide e Drowned Crown; janela 491 → 565 de altura (cabe ~3,5 cards sem cobrir a barra do World Boss).
+- `OrbitAuraServer`: ação "Robux" abre `aura.ProductKey`; se já tiver, só equipa. Testado: Robux em Blue → COMING SOON; compra por Wins (Angelic) funciona.
+- Backup: `ServerStorage._Backup_2026-12-03_AuraRobux`.
+
 
 ## Mobs nascem mais longe e andam um pouco mais rápido (2026-11-28 — NÃO SALVO, Ctrl+S) — testado em Play
 - Dono: "os mobs estão nascendo muito perto do jogador, afaste um pouco e aumente levemente a velocidade deles".
