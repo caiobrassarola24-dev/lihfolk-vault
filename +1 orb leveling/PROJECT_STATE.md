@@ -18,6 +18,9 @@
 - Menu: botão de Wins (troféu, verde quando dá para pagar) + botão de Robux (dourado) em cada aura; exclusivas mostram "Daily Day 5 or Robux" / "Boss Shop or Robux"; cores próprias para Leviathan Tide e Drowned Crown; janela 491 → 565 de altura (cabe ~3,5 cards sem cobrir a barra do World Boss).
 - `OrbitAuraServer`: ação "Robux" abre `aura.ProductKey`; se já tiver, só equipa. Testado: Robux em Blue → COMING SOON; compra por Wins (Angelic) funciona.
 - Backup: `ServerStorage._Backup_2026-12-03_AuraRobux`.
+- **2ª rodada (dono: "é pra ter 2 botões, um em cima de buy com o preço em wins e um embaixo que é pra comprar com robux direto, balanceie o preço")**: toda aura não comprada mostra 2 botões empilhados: em cima "Buy <Wins>" (troféu pequeno, verde se dá para pagar; nas exclusivas "Day 5" / "Boss Shop" cinza), embaixo Robux. A nota de texto das exclusivas saiu.
+- Escada de Robux nova (`Products.Dev.Aura*`, ~14 × Power^0,94, preços terminados em 9): Blue Storm 19, Gold Volt 25, Static Surge 35, Angelic 45, Blue Flame 55, Sandstorm 69, Pharaoh 89, Sun God 119, Sakura Storm 149, Spirit Flame 189, Haunted Souls 239, Reaper's Harvest 289, Blizzard 349, Aurora Borealis 429, Lunar Shield 529, Abyss 649, Magma 799, Timebreaker 999, Celestial Dawn 1199, Blood Moon 1499; Daily Star 59, Leviathan Tide 449, Drowned Crown 849; Glitch Lord fica 559.
+- **Lado Roblox pendente** (escrita via Open Cloud foi bloqueada nesta sessão): os produtos ainda têm os preços antigos (115…2799) e **Sakura Storm → Blood Moon estão com isForSale = false** (a compra falharia). Precisa: PATCH de preço + isForSale=true nos 15 produtos existentes, e criar os 6 novos (Id 0). Até lá o botão mostra o preço novo, mas o Roblox cobra o antigo.
 
 
 ## Mobs nascem mais longe e andam um pouco mais rápido (2026-11-28 — NÃO SALVO, Ctrl+S) — testado em Play
