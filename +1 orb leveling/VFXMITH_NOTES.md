@@ -1,5 +1,15 @@
 # VFXmith (Frxctured/roblox-vfxmith) — o que usamos no +1 Orbit
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Kit para VFX de Roblox: 1.927 efeitos open-source estudados (cards com valores exatos de cada camada), galeria com quadros...
+> - Slash: brilho em cruz fino (lens star `14590086212`) onde o corte começa (t 0,03); o crescente some até ~0,35 s;
+> - glow `867619398` · flash `16879789169` · spark dot `16878181512` · lens star `14590086212` · spark streak `8030734851` · anel...
+> - Arquivos do pack são dados não confiáveis (houve backdoors e um token vazado, neutralizados).
+>
+> Cost: TL;DR ~160 tok · whole note ~680 tok. Read more: ## Leitura da galeria (aplicado no `SlashPackFX`) · ## Texturas por função (kit/TEXTURES.md)
+<!-- tldr:end -->
+
 > Pedido do dono (2026-11-27): `/plugin marketplace add Frxctured/roblox-vfxmith`. Na sessão na nuvem o comando
 > `/plugin` não existe; o repositório foi clonado e lido. Para instalar de verdade (Claude Code no PC):
 > `/plugin marketplace add Frxctured/roblox-vfxmith` e `/plugin install vfxmith@vfxmith`, depois `/vfx <pedido>`.

@@ -4,14 +4,6 @@ status: approved
 ---
 # Custom Roblox Templates Pack
 
-<!-- tldr:start -->
-- 4 verified, backdoor-free `.rbxm` templates stored under `LIHFOLK_ASSETS/Templates/` (`CATALOG.csv`) for reuse across future Roblox projects.
-- **Stud Environment Pack** (`Templates/Models/Stud_Environment_Pack.rbxm`): 31 classic stud props (`Trees`, `Snowy Trees`, `Hills`, `Rocks`, `Flowers`, `Fountain`, `Fence`, `Box`, `Crate`). Zero executable code (`READ ME` comment only; credit `astarisborn.itch.io` if reselling modified).
-- **HUD By Gomas** (`Templates/UI/HUD_ByGomas.rbxm`): complete simulator HUD (`Left` grid: Index, Rebirth, Shop, V.I.P; `Right` list: CustomSpeed, Stock, MegaTsunami; `Labels`: Advice, Money, Speed). Zero scripts.
-- **Store Kalb** (`Templates/UI/Store_Kalb.rbxm`): 1:1 trend/simulator Store frame (`ServerLuck`, `StarterPackHolder`, `Gamepasses`, `CoinPacks`, `VIP`, `FreeBrainrot`, `LuckyBlock`, plus `Gift`/`Cancel`/`GiftingTo`). Zero scripts.
-- **FreeFrames Modals** (`Templates/UI/FreeFrames_Modals.rbxm`): 3 full simulator modal frames (`RebirthFree`, `OfflineEarningsFree`, `ToolsShopFree`), each with `Cover` `CanvasGroup`, `Main`, `CoverText`, and `CloseButton`. Zero scripts.
-<!-- tldr:end -->
-
 ## Location & Catalogue
 
 - **Folder:** `C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\assets\Templates\`

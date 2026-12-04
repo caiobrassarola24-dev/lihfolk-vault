@@ -1,5 +1,15 @@
 # Handoff — 2026-11-09 — Store refeita + autoclickers
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Melhorar proporções dos autoclickers (FREE estava ruim), tirar texto atrás dos ícones na loja, corrigir espaçamento, tirar os...
+> - `HUD.Bottom.AutoClickOp/Free` + títulos reposicionados (x 490, OP y 8 112×64 rot -3, FREE y 96 112×52).
+> - Loja aberta e rolada por todas as seções; clique no preço → "SOON!" (ícone ⏣ some durante o flash); hover dá zoom no card e no...
+> - Preços (proposal) e IDs reais → ProcessReceipt único (lihfolk-systems) → tirar ComingSoon dos itens com ID.
+>
+> Cost: TL;DR ~170 tok · whole note ~630 tok. Read more: ## Feito (Studio, Edit; nada salvo em arquivo nem publicado) · ## Ajuste 15:30 — balanço, ícone e habilidades
+<!-- tldr:end -->
+
 ## Pedido do dono
 Melhorar proporções dos autoclickers (FREE estava ruim), tirar texto atrás dos ícones na loja, corrigir espaçamento, tirar os ícones de gift dos cards (deixar um GIFT em cima para arrumar depois), deixar só o botão de comprar e refazer o layout da loja pelas referências.
 

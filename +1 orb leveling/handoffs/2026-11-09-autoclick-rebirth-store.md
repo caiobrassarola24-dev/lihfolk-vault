@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 autoclick-rebirth-store
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - 2 autoclickers como a referência (grátis após 5 min, pago OP), números curtos no treino, jogador um pouco mais rápido, Rebirth...
+> - `HUD.Bottom`: `AutoClickOpTitle`/`AutoClickOp` (clone do SmallBoost, gradiente arco-íris, ícone Robux, "39", "30 MIN"...
+> - HUD igual à referência; FREE "4:54" → desbloqueado → clique → ON verde, +9 Power em 3 s.
+> - P0 Persistência (lihfolk-systems PlayerData).
+>
+> Cost: TL;DR ~140 tok · whole note ~680 tok. Read more: ## Done · ## Evidence (Play, mouse simulado)
+<!-- tldr:end -->
+
 ## Goal of the session
 2 autoclickers como a referência (grátis após 5 min, pago OP), números curtos no treino, jogador um pouco mais rápido, Rebirth idêntico à imagem (clicável, roxo quando a barra enche), animações na Store, presente igual ao das Auras, mini zoom nas seções.
 

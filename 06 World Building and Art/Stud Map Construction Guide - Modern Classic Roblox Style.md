@@ -6,12 +6,15 @@ trust: Measured
 # Stud Map Construction Guide - Modern Classic Roblox Style
 
 <!-- tldr:start -->
-- Complete production blueprint for building viral **Modern Classic Stud** Roblox maps, reverse-engineered part-by-part from `Mine with Brainrots! - SLBR.rbxl` (rich multi-surface classic stud) and `kick a lucky block template.rbxl` (ultra-clean PBR `MaterialVariant` stud).
-- **Core Material System:** Install the 6 PBR `MaterialVariant`s under `MaterialService` (`Studs` `1.0`, `StudsSmall` `0.5`, `Universal` `2.0`, `Inlet` `1.0`, `Weld` `2.0`, `Glue` `1.0`) on `Enum.Material.Plastic` so crisp normal-mapped studs appear on **all 6 faces** of every `Block`, `Wedge`, `Union`, and `MeshPart`.
-- **Visual Hierarchy by Surface:** Use `Studs` for terrain/wood/cliffs/props, `Universal` for interactive pads/stone roads/rocks/leaderboards, `Weld` for diamond-hatch tree canopies, and `Inlet`/`Glue` for metallic trim and dividers. Never paint everything with one flat surface.
-- **High-Performance Checkerboard Floors:** Use **1 large `Part` + 1 `Texture`** (`rbxassetid://6905003203` `8×8` white `tr=0.90`, or `rbxassetid://6372755229` `8×8` black `tr=0.90`) instead of thousands of individual floor tiles — identical visual depth at 1/1000th the part count.
-- **3-Layer Overhanging Cliffs:** Stack `26`-stud dark terracotta (`RGB(124,58,43)`) + `10`-stud warm terracotta (`RGB(175,84,61)`) + `4`-stud biome grass/sand/snow cap **+2 studs wider on every side** — delivers instant 3D depth even with `Lighting.GlobalShadows = false`.
-- **2-to-3 Tone Props & Silhouette Rules:** Every tree, bush, rock, cliff, and stall uses 2–3 closely related shades, subtle tier tilts (`-2°` to `-9°` on pine foliage, `-45°` on striped stall awnings), `Anchored = true`, and `CanCollide = false` on small scatter.
+> [!tldr] TL;DR
+> - Avoid: Building checkerboard floors out of hundreds of individual `4×4` Parts: Destroys part budgets and creates z-fighting seams.
+> - Avoid: Forgetting the +2 stud grass cap overhang and 2-tone dirt band on cliffs: A 1-color vertical wall looks flat and amateurish...
+> - Avoid: Using `Studs` on every single object without contrast: Mixing `Universal` on pads/stone/leaderboards and `Weld` on broadleaf...
+> - `MaterialService` has the 6 PBR stud `MaterialVariant`s installed (`Studs`, `StudsSmall`, `Universal`, `Inlet`, `Weld`, `Glue`).
+> - Lighting + `ColorCorrection` + `Sky` match either Preset A (shadowless pastel) or Preset B (high-saturation shadowed).
+> - Large grass/sand/stone slabs use a single Part + `8×8` checkerboard `Texture` (`tr=0.90`) rather than tiled micro-parts.
+>
+> Cost: TL;DR ~240 tok · whole note ~7.2k tok. Read more: ## 6. Step 5 — Macro Map Architecture & Framing · ## 7. Step 6 — Part-by-Part Model Construction Recipes · ## 9. Common Mistakes · ## 10. Pre-Ship Checklist
 <!-- tldr:end -->
 
 > **Source & Trust:** Every measurement, RGB color, `MaterialVariant` ID, `Texture` ID, and lighting parameter in this guide was measured directly from two live reference `.rbxl` templates (`Mine with Brainrots! - SLBR.rbxl` and `kick a lucky block template.rbxl`) on 2026-11-25. Reference screenshots are stored in `_assets/stud_map_reference/`.

@@ -1,5 +1,15 @@
 # Simulação da progressão — 2026-11-30
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Treina no melhor dummy liberado + auto clicker grátis.
+> - Nenhum rebirth passa de 5 min. Não há travamento quando auras e pets entram na conta.
+> - Os pets dominam: o bônus é somado e multiplicado por Shiny ×5 e mutação até ×8.
+> - "Está bem coerente zerar o World 2 em 2h10".
+>
+> Cost: TL;DR ~110 tok · whole note ~1.2k tok. Read more: ## World 3 (2026-11-30, "Adjust World 3 balance") · ## World 3 com as armas do oceano (2026-11-30)
+<!-- tldr:end -->
+
 Script: `_tools/balance_sim.py`. Para rodar: `python balance_sim.py 60`. Variáveis opcionais:
 - `SEED=n`: semente do sorteio.
 - `EGGS=n`: ovos por rebirth.

@@ -6,11 +6,13 @@ trust: Measured
 # Stud Map Visual Reference Pack - Multi-Biome Stud Worlds
 
 <!-- tldr:start -->
-- Curated 6-image visual reference pack stored in `_assets/stud_map_reference/` defining the target look for LihFolk **Multi-Biome Stud-Voxel Worlds** (Archipelago Hub, Twilight Purple Forest, Autumn Savanna, Birch Autumn Meadow, Enclosed Meadow Hub Courtyard, and Frost Glacier Pond).
-- **Signature Architectural Pillars:** Oversized crisp studs on every block (including tree trunks and fences), **curved multi-segment articulated voxel tree trunks** (including white-and-black notched birch trunks) supporting layered chunky canopies, **stepped pixel-jagged dirt/stone ground patches** instead of flat rectangles, **3-strata cliff walls** (dark rock base + warm terracotta dirt + overhanging grass cap with `1×1`/`1×2` hanging drips + top wooden fence), and **striped-awning NPC stalls** with glowing floor interact pads.
-- **Ground Scatter Formula:** Combine **radial 8-legged voxel spider-ferns**, **clustered multi-height `1×1` vertical reed stalks** (3–4 sticks per cluster), dark-iron-banded barrels/crates, crooked 3-rail wooden stud fences, and sunken stone-rimmed ponds/bridges.
-- **Lighting & Sky Formula:** High-contrast stylized `GlobalShadows = true` with **saturated sky-blue shadow bounce** (`Ambient` / `OutdoorAmbient` cool blue-violet), bright sunlit highlights, and bold **anime-cloud bright blue skyboxes**.
-- Pair with [[Stud Map Construction Guide - Modern Classic Roblox Style]] and [[Deep Fishing - Hybrid Stud Island, Cliff Drips, Stylized Water and Proportional Voxel Creatures]].
+> [!tldr] TL;DR
+> - Layout: Multi-island ocean archipelago connected by sagging wooden rope bridges and stepping-stone rows across bright...
+> - Palette & Mood: Deep royal-violet & indigo stud ground with warm tan stepped dirt clearings, contrasted against vivid hot-pink...
+> - Composition & Leading Lines: A wide sunlit corridor of stepped terracotta-brown mud/dirt patches guides the player straight...
+> - High-Contrast Tri-Color Biome: Vivid emerald-green stud lawn + snow-white birch trunks with dark horizontal bark notches +...
+>
+> Cost: TL;DR ~170 tok · whole note ~1.3k tok. Read more: ## 1. Archipelago Hub Islands (`stud_ref_archipelago_hub_islands.jpg`) · ## 5. Enclosed Meadow Hub Courtyard & Cliffs (`stud_ref_meadow_hub_courtyard_cliffs.jpg`)
 <!-- tldr:end -->
 
 ---

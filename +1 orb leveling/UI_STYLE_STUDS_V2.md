@@ -1,5 +1,16 @@
 # Estilo de UI do +1 Orbit — "Studs UI Pack 2" (template do dono)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Botão = lábio escuro + Container com gradiente 2 cores + Studs (0.20) + Effect listrado + Inner stroke + UIShadow
+> - Texto GothamSSm ExtraBold branco + tag `StudsV2Text`
+> - Ícone nosso; ImageBg do mesmo ícone apagado no fundo (botões quadrados)
+> - Preço com gradiente verde e ícone Robux `rbxassetid://132185731364109`
+> - Nada dos botões do topo do template
+>
+> Cost: TL;DR ~130 tok · whole note ~1.1k tok. Read more: ## Anatomia de um botão (igual ao template) · ## Cores do template (para peças novas) · ## Checklist para UI nova
+<!-- tldr:end -->
+
 > Regra do dono (2026-11-22): **toda UI nova ou refeita do +1 Orbit usa este estilo.** Copiar SÓ o estilo do template
 > (`Studs UI Pack 2 V1.4.rbxl`), mantendo os nossos valores, textos e ícones. Os botões do topo do template (Shop / My Base /
 > Upgrades) NÃO entram no jogo. Studs um pouco **mais aparentes** que no template.

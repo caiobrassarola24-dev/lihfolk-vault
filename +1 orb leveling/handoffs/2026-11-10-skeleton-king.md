@@ -1,5 +1,15 @@
 # Handoff — 2026-11-10 — Skeleton King (boss do Stage 10)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Usar o SkeletonBoss importado (animação feita no Claude Design) para andar e atacar, como boss do último estágio antes de...
+> - `Workspace.SkeletonBoss`: 30 MeshParts skinned em 21 Bones (Root > Hips > ThighR/L, UpperBody > Head, ArmR > Scythe >...
+> - Prefab `ReplicatedStorage.OrbitTraining.BossModels.SkeletonKing` (sem AnimationController/InitialPoses, partes ancoradas e sem...
+> - Boss criado pelo servidor ao lado do jogador com os mesmos atributos da batalha: aparece com nome e vida, vira para o jogador...
+>
+> Cost: TL;DR ~170 tok · whole note ~720 tok. Read more: ## Feito · ## Ajuste 17:30 — dano por contato e botões do Stage 10
+<!-- tldr:end -->
+
 ## Pedido do dono
 Usar o SkeletonBoss importado (animação feita no Claude Design) para andar e atacar, como boss do último estágio antes de liberar o World 2.
 

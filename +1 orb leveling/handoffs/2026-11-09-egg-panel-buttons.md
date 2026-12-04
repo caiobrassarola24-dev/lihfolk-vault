@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 egg-panel-buttons
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - UI dos ovos no estilo da referência, com chance em fração ("1/1k", "4/100k") e pets pretos até serem obtidos. 2.
+> - Causa do hover faltando: 63 GuiButtons do template tinham `Interactable = false` (não recebem MouseEnter nem Activated).
+> - Clique real no OPEN 1: 1000 → 975 Wins, 1 pet.
+> - P0 Persistência (lihfolk-systems PlayerData): pets, descobertos, Rebirth e Wins se perdem ao sair.
+>
+> Cost: TL;DR ~140 tok · whole note ~740 tok. Read more: ## Done · ## Evidence (Play test em Studio, 2026-11-09, com `user_mouse_input`)
+<!-- tldr:end -->
+
 ## Goal of the session
 1. UI dos ovos no estilo da referência, com chance em fração ("1/1k", "4/100k") e pets pretos até serem obtidos. 2. Hover também nos botões de dentro dos menus.
 

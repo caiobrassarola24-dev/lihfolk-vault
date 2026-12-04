@@ -1,5 +1,15 @@
 # Handoff 2026-11-11 — inimigos Soldier e Captain
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Prefabs em `ReplicatedStorage.OrbitTraining.BossModels`: `Soldier` e `Captain` (sem AnimationController/AnimSaves, partes...
+> - Stage 1: 4 Soldier + 1 Captain com títulos/HP certos.
+> - `ServerStorage._Backup_2026-11-11_SoldierCaptain` (OrbitBattleRules, OrbitBattleServer, OrbitBossClient, OrbitEnemyClient...
+> - Persistência, compras Robux, som, World 2/portal, Server Boss/Crystals, efeitos de gamepass, bônus de amigo, polimento.
+>
+> Cost: TL;DR ~150 tok · whole note ~850 tok. Read more: ## Feito · ## Atualização — Captain mini boss (pedido do dono, mesmo dia)
+<!-- tldr:end -->
+
 Pedido do dono: trocar os inimigos pelos modelos `captain` e `soldier` importados, com animações básicas de andar e atacar com a espada (template de VFX/animações de combate se precisar).
 
 ## Feito

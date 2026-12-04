@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 auditoria-inicial
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Conectar ao vault e ao Studio, ler as regras (`Game rules.md`), o código e os templates, e listar o que está feito e o que...
+> - Vault: `Game rules.md`, referências (Mapa/UI/Modelos), `AGENTS.md`, `ROUTER.md`, skills `lihfolk`, `lihfolk-systems`, nota de...
+> - Responder as 4 perguntas abertas do PROJECT_STATE.
+> - Studio "+1 orb leveling" em Edit, nada rodando, nada alterado.
+>
+> Cost: TL;DR ~140 tok · whole note ~1.8k tok. Read more: ## Matriz regra × implementação · ## Templates disponíveis para o que falta
+<!-- tldr:end -->
+
 ## Goal of the session
 Conectar ao vault e ao Studio, ler as regras (`Game rules.md`), o código e os templates, e listar o que está feito e o que falta, regra por regra.
 

@@ -1,5 +1,14 @@
 # Handoff 2026-11-11 — modelos novos das armas do World 1
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - `ServerStorage._OrbitWeaponKit` (ModuleScript): constrói as 10 armas com Parts/Wedges em estilo bloco.
+> - Órbita com 8 objetos de Energy Blade, Void Orb e Small Axe; sem erros.
+> - `ServerStorage._Backup_2026-11-11_WeaponModels` (OrbitModels + Pillars antigos).
+>
+> Cost: TL;DR ~110 tok · whole note ~370 tok. Read more: ## Feito · ## Testado em Play
+<!-- tldr:end -->
+
 Pedido do dono (com print de referência de pilares com armas cruzadas): criar modelos bem trabalhados para substituir as armas do World 1, no padrão do jogo, podendo usar os VFX do template.
 
 ## Feito

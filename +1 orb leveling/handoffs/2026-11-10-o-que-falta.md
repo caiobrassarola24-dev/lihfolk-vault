@@ -1,5 +1,15 @@
 # Handoff — 2026-11-10 — O que falta segundo o Game rules.md
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Salvar progresso — `OrbitDataServer` com `SAVE_ENABLED = false`: Power, Level, Wins, Rebirths, armas, Auras, Pets, Index somem...
+> - World 2 + portal (§96–102) — `Hub.Landmarks.WorldGate` só visual; falta World 2 (Elemental Temple), regra de desbloqueio...
+> - Bosses: som/VFX no telegraph (§87), recompensa própria de boss (§88), outros ataques opcionais (§86), animação de ataque...
+> - Treino/Power/Level/Orbit, Dummies por Rebirth, Rebirth completo, Battle Run 10 Stages com Pending Wins/Exit/Summary/NEW BEST...
+>
+> Cost: TL;DR ~170 tok · whole note ~690 tok. Read more: ## P0 — bloqueia lançar · ## P1 — sistemas das regras sem código
+<!-- tldr:end -->
+
 Conferido no código do Studio (busca nos scripts, sem Play), não só nas anotações.
 
 ## P0 — bloqueia lançar

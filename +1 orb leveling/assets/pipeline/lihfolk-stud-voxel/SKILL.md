@@ -5,6 +5,16 @@ description: LihFolk Stud Voxel Pack. Build stud/LEGO-style voxel models for Rob
 
 # LihFolk Stud Voxel Pack
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Note what it is, 2-4 signature traits, clips (default Idle, Walk, an action, an emote).
+> - Units metres, Z up, front -Y, left +X; `STUDS` = studs per metre (5 for critters).
+> - Grid: 1 voxel = 1 unit (2.5 studs), front -z.
+> - Declare `RIG = [(bone, parent, head_xyz, tail_xyz), ...]` in brick coords, root first (`parent None`).
+>
+> Cost: TL;DR ~120 tok · whole note ~4.8k tok. Read more: ## Brick pipeline (rhino, train) · ## Buildings (shops, huts, towers, gates)
+<!-- tldr:end -->
+
 Made by LihFolk (LihFolk Studios). Part of the LihFolk pack.
 
 Always copy the closest example and edit it. Every model uses the **default Roblox square stud as a texture** (`assets/roblox_square_studs.png`); never round or modelled studs.

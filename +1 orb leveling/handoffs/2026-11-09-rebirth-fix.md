@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 rebirth-fix
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Arrumar o Rebirth (regras §68–§74) seguindo o vault (`24 Worked Builds/Rebirth and Prestige System End to End`) e registrar as...
+> - Novo `ReplicatedStorage.OrbitTraining.RebirthConfig` (ModuleScript): `requiredLevel`, `powerMultiplier`, `damageMultiplier`...
+> - Level 10, R0 → Rebirth: R1, Level 1, Power 0, Orbit 1; eventos "REBIRTH COMPLETE! ×1.5" e "NEW DUMMY UNLOCKED!
+> - P0 Persistência (lihfolk-systems PlayerData) — sem isso o Rebirth se perde ao sair.
+>
+> Cost: TL;DR ~160 tok · whole note ~730 tok. Read more: ## Done · ## Evidence (Play test em Studio, 2026-11-09)
+<!-- tldr:end -->
+
 ## Goal of the session
 Arrumar o Rebirth (regras §68–§74) seguindo o vault (`24 Worked Builds/Rebirth and Prestige System End to End`) e registrar as decisões do dono.
 

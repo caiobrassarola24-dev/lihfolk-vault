@@ -1,5 +1,17 @@
 # Estilo de mapa do +1 Orbit — "Stud clássico" (referência: My garden)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Só Parts Plastic bloco, studs em todas as faces
+> - Cor da tabela acima (nada de cor nova sem motivo; acentos só em pontos de interesse)
+> - Formas orgânicas = 3–4 blocos sobrepostos e girados, base 5% maior
+> - Medidas inteiras, nada flutuando, decoração Anchored + CanCollide off
+> - Olhar com screen_capture de longe e de perto e comparar com os prints de referência
+> - Não usar: MeshPart, Terrain, SmoothPlastic, Neon (exceto efeitos), materiais realistas, cilindros/esferas de Part.
+>
+> Cost: TL;DR ~160 tok · whole note ~1.7k tok. Read more: ## Regras de construção · ## Receitas (copiar e escalar) · ## Checklist antes de entregar algo no mapa
+<!-- tldr:end -->
+
 > Regra do dono (2026-11-13): **todo o mapa do +1 Orbit segue este estilo.** Sempre que pedirem para mexer, construir ou adicionar algo no mapa, construir assim. Lido peça por peça no place `My garden (4).rbxl` (aberto no Studio) em 2026-11-13.
 > Prints: `Referencias/map_style_mygarden/` (overview, plot, closeup, road).
 

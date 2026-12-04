@@ -6,11 +6,15 @@ trust: Measured
 # Plus1 Drill Mine - Purchase Juice, Chat Broadcasts, Animations and Stud Polish
 
 <!-- tldr:start -->
-- Complete forensic teardown of `+1 Drill % Mine Admin Paine By Noctis.rbxl` — our **gold-standard polish blueprint** for Robux purchase juice, server-wide chat broadcasts, UI animations, SFX architecture, and modern stud map craft.
-- **Robux Purchase Flow (6-layer pipeline):** `PromptSound` (`112283037672337`) + spinning Robux `BuyTransition` overlay (`0.25s` fade to `0.35`, spinning sunburst `90°/s` + Robux icon `180°/s`, `75s` timeout + client `Prompt*Finished` backstops) -> icon shrinks `0.25s Back In` -> **`"THANKS FOR SUPPORTING!"`** pops `0.45s Back Out` for `1.6s` -> `PurchasedSound` (`126236019008635`) + 4-ring `FireworkModule` + UI & 3D welded `ConfettiFX` (120 particles + SFX `134947109312227`) -> server-wide RichText chat broadcast + top HUD banner!
-- **Server-Wide Chat Broadcast Trick:** Uses `TextChatService.TextChannels.RBXGeneral:DisplaySystemMessage(richText)` with official Roblox private-use font glyphs `utf8.char(0xE000)` (Verified) and `utf8.char(0xE001)` (Premium) placed **outside** the random bright player name `<font>` tag in white `#FFFFFF`, escaped against RichText injection, and mirrored on a top-screen `Anuncios` banner (`6s`, `0.4s` fade).
-- **UI Animation & Micro-Juice Suite:** `FrameAnimator` (`0.22s Back Out`, FOV `70->50`, `BlurUi` enabled **only while open**), `HoverController` (`0.95` hover / `0.87` click / `10°` tilt + 6-slot SFX pool), `ShopSunburstSpin` (`CanvasGroup`-wrapped at `30Hz` so rotated bursts clip properly), `StudsTileFix` (`86:114` pixel `TileSize` lock), `UIClickSound` (`DescendantAdded` + `ProximityPromptService`), `ClickEffect` (8 circles + 8 radial streaks), and `AnimatedText` (2-layer `CanvasGroup` stroke-below-fill pass order).
-- **Map & Rig Standards:** `GlobalShadows = false`, `Plastic` + PBR `MaterialVariant`s (`Inlet`, `Universal`, `Studs_2`, `Weld`, `Studs`, `2022 Stud`), `Texture` `6905003203` (`tr=0.95`), 3-column crimson/gold `Leaderboards` with dancing `#1` avatars (`71105746210464`), red-glowing `DevProduct` pedestals with DataStore-persisted 7-day countdowns, and 109 rig/character animations.
+> [!tldr] TL;DR
+> - Avoid: Forgetting client-side `Prompt*Finished` backstops on `BuyTransition`: If a player double-clicks or Roblox throttles a prompt...
+> - Avoid: Using `FindFirstChild` instead of `WaitForChild` for `GlobalSystemMessage`: Clients joining slowly silently miss the event...
+> - Avoid: Using `Debris:AddItem(soundClone, soundClone.TimeLength + 1)`: Unloaded cloned sounds report `TimeLength == 0`, cutting a...
+> - Every Robux prompt opens a `BuyTransition` overlay with `75s` timeout + client `Prompt*Finished` backstops.
+> - Successful purchases trigger `"THANKS FOR SUPPORTING!"` (or game-specific success banner), preloaded SFX, 3D...
+> - All toast/click/hover sounds are preloaded on join (`ContentProvider:PreloadAsync`) and pooled where rapid-fired.
+>
+> Cost: TL;DR ~230 tok · whole note ~3.5k tok. Read more: ## 1. The 6-Layer Robux Purchase Celebration Architecture · ## 2. UI Animation, Hover, Click & Toast Polish Standards · ## 5. Common Mistakes (Caught & Fixed in the Reference Codebase) · ## 6. Checklist Before Shipping Monetization & UI Polish
 <!-- tldr:end -->
 
 > **Source & Trust:** Measured directly (read-only) from `+1 Drill % Mine Admin Paine By Noctis.rbxl` on 2026-11-25. Visual captures saved in `_assets/drill_mine_reference/`.

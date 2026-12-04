@@ -5,6 +5,16 @@ description: Outline cartoon (casco invertido) no Blender e export FBX com textu
 
 # blender-cel-outline
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Duplicate the object with its own mesh copy, named `<obj>_Outline`, in the same collections.
+> - Select nothing special: pass the object name.
+> - Thickness is in the original's local units.
+> - Every Blender export for Roblox goes through `bake_export_fbx.py` (next to this file).
+>
+> Cost: TL;DR ~110 tok · whole note ~2.1k tok. Read more: ## Export to Roblox: always a baked FBX · ## Rigged models
+<!-- tldr:end -->
+
 Inverted hull outline. The duplicate has flipped normals, so with backface culling on, only its far side shows around the silhouette of the original. Tested on Blender 5.2 (EEVEE).
 
 ## Steps (what the script does)

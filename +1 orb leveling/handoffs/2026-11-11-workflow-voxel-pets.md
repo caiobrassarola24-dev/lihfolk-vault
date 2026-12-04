@@ -1,4 +1,14 @@
 # Handoff 2026-11-11 — workflow voxel com outline + 5 pets no Blender
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Vault: `assets/pipeline/blender-cel-outline/` com `SKILL.md` (texto do dono + seção do projeto), `bake_export_fbx.py` (igual...
+> - Pesos: 0 vértices sem osso ou com mais de um.
+> - `export_pet` (bake + FBX + script de rig) não foi rodado: `blockpet.export_pet` e o `_RIG_LUAU` ainda não foram testados nesta...
+> - `bp.export_pet(nome, assets/pets/export, size=512)` rodado para os 5.
+>
+> Cost: TL;DR ~140 tok · whole note ~5.5k tok. Read more: ## Atualização — Flame Orb refeita + Energy Blade, Void Orb e 3 armas novas (ideias do dono) · ## Atualização — armas do Blender no jogo (testado em Play)
+<!-- tldr:end -->
+
 
 Pedido do dono: incorporar a skill `blender-cel-outline` e o `bake_export_fbx.py` ao workflow; todo asset do jogo passa a ser voxel, blocado, cartoon, com outline; fazer 5 pets nesse formato no Blender (referências de ovos/pets e vídeo do resultado em jogo).
 

@@ -1,5 +1,15 @@
 # Handoff — 2026-11-10 — Quests, Daily Rewards e Leaderboards (§92–95, §150)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Fazer os passos 5, 6 e 7 da análise (Quests, Daily Rewards, Leaderboards), revisando sozinho até funcionar e ficar igual à...
+> - Novo `ReplicatedStorage.OrbitTraining.QuestsConfig` (quests diárias/semanais, Daily Rewards, sequência, ícones, describe/clock)
+> - Quests: 5 level ups → "Level up 5 times" pronto, selo vermelho "1" no HUD, CLAIM pelo servidor → +10 Wins; 5 ovos abertos pelo...
+> - Mouse simulado: GameUI tem IgnoreGuiInset=true → coordenada do clique = AbsolutePosition (sem somar 58)
+>
+> Cost: TL;DR ~170 tok · whole note ~620 tok. Read more: ## Arquivos · ## Testado em Play
+<!-- tldr:end -->
+
 ## Pedido do dono
 Fazer os passos 5, 6 e 7 da análise (Quests, Daily Rewards, Leaderboards), revisando sozinho até funcionar e ficar igual à referência (`Referencias/Ui`: Pasted image 20261107174755 = Quests; 20261107175306 = placas PLAYTIME/STRENGTH/TROPHIES; HUD com botão Daily = 20261109102332; template `GameUITemplate.Main.Daily`).
 

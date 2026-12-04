@@ -1,5 +1,17 @@
 # Creatures, fish and props in a stud world (Deep Fishing standard)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Avoid: Fixed MaterialVariant on creatures of very different sizes: under 3 studs looks blurred, over 100 shimmers.
+> - Avoid: Placing imported models with the `GetBoundingBox()` CFrame: oblique boxes turn palms and boats sideways.
+> - Avoid: Overlay on hitboxes or the root part: skip invisible parts (`Transparency = 1`, `Hitbox`, `HumanoidRootPart`).
+> - Rigid meshes split by colour (or on a shared palette), Neon only on focal accents.
+> - Proportional 6-face stud overlay on every visible creature part (pets excepted).
+> - White/grey `Mutated` template next to `Default` if the game has mutations.
+>
+> Cost: TL;DR ~190 tok · whole note ~1.5k tok. Read more: ## Production pipelines found (1,046 fish) · ## Proportional 6-face stud overlay (the key trick) · ## Mistakes · ## Checklist
+<!-- tldr:end -->
+
 Source: vault `06 World Building and Art/Deep Fishing - Hybrid Stud Island, Cliff Drips, Stylized Water and
 Proportional Voxel Creatures.md` (all 1,046 fish models of the Deep Fishing place 132239307080610 audited on
 2026-12-02). The map side (islands, cliffs, water, lighting) lives in `lihfolk-worldbuilding`

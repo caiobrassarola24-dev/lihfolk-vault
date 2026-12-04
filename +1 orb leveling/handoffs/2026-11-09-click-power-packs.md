@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 click-power-packs
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Rebirth só apagado quando indisponível; cursor padrão (muda só no hover); 3 botões de comprar Power abaixo da barra com...
+> - `MenuController`: botão Rebirth sempre "Rebirth"; indisponível = cinza do template + legenda/studs a 50%; disponível = tema verde.
+> - 5 cliques espaçados: deltas +1, +1, +1, +2 (crítico), +1; 1 clique → servidor recebeu 1 `TrainClick`.
+> - P0 Persistência (lihfolk-systems PlayerData).
+>
+> Cost: TL;DR ~150 tok · whole note ~650 tok. Read more: ## Done · ## Evidence (Play em Studio, mouse simulado)
+<!-- tldr:end -->
+
 ## Goal of the session
 Rebirth só apagado quando indisponível; cursor padrão (muda só no hover); 3 botões de comprar Power abaixo da barra com valores pela progressão; clique dá Power x1 e o primeiro Dummy começa em x1.5.
 

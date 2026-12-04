@@ -1,5 +1,15 @@
 # Referência de mapa: "Trow Food for Animal" (low poly + stud)
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Faixas de bioma em sequência no eixo −Z, uma atrás da outra.
+> - Os studs são todos textura, nunca geometria.
+> - Só Part (Block) e WedgePart. Não há MeshPart nem Union nos props; as Unions aparecem apenas no GrassTop.
+> - Sem sombras globais e com ambiente alto, as cores ficam chapadas e saturadas, que é o "look" cartoon.
+>
+> Cost: TL;DR ~120 tok · whole note ~2.1k tok. Read more: ## 1. Como o mapa é montado · ## 3. Como os props são construídos
+<!-- tldr:end -->
+
 Fonte: place `trow food for animal fully script.rbxl`, aberto no Studio em 2026-11-13. O dono quer este estilo de mapa no +1 Orbit.
 Fica junto com [[Map image reference]] (pasta `Referencias/Mapa/`). Veja também `MAP_STYLE_STUD.md` e `Referencias/map_style_mygarden/`.
 

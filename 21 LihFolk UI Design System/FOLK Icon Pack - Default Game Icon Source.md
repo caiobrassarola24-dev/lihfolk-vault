@@ -5,12 +5,15 @@ status: approved
 # FOLK Icon Pack - Default Game Icon Source
 
 <!-- tldr:start -->
-- **Default primary source for ALL game icons going forward:** `C:\Users\caiom\OneDrive\Documentos\LihFolk Vault V2\LihFolk Vault V2\Icons\FOLK Icon Pack (1)` (4,132 files: 3,152 PNG + 971 SVG across 6 categories).
-- Always search this folder **first** before generating new icons or inventing Roblox asset IDs, using `py "C:\Users\caiom\.gemini\config\skills\folk-stud-ui\scripts\icons.py" find <keywords>` (auto-configured to resolve this exact path by default).
-- Categories: `Currency and Items` (691 PNG), `Eggs` (150 PNG), `Emojis` (224 PNG), `Keyboard Keys` (1,825 files / 1,216 PNG), `Menu and Controls` (514 files / 508 PNG), and `Ranks` (727 files / 363 PNG).
-- **Selection rules:** use `.png` only (Roblox rejects `.svg`), prefer `Outline` / `1st Outline 256px` / `Golden_Outline` for Folk Stud UI and cartoon simulator HUDs, and use `_4x.png` inside `Keyboard Keys` (base icons are too small).
-- **Upload workflow:** never bulk-upload the whole pack — copy only the needed PNGs with `icons.py get`, upload via `RobloxStudio.upload_image`, and cache returned `rbxassetid://` IDs in a game config table.
-- **Licence check:** `Ranks` and `Keyboard Keys` are CC0 (RhosGFX). The remaining folders originate from a community UI icon catalog (`README.txt`) — verify commercial licence compliance before publishing a monetised release.
+> [!tldr] TL;DR
+> - Avoid: Uploading `.svg` files: Roblox `ImageLabel`/`ImageButton` only accepts raster images (`.png`/`.jpg`).
+> - Avoid: Using tiny base `Keyboard Keys`: Base key PNGs are small and blur when scaled.
+> - Avoid: Flat/White icons on vivid stud cards: `Black`/`White`/flat icons wash out on saturated cartoon buttons.
+> - `Ranks` and `Keyboard Keys` include a CC0 licence (by RhosGFX, see `Ranks/License.txt`).
+> - `Currency and Items`, `Eggs`, `Emojis`, and `Menu and Controls` come from...
+> - Before shipping, confirm every uploaded icon loads cleanly in Studio Play (`Image` uses Image ID, never a Decal ID) and...
+>
+> Cost: TL;DR ~190 tok · whole note ~1.0k tok. Read more: ## Folder & Category Breakdown (4,132 Total Files) · ## Quick CLI Workflow (`folk-stud-ui/scripts/icons.py`) · ## Common Mistakes & Selection Rules · ## Licences & Shipping Checklist
 <!-- tldr:end -->
 
 ## Default Path (Mandatory First Lookup)

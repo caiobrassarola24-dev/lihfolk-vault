@@ -1,4 +1,14 @@
 # Project state — +1 Orbit (atualizado 2026-11-27 por Claude: abertura de ovo igual ao vídeo + offline; VFX das skills com o pack Best Quality Slash + trailer F6 v2; antes 2026-11-26 noite: loading, evolve por clique, tutorial, portal, hit feel; antes: conferência do place salvo; antes 2026-11-23: trailer 30 s v3 (F8), admin panel, timers de boss/eventos, check-up)
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Dono: "os mobs estão nascendo muito perto do jogador, afaste um pouco e aumente levemente a velocidade deles".
+> - Dono: "aumente levemente a área do goblin king, temos que quase encostar nele" + vídeo de referência (inimigos mortos voam...
+> - Group Rewards: VERIFY & CLAIM agora abre o popup do Roblox para entrar no grupo (`GroupService:PromptJoinAsync(570130698)`)...
+> - Dono: "em telas menores está pegando a tela toda ... não quero nada de GUI no tutorial, somente textos e setas o mais breve...
+>
+> Cost: TL;DR ~170 tok · whole note ~54.5k tok. Read more: ## Ajustes do dono (2026-11-26 — NÃO SALVO, Ctrl+S) — testado em Play via MCP · ## Works (lido no código em 2026-11-09 — NÃO testado em Play)
+<!-- tldr:end -->
+
 
 > Formato: vault `16 MCP and Agents/Agent Handoff Notes - Project State and Resume Templates`.
 > Fonte de verdade do design: [[Game rules]]. Detalhe regra-a-regra: `handoffs/2026-11-09-auditoria-inicial.md`.

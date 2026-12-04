@@ -1,5 +1,14 @@
 # Handoff — 2026-11-10/11 — pets, ovos, Auras, leaderboards, painel de stages
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Ovos virados errado; ovos lisos sem rosto (menos o de morcego); trocar gatos/cachorros por criaturas dos packs (melhores nos...
+> - Kit `_OrbitPetKit3` com roster novo (14 pets) + skins de mutação; ovos lisos; EggTerrace trocado e virado para +Z
+> - O sessão caiu no meio (limite + desconexão); terminado em 2026-11-11.
+>
+> Cost: TL;DR ~120 tok · whole note ~210 tok. Read more: ## Pedido · ## Feito e testado
+<!-- tldr:end -->
+
 ## Pedido
 Ovos virados errado; ovos lisos sem rosto (menos o de morcego); trocar gatos/cachorros por criaturas dos packs (melhores nos pagos); botão Auras igual aos outros; leaderboards na área vazia ao lado dos ovos e armas (imagem do dono); botões para escolher o stage de teste.
 

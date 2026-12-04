@@ -1,5 +1,15 @@
 # Handoff 2026-11-09 pets-hover-auto
 
+<!-- tldr:start -->
+> [!tldr] TL;DR
+> - Animação de hover suave em todos os botões do jogo. 2.
+> - `StarterPlayerScripts.OrbitButtonFX` (LocalScript): mola por botão via UIScale (hover 1.06 suave, press 0.94, quique leve ao...
+> - 4 hatches pelo prompt real: eventos Hatched + Inventory, Wins 5.000 → 4.900, 4 tiles, 3 equipados, ×1,18.
+> - P0 Persistência (lihfolk-systems PlayerData) — pets, Rebirth e Wins se perdem ao sair.
+>
+> Cost: TL;DR ~140 tok · whole note ~870 tok. Read more: ## Done · ## Evidence (Play test em Studio, 2026-11-09)
+<!-- tldr:end -->
+
 ## Goal of the session
 1. Animação de hover suave em todos os botões do jogo. 2. Preço em Robux em cima do Auto do Rebirth. 3. Começar os Pets usando os templates.
 

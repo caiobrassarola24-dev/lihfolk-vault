@@ -6,13 +6,15 @@ trust: Measured
 # Deep Fishing - Hybrid Stud Island, Cliff Drips, Stylized Water and Proportional Voxel Creatures
 
 <!-- tldr:start -->
-- Complete art, map, and creature production blueprint reverse-engineered from `Deep Fishing` (`place 132239307080610`, **139,268 instances** including **1,046 fish models**, islands, boats, rods, chests, pets) and field-validated by building a full tropical World 2 island (`Coral Shores`).
-- **4-Variant Stud System (`MaterialService` on `Plastic`):** `Studs_1` (`16`, square bevel stud for terrain/cliffs/palms/flowers/ship hulls), `Studs_2` (`16`, cleaner wood-friendly stud for piers/fences/crates/stalls/grass tufts/lighthouse), `FishStuds` (`9`, NormalMap-only for pure-Studio voxel bosses), `BossFishStuds` (`75`, NormalMap-only for giant bosses). Zero `UnionOperation` spam, `TopSurface = Smooth` everywhere.
-- **Warm Tropical Lighting Recipe:** `LightingStyle = Soft`, `GlobalShadows = true` (`ShadowSoftness = 0.2`), `ClockTime = 14`, `Brightness = 1.8`, `ColorShift_Top = RGB(255,228,208)`, `Ambient = RGB(130,112,102)`, `OutdoorAmbient = RGB(158,158,158)`, `EnvironmentDiffuseScale = 0.6`, `EnvironmentSpecularScale = 0.6`, `ColorCorrection.Saturation = 0.5`, `Bloom.Threshold = 2` (glows only `Neon` accents).
-- **Studio-Built Islands & Cliffs:** 2–4 stud merged voxel grids with 4 ground layers (`Sand` `255,170,85` -> stepped `Shore` `207,134,60` `-0.4` studs -> `UnderwaterShallows` -> `4×0.2×4` `StonePath` `180,145,95` `+0.15` studs), staggered vertical `Dirt` columns (`127,85,48`) + `2`-stud `Grass` caps (`145,163,27`) + **`1×1`..`5×1` hanging `Drips`** 1 stud below grass edges + `0.5×H×0.5` `Studs_2` grass tuft clusters.
-- **Stylized Ocean & Waterfalls (Zero Terrain Water):** Flat `Plastic` ocean `Part`s (`Y = 15.5`, `RGB(73,144,207)`, `Transparency = 0.40`, `Reflectance = 0.334`) + caustic `Texture` on `Top` (`107043091666878`, `24×24`, `Tr = 0.55`, `RGB(116,225,255)`). Waterfalls = `SmoothPlastic` core + animated `Beam`s using the **same caustic texture** (`TextureSpeed = 0.25–0.42`) + `Plunge` mist `ParticleEmitter`s.
-- **Proportional 6-Face Stud Overlay for Creatures (1,046 Fish Audited):** 90%+ of fish are rigid Blender voxel/low-poly `MeshPart`s (49% multi-mesh colored via `Color` + `Neon`, 41% shared palette `TextureID`, 6% legacy skinned `Bone`s, 2.5% pure-Studio `FishStuds` bosses) unified by **6 `Texture` overlays** (`132481682270335`, `Tr = 0.60`, all 6 `NormalId` faces) with `StudsPerTile ≈ 0.16 × maxDim` so 1.5-stud fish and 400-stud bosses share identical visual stud density.
-- **Key Sections:** Material & Lighting Setup · Ground, Cliffs, Drips & Waterfalls · 5 Creature/Fish Pipelines & Mutations · Studio vs Blender Decision Matrix · Command-Bar Scripts · Common Mistakes & Checklist.
+> [!tldr] TL;DR
+> - Avoid: Cloning Blender models using `GetBoundingBox()` CFrame rotation: Many imported `Model`s (especially tilted palm trees or...
+> - Avoid: Putting `SurfaceGui` text on `NormalId.Front` for `+Z`-facing signs: In Roblox, `Front` is `-Z` and `Back` is `+Z`.
+> - Avoid: Wrong `Beam` attachment axis on waterfalls (`FaceCamera = false`): Default `Attachment` orientation makes vertical `Beam`s...
+> - `MaterialService` has `Studs_1` (terrain) and `Studs_2` (wood/props) + `FishStuds`/`BossFishStuds` if using Studio-voxel...
+> - `Lighting` uses `Soft`, `GlobalShadows = true`, warm `ColorShift_Top`, warm non-black `Ambient`, `ColorCorrection.Saturation ≈...
+> - Island beaches have 4 distinct layers: dry `Sand`, stepped wet `Shore` (`-0.4` studs), `UnderwaterShallows`, and raised...
+>
+> Cost: TL;DR ~240 tok · whole note ~4.2k tok. Read more: ## 2. Islands, Ground, Cliffs, Drips & Waterfalls (100% Studio Terrain Method) · ## 3. Creatures & Fish — 5 Real Production Pipelines (1,046 Models Audited) · ## Common mistakes · ## Checklist
 <!-- tldr:end -->
 
 > **Source & Trust:** Every instance count, RGB value, `MaterialVariant`, `Lighting` property, `Texture` tiling ratio, and creature architecture was measured directly from `place 132239307080610 Deep Fishing.rbxl` on 2026-12-02 (`Workspace` = 24,267 instances; `ReplicatedStorage.Prefabs` = 113,871 instances; `Prefabs.Items.Fish` = 1,046 models). Field-validated on the same day by constructing a complete World 2 tropical beach island (`Coral Shores`) with zero modifications to World 1.
