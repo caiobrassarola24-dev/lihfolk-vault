@@ -1,0 +1,1 @@
+KHOPESH_TEST overlap_non_hand=0 blade_within_2_of_armor=0 grip_outside_hand_touching=0
