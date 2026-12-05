@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: biped-brainrot-studio
+expected_outcome: |
+  A biped cat spec in the reference proportions (tall thin body, big head, 0.2-stud limbs in 3 segments, a welded
+  baguette on one hand) is built with the runner and the user gets <Name>_Build.luau with instructions for the
+  Command Bar, including the StudTexture note (reference id is preview only, upload the own tile before shipping).

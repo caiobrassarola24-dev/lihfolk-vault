@@ -1,0 +1,2117 @@
+{
+ "name": "Capybara",
+ "height": 3.9211,
+ "hrp": {
+  "pos": [
+   0,
+   1.55,
+   0.2
+  ],
+  "size": 0.52
+ },
+ "hipHeight": 1.29,
+ "jointOrder": [
+  [
+   "Torso",
+   "HumanoidRootPart"
+  ],
+  [
+   "Head",
+   "Torso"
+  ],
+  [
+   "Orange",
+   "Head"
+  ],
+  [
+   "RightFrontUpperLeg",
+   "Torso"
+  ],
+  [
+   "LeftFrontUpperLeg",
+   "Torso"
+  ],
+  [
+   "RightFrontLowerLeg",
+   "RightFrontUpperLeg"
+  ],
+  [
+   "LeftFrontLowerLeg",
+   "LeftFrontUpperLeg"
+  ],
+  [
+   "RightFrontFoot",
+   "RightFrontLowerLeg"
+  ],
+  [
+   "LeftFrontFoot",
+   "LeftFrontLowerLeg"
+  ],
+  [
+   "RightBackUpperLeg",
+   "Torso"
+  ],
+  [
+   "LeftBackUpperLeg",
+   "Torso"
+  ],
+  [
+   "RightBackLowerLeg",
+   "RightBackUpperLeg"
+  ],
+  [
+   "LeftBackLowerLeg",
+   "LeftBackUpperLeg"
+  ],
+  [
+   "RightBackFoot",
+   "RightBackLowerLeg"
+  ],
+  [
+   "LeftBackFoot",
+   "LeftBackLowerLeg"
+  ]
+ ],
+ "parts": [
+  {
+   "name": "Torso",
+   "size": [
+    1.5,
+    1.2,
+    2.3
+   ],
+   "cf": [
+    0,
+    1.6,
+    0.25,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "HumanoidRootPart",
+   "pivot": [
+    0,
+    1.6,
+    0.25
+   ]
+  },
+  {
+   "name": "Rump",
+   "size": [
+    1.3,
+    1.0,
+    0.35
+   ],
+   "cf": [
+    0,
+    1.55,
+    1.575,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Torso"
+  },
+  {
+   "name": "BackCap",
+   "size": [
+    1.2,
+    0.12,
+    1.9
+   ],
+   "cf": [
+    0,
+    2.26,
+    0.3,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Torso"
+  },
+  {
+   "name": "Belly",
+   "size": [
+    1.2,
+    0.1,
+    1.8
+   ],
+   "cf": [
+    0,
+    0.97,
+    0.25,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "C9955E",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Torso"
+  },
+  {
+   "name": "RightHaunch",
+   "size": [
+    0.12,
+    0.7,
+    0.8
+   ],
+   "cf": [
+    0.79,
+    1.55,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Torso"
+  },
+  {
+   "name": "LeftHaunch",
+   "size": [
+    0.12,
+    0.7,
+    0.8
+   ],
+   "cf": [
+    -0.79,
+    1.55,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Torso"
+  },
+  {
+   "name": "Head",
+   "size": [
+    1.6,
+    1.45,
+    1.5
+   ],
+   "cf": [
+    0,
+    2.5,
+    -1.45,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Torso",
+   "pivot": [
+    0,
+    2.0,
+    -0.8
+   ]
+  },
+  {
+   "name": "Snout",
+   "size": [
+    1.3,
+    0.72,
+    0.5
+   ],
+   "cf": [
+    0,
+    2.1,
+    -2.4,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "C9955E",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Head"
+  },
+  {
+   "name": "Nose",
+   "size": [
+    0.7,
+    0.16,
+    0.08
+   ],
+   "cf": [
+    0,
+    2.36,
+    -2.67,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "weld": "Head"
+  },
+  {
+   "name": "RightEar",
+   "size": [
+    0.3,
+    0.24,
+    0.14
+   ],
+   "cf": [
+    0.62,
+    3.3,
+    -1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftEar",
+   "size": [
+    0.3,
+    0.24,
+    0.14
+   ],
+   "cf": [
+    -0.62,
+    3.3,
+    -1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "weld": "Head"
+  },
+  {
+   "name": "RightEyeWhite",
+   "size": [
+    0.4,
+    0.32,
+    0.04
+   ],
+   "cf": [
+    0.4,
+    2.78,
+    -2.215,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "FFFFFF",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftEyeWhite",
+   "size": [
+    0.4,
+    0.32,
+    0.04
+   ],
+   "cf": [
+    -0.4,
+    2.78,
+    -2.215,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "FFFFFF",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "RightPupil",
+   "size": [
+    0.2,
+    0.24,
+    0.03
+   ],
+   "cf": [
+    0.35,
+    2.77,
+    -2.24,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "000000",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftPupil",
+   "size": [
+    0.2,
+    0.24,
+    0.03
+   ],
+   "cf": [
+    -0.35,
+    2.77,
+    -2.24,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "000000",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "RightGlint",
+   "size": [
+    0.07,
+    0.07,
+    0.02
+   ],
+   "cf": [
+    0.39,
+    2.84,
+    -2.258,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "FFFFFF",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftGlint",
+   "size": [
+    0.07,
+    0.07,
+    0.02
+   ],
+   "cf": [
+    -0.39,
+    2.84,
+    -2.258,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "FFFFFF",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "RightBrow",
+   "size": [
+    0.46,
+    0.09,
+    0.04
+   ],
+   "cf": [
+    0.42,
+    3.04,
+    -2.215,
+    0.9902680516242981,
+    -0.13917303085327148,
+    0.0,
+    0.13917303085327148,
+    0.9902680516242981,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "512F11",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftBrow",
+   "size": [
+    0.46,
+    0.09,
+    0.04
+   ],
+   "cf": [
+    -0.42,
+    3.04,
+    -2.215,
+    0.9902680516242981,
+    0.13917303085327148,
+    0.0,
+    -0.13917303085327148,
+    0.9902680516242981,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "512F11",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "RightNostril",
+   "size": [
+    0.12,
+    0.08,
+    0.03
+   ],
+   "cf": [
+    0.18,
+    2.36,
+    -2.72,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "000000",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "LeftNostril",
+   "size": [
+    0.12,
+    0.08,
+    0.03
+   ],
+   "cf": [
+    -0.18,
+    2.36,
+    -2.72,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "000000",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "MouthLine",
+   "size": [
+    0.05,
+    0.22,
+    0.03
+   ],
+   "cf": [
+    0,
+    2.18,
+    -2.665,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "512F11",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "Mouth",
+   "size": [
+    0.5,
+    0.05,
+    0.03
+   ],
+   "cf": [
+    0,
+    2.05,
+    -2.665,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "512F11",
+   "studs": false,
+   "weld": "Head"
+  },
+  {
+   "name": "Orange",
+   "size": [
+    0.66,
+    0.58,
+    0.66
+   ],
+   "cf": [
+    0,
+    3.51,
+    -1.4,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "FF8A1F",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Head",
+   "pivot": [
+    0,
+    3.22,
+    -1.4
+   ]
+  },
+  {
+   "name": "Stem",
+   "size": [
+    0.08,
+    0.1,
+    0.08
+   ],
+   "cf": [
+    0,
+    3.84,
+    -1.4,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "weld": "Orange"
+  },
+  {
+   "name": "Leaf",
+   "size": [
+    0.34,
+    0.06,
+    0.16
+   ],
+   "cf": [
+    0.16,
+    3.84,
+    -1.4,
+    0.9510565400123596,
+    -0.3090168833732605,
+    0.0,
+    0.3090168833732605,
+    0.9510565400123596,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5BAC30",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "weld": "Orange"
+  },
+  {
+   "name": "RightFrontUpperLeg",
+   "size": [
+    0.26,
+    0.5,
+    0.26
+   ],
+   "cf": [
+    0.5,
+    0.8,
+    -0.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Torso",
+   "pivot": [
+    0.5,
+    1.02,
+    -0.5
+   ]
+  },
+  {
+   "name": "LeftFrontUpperLeg",
+   "size": [
+    0.26,
+    0.5,
+    0.26
+   ],
+   "cf": [
+    -0.5,
+    0.8,
+    -0.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Torso",
+   "pivot": [
+    -0.5,
+    1.02,
+    -0.5
+   ]
+  },
+  {
+   "name": "RightFrontLowerLeg",
+   "size": [
+    0.22,
+    0.48,
+    0.22
+   ],
+   "cf": [
+    0.5,
+    0.34,
+    -0.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "RightFrontUpperLeg",
+   "pivot": [
+    0.5,
+    0.56,
+    -0.5
+   ]
+  },
+  {
+   "name": "LeftFrontLowerLeg",
+   "size": [
+    0.22,
+    0.48,
+    0.22
+   ],
+   "cf": [
+    -0.5,
+    0.34,
+    -0.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "LeftFrontUpperLeg",
+   "pivot": [
+    -0.5,
+    0.56,
+    -0.5
+   ]
+  },
+  {
+   "name": "RightFrontFoot",
+   "size": [
+    0.34,
+    0.1,
+    0.42
+   ],
+   "cf": [
+    0.5,
+    0.05,
+    -0.58,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "joint": "RightFrontLowerLeg",
+   "pivot": [
+    0.5,
+    0.1,
+    -0.5
+   ]
+  },
+  {
+   "name": "LeftFrontFoot",
+   "size": [
+    0.34,
+    0.1,
+    0.42
+   ],
+   "cf": [
+    -0.5,
+    0.05,
+    -0.58,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "joint": "LeftFrontLowerLeg",
+   "pivot": [
+    -0.5,
+    0.1,
+    -0.5
+   ]
+  },
+  {
+   "name": "RightBackUpperLeg",
+   "size": [
+    0.26,
+    0.5,
+    0.26
+   ],
+   "cf": [
+    0.5,
+    0.8,
+    1.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Torso",
+   "pivot": [
+    0.5,
+    1.02,
+    1.05
+   ]
+  },
+  {
+   "name": "LeftBackUpperLeg",
+   "size": [
+    0.26,
+    0.5,
+    0.26
+   ],
+   "cf": [
+    -0.5,
+    0.8,
+    1.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "Torso",
+   "pivot": [
+    -0.5,
+    1.02,
+    1.05
+   ]
+  },
+  {
+   "name": "RightBackLowerLeg",
+   "size": [
+    0.22,
+    0.48,
+    0.22
+   ],
+   "cf": [
+    0.5,
+    0.34,
+    1.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "RightBackUpperLeg",
+   "pivot": [
+    0.5,
+    0.56,
+    1.05
+   ]
+  },
+  {
+   "name": "LeftBackLowerLeg",
+   "size": [
+    0.22,
+    0.48,
+    0.22
+   ],
+   "cf": [
+    -0.5,
+    0.34,
+    1.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "93603A",
+   "studs": true,
+   "spt": 1.575,
+   "t": 0.6,
+   "joint": "LeftBackUpperLeg",
+   "pivot": [
+    -0.5,
+    0.56,
+    1.05
+   ]
+  },
+  {
+   "name": "RightBackFoot",
+   "size": [
+    0.34,
+    0.1,
+    0.42
+   ],
+   "cf": [
+    0.5,
+    0.05,
+    0.9700000000000001,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "joint": "RightBackLowerLeg",
+   "pivot": [
+    0.5,
+    0.1,
+    1.05
+   ]
+  },
+  {
+   "name": "LeftBackFoot",
+   "size": [
+    0.34,
+    0.1,
+    0.42
+   ],
+   "cf": [
+    -0.5,
+    0.05,
+    0.9700000000000001,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "color": "5E331A",
+   "studs": true,
+   "spt": 1.25,
+   "t": 0.6,
+   "joint": "LeftBackLowerLeg",
+   "pivot": [
+    -0.5,
+    0.1,
+    1.05
+   ]
+  }
+ ],
+ "clips": {
+  "Idle": {
+   "loop": true,
+   "priority": "Idle",
+   "animated": [
+    "Torso",
+    "Head",
+    "Orange",
+    "RightFrontUpperLeg",
+    "LeftFrontUpperLeg",
+    "RightBackUpperLeg",
+    "LeftBackUpperLeg"
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       -0.05,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       -5,
+       0,
+       3,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       -10,
+       0,
+       0.04,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0.05,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0.05,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0.05,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0.05,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    }
+   ]
+  },
+  "Walk": {
+   "loop": true,
+   "priority": "Movement",
+   "animated": [
+    "Torso",
+    "Head",
+    "Orange",
+    "RightFrontUpperLeg",
+    "LeftFrontUpperLeg",
+    "RightFrontLowerLeg",
+    "LeftFrontLowerLeg",
+    "RightBackUpperLeg",
+    "LeftBackUpperLeg",
+    "RightBackLowerLeg",
+    "LeftBackLowerLeg"
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.25,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0.06,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       3,
+       0,
+       -3,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       8,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       -25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontLowerLeg": [
+       -15.0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       -25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackLowerLeg": [
+       -15.0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.75,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0.06,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       -8,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       -25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontLowerLeg": [
+       -15.0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       -25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackLowerLeg": [
+       -15.0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftFrontLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackUpperLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "RightBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "LeftBackLowerLeg": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    }
+   ]
+  },
+  "Munch": {
+   "loop": true,
+   "priority": "Action",
+   "animated": [
+    "Torso",
+    "Head",
+    "Orange"
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.2,
+     "poses": {
+      "Torso": [
+       -4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       -24,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.35,
+     "poses": {
+      "Torso": [
+       -4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       -16,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       12,
+       0,
+       0.25,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "poses": {
+      "Torso": [
+       -4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       -24,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       -6,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "poses": {
+      "Torso": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Head": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ],
+      "Orange": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       "Linear"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

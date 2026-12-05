@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: new-quadruped-frog
+expected_outcome: |
+  A new animal spec (copied from examples/capybara.py) for a frog is written in Roblox space, run through
+  scripts/run.ps1, and its sheet is shown. The frog follows the reference rules: head is the biggest block,
+  thin 3-segment legs, face parts without studs, one dominant green, Idle and a Jump clip of about 1 s.
+  Nothing is built in Studio yet.
